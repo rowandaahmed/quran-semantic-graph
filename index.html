@@ -3,153 +3,238 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مستكشف الدلالات والأنماط الصرفية القرآنية | MASAQ Semantic Graph</title>
+  <title>منصة التحليل الدلالي والصرفي للقرآن الكريم | MASAQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script src="https://unpkg.com/cytoscape@3.28.1/dist/cytoscape.min.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <h1 data-i18n="title">مستكشف المعاني والأنماط الصرفية</h1>
-      <span class="badge">MASAQ Corpus Graph</span>
-    </div>
-
-    <div class="search-box">
-      <input
-        type="text"
-        id="searchInput"
-        data-i18n-placeholder="searchPlaceholder"
-        placeholder="ابحث عن جذر أو معنى (مثال: رحم، علم، صبر، نور، قلب)..."
-        autocomplete="off"
-      />
-      <button id="searchBtn" data-i18n="searchBtn">استكشاف</button>
-    </div>
-
-    <div class="header-controls">
-      <div class="quick-tags">
-        <span data-i18n="examples">أمثلة:</span>
-        <button class="chip" data-q="رحم">رحم</button>
-        <button class="chip" data-q="علم">علم</button>
-        <button class="chip" data-q="صبر">صبر</button>
-        <button class="chip" data-q="نور">نور</button>
-        <button class="chip" data-q="حق">حق</button>
-      </div>
-
-      <div class="lang-switcher" role="group" aria-label="Language Switcher">
-        <button class="lang-btn active" data-lang="ar">العربية</button>
-        <button class="lang-btn" data-lang="tr">Türkçe</button>
-        <button class="lang-btn" data-lang="en">English</button>
-      </div>
-
-      <div class="mode-tabs">
-        <button class="mode-tab-btn active" data-mode="explorer">المستكشف الدلالي</button>
-        <button class="mode-tab-btn" data-mode="fingerprint">بصمة السورة والقرآن</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="workspace">
-    <!-- العمود الأيمن: مرشحات المستكشف + لوحة البصمة -->
-    <aside class="sidebar-right">
-      <div class="panel-section explorer-only">
-        <h3 data-i18n="filtersTitle">تصفية النتائج (Filters)</h3>
-        <div class="filter-column">
-          <div class="filter-item">
-            <label for="morphFilter" data-i18n="morphLabel">الوسم الصرفي (Morph_Tag):</label>
-            <select id="morphFilter">
-              <option value="ALL" data-i18n="allTags">الكل (All Tags)</option>
-            </select>
-          </div>
-
-          <div class="filter-item">
-            <label for="phrasalFilter" data-i18n="phrasalLabel">الوظيفة التركيبية (Phrasal_Function):</label>
-            <select id="phrasalFilter">
-              <option value="ALL" data-i18n="allFunctions">الكل (All Functions)</option>
-            </select>
-          </div>
-
-          <label class="toggle-label">
-            <input type="checkbox" id="cooccurToggle" />
-            <span data-i18n="cooccurLabel">إظهار روابط التقارب المعجمي (أقوى 3 روابط للسورة)</span>
-          </label>
-
-          <button id="resetFiltersBtn" class="secondary-btn" data-i18n="resetBtn">إعادة ضبط المرشحات</button>
+  <div class="dashboard-shell">
+    <!-- القائمة الجانبية الأنيقة (Sidebar Navigation) -->
+    <aside class="nav-sidebar">
+      <div class="brand-header">
+        <div class="brand-icon">ق</div>
+        <div class="brand-text">
+          <h1>بصائر القرآن</h1>
+          <span>MASAQ & Semantic AI</span>
         </div>
       </div>
 
-      <hr class="divider explorer-only" />
+      <div class="nav-section-label">مساحة الاستكشاف</div>
+      <nav class="nav-menu">
+        <button class="nav-item active" data-view="lexical">
+          <span class="nav-dot"></span>
+          <span>البحث الصرفي والجذري</span>
+        </button>
+        <button class="nav-item" data-view="semantic">
+          <span class="nav-dot"></span>
+          <span>البحث الدلالي المفاهيمي</span>
+        </button>
+        <button class="nav-item" data-view="fingerprint">
+          <span class="nav-dot"></span>
+          <span>بصمة السورة والقرآن</span>
+        </button>
+      </nav>
 
-      <div class="panel-section surah-list-section explorer-only">
-        <div class="list-header">
-          <h3 data-i18n="surahListTitle">قائمة السور المطابقة</h3>
-          <span id="surahCountBadge" class="count-pill">0</span>
+      <div class="nav-section-label">مختبرات قادمة</div>
+      <nav class="nav-menu">
+        <div class="nav-item disabled">
+          <span class="nav-dot"></span>
+          <span>التحولات البلاغية (قريباً)</span>
         </div>
-        <div id="surahColumnList" class="surah-column-list"></div>
-      </div>
-
-      <!-- لوحة البصمة البنيوية -->
-      <div id="fingerprintSidebar" class="panel-section fingerprint-panel" style="display: none;">
-        <h3>لوحة البصمة البنيوية</h3>
-        <div class="fp-view-toggle">
-          <button id="fpSurahModeBtn" class="fp-sub-btn active">بصمة سورة فردية</button>
-          <button id="fpQuranModeBtn" class="fp-sub-btn">بصمة القرآن (114)</button>
+        <div class="nav-item disabled">
+          <span class="nav-dot"></span>
+          <span>شبكات القصص القرآني (قريباً)</span>
         </div>
+      </nav>
 
-        <div id="fpSurahSelectorBox" class="filter-item" style="margin-bottom: 12px;">
-          <label for="fpSurahSelect">اختر السورة:</label>
-          <select id="fpSurahSelect"></select>
+      <div class="sidebar-footer">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ar">العربية</button>
+          <button class="lang-btn" data-lang="tr">Türkçe</button>
+          <button class="lang-btn" data-lang="en">English</button>
         </div>
-
-        <div id="fpSummaryMetrics" class="stats-grid"></div>
       </div>
     </aside>
 
-    <!-- المنتصف: لوحة الرسم (Cytoscape للمستكشف + Canvas للبصمة الصامتة) -->
-    <section class="graph-container">
-      <div id="cy"></div>
-      <canvas id="voiceprintCanvas" style="display: none; width: 100%; flex: 1;"></canvas>
+    <!-- المحتوى الرئيسي -->
+    <main class="main-workspace">
+      <!-- الشريط العلوي الدافئ (Hero / Search Header) -->
+      <header class="workspace-banner">
+        <div class="banner-info">
+          <h2 id="viewTitle" data-i18n="title">مستكشف المعاني والأنماط الصرفية</h2>
+          <p id="viewSubtitle">تحليل بنيوي وصرفي دقيق لمدونة MASAQ القرآنية</p>
+        </div>
 
-      <div class="zoom-controls" id="explorerZoomControls">
-        <button id="zoomInBtn" data-i18n-title="zoomIn" title="تكبير">+</button>
-        <button id="zoomOutBtn" data-i18n-title="zoomOut" title="تصغير">−</button>
-        <button id="fitGraphBtn" data-i18n-title="fitGraph" title="احتواء الشبكة">⊡</button>
+        <div class="search-bar-wrap" id="searchBarContainer">
+          <div class="search-input-group">
+            <input
+              type="text"
+              id="searchInput"
+              data-i18n-placeholder="searchPlaceholder"
+              placeholder="ابحث عن جذر (رحم، علم، صبر)..."
+              autocomplete="off"
+            />
+            <button id="searchBtn" data-i18n="searchBtn">استكشاف</button>
+          </div>
+          <div class="quick-chips" id="lexicalChips">
+            <span class="chips-label" data-i18n="examples">أمثلة:</span>
+            <button class="chip" data-q="رحم">رحم</button>
+            <button class="chip" data-q="علم">علم</button>
+            <button class="chip" data-q="صبر">صبر</button>
+            <button class="chip" data-q="نور">نور</button>
+            <button class="chip" data-q="قلب">قلب</button>
+          </div>
+          <div class="quick-chips" id="semanticChips" style="display: none;">
+            <span class="chips-label">مفاهيم استنتاجية:</span>
+            <button class="chip semantic-chip" data-q="مخابرات">مخابرات واستطلاع</button>
+            <button class="chip semantic-chip" data-q="إدارة أزمات">إدارة أزمات</button>
+            <button class="chip semantic-chip" data-q="تفاوض">تفاوض ودبلوماسية</button>
+            <button class="chip semantic-chip" data-q="الصلابة النفسية">صلابة نفسية</button>
+          </div>
+        </div>
+      </header>
+
+      
+
+      <!-- شبكة العمل الثلاثية: الفلاتر/السور | الشجرة/البصمة | تفاصيل الآية -->
+     <!-- شبكة العمل المتلاصقة: القائمة الفرعية اليمنى | مسرح الرسم الواسع إلى أقصى اليسار -->
+      <div class="workspace-grid">
+        <!-- القائمة الفرعية الطولية (ملاصقة للقائمة الرئيسية على اليمين) -->
+        <aside class="panel-card control-panel">
+          <!-- فرع 1: الفلاتر والسور (في وضع المستكشف) -->
+          <div id="explorerControls" class="drawer-branch">
+            <details open class="branch-group">
+              <summary class="branch-title">إحصاءات العرض الحالي</summary>
+              <!-- شريط الإحصاءات السريعة (KPI Cards) -->
+              <section class="kpi-strip" id="corpusStatsContent"></section>
+            </details>
+            <details open class="branch-group">
+            <summary class="branch-title" data-i18n="filtersTitle">تصفية النتائج (Filters)</summary>
+              <div id="morphFiltersBox" class="branch-body">
+                <div class="form-group">
+                  <label for="morphFilter" data-i18n="morphLabel">الوسم الصرفي (Morph_Tag):</label>
+                  <select id="morphFilter">
+                    <option value="ALL" data-i18n="allTags">الكل (All Tags)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="phrasalFilter" data-i18n="phrasalLabel">الوظيفة التركيبية (Phrasal_Function):</label>
+                  <select id="phrasalFilter">
+                    <option value="ALL" data-i18n="allFunctions">الكل (All Functions)</option>
+                  </select>
+                </div>
+                <div class="checkbox-row">
+                  <input type="checkbox" id="cooccurToggle" />
+                  <label for="cooccurToggle" data-i18n="cooccurLabel">إظهار روابط التقارب المعجمي</label>
+                </div>
+                <button id="resetFiltersBtn" class="btn-secondary" data-i18n="resetBtn">إعادة ضبط المرشحات</button>
+              </div>
+            </details>
+
+            <details open class="branch-group">
+              <summary class="branch-title">
+                <span data-i18n="surahListTitle">السور المطابقة</span>
+                <span id="surahCountBadge" class="count-pill">0</span>
+              </summary>
+              <div id="surahColumnList" class="surah-scroll-list"></div>
+            </details>
+          </div>
+
+          <!-- فرع 2: خيارات البصمة البنيوية -->
+          <div id="fingerprintSidebar" class="drawer-branch" style="display: none;">
+            <h3 class="panel-title">نطاق البصمة البنيوية</h3>
+            <div class="submode-toggle">
+              <button id="fpSurahModeBtn" class="submode-btn active">بصمة سورة</button>
+              <button id="fpQuranModeBtn" class="submode-btn">بصمة القرآن</button>
+            </div>
+            <div id="fpSurahSelectorBox" class="form-group">
+              <label for="fpSurahSelect">اختر السورة:</label>
+              <select id="fpSurahSelect"></select>
+            </div>
+            <div id="fpSummaryMetrics" class="fp-metrics-stack"></div>
+          </div>
+
+          <!-- فرع 3: تفاصيل الآيات والسياق (ضمن نفس القائمة الفرعية اليمنى) -->
+          <div class="drawer-branch inspector-branch" id="inspectorBranch">
+            <h3 class="panel-title" data-i18n="inspectorTitle">تفاصيل الآيات والسياق</h3>
+            <p id="inspectorHint" class="muted-hint" data-i18n="inspectorHint">
+              اختر <strong>سورة</strong> من القائمة أو من الشبكة لعرض جميع آياتها وسياقها.
+            </p>
+            <div id="inspectorContent" class="inspector-scroll"></div>
+          </div>
+        </aside>
+
+        <!-- مسرح الرسم الواسع: يمتد من بعد القائمتين حتى أقصى اليسار -->
+        <section class="panel-card canvas-panel">
+          <div class="canvas-toolbar">
+            <span id="statusOverlay" class="status-badge" data-i18n="loading">جاري تحميل بيانات MASAQ...</span>
+            <div class="zoom-actions" id="explorerZoomControls">
+              <button id="zoomInBtn" title="تكبير">+</button>
+              <button id="zoomOutBtn" title="تصغير">−</button>
+              <button id="fitGraphBtn" title="احتواء الشبكة">⊡</button>
+            </div>
+          </div>
+
+          <div id="cy"></div>
+          <canvas id="voiceprintCanvas" style="display: none;"></canvas>
+
+          <div id="semanticWelcomeBoard" class="semantic-welcome-board" style="display: none;">
+            <div class="welcome-header">
+              <h3>استكشف الحقول الدلالية والمفاهيم القرآنية</h3>
+              <p>اكتب أي مفهوم عربي أو إنجليزي في الأعلى، أو اختر أحد النماذج الاستنتاجية التالية للبدء:</p>
+            </div>
+            <div class="starter-cards-grid">
+              <button type="button" class="starter-card" data-query="الأمن والوقاية">
+                <span class="card-tag">أمن المعلومات والحيطة</span>
+                <h4>الأمن والوقاية (Security)</h4>
+                <p>الكتمان الوقائي، الحفظ، والطمأنينة (يوسف: 5، 67، قريش: 4)</p>
+              </button>
+              <button type="button" class="starter-card" data-query="الفضاء">
+                <span class="card-tag">السنن الكونية</span>
+                <h4>الفضاء والكون (Space)</h4>
+                <p>اتساع الكون، المدارات والأفلاك، والبروج (الذاريات: 47، الأنبياء: 33)</p>
+              </button>
+              <button type="button" class="starter-card" data-query="مخابرات واستطلاع">
+                <span class="card-tag">استنتاج سياقي</span>
+                <h4>المخابرات والاستطلاع</h4>
+                <p>التقصي الخفي، جمع المعلومات، والحيطة الميدانية (القصص: 11، النمل: 22)</p>
+              </button>
+              <button type="button" class="starter-card" data-query="إدارة الأزمات">
+                <span class="card-tag">تخطيط استراتيجي</span>
+                <h4>إدارة الأزمات والاقتصاد</h4>
+                <p>التخطيط طويل المدى، الادخار، وترشيد الاستهلاك (يوسف: 47–49)</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- المفاتيح التوضيحية أسفل الرسم -->
+          <div class="graph-legend" id="explorerLegend">
+            <span><i class="dot concept"></i> <b data-i18n="legendConcept">المفهوم / الجذر</b></span>
+            <span><i class="dot surah"></i> <b data-i18n="legendSurah">السورة</b></span>
+            <span><i class="dot verse"></i> <b data-i18n="legendVerse">الآية</b></span>
+            <span><i class="line cooccur"></i> <b data-i18n="legendCooccur">تقارب معجمي</b></span>
+          </div>
+
+          <div class="fp-legend-bar" id="fingerprintLegend" style="display: none;">
+            <span><i class="bar-sample" style="background:#2c5e4f;"></i> ثناء وتقرير</span>
+            <span><i class="bar-sample" style="background:#2b5b84;"></i> حركة وسرد</span>
+            <span><i class="bar-sample" style="background:#c86d3b;"></i> دعاء / أمر / تشريع</span>
+            <span><i class="bar-sample" style="background:#b83b3b;"></i> نفي / شرط / إنذار</span>
+            <span class="legend-thickness-note" title="سماكة الخط تمثل كثافة المصطلحات المعجمية">
+              <span class="thickness-bars" aria-hidden="true">
+                <i class="bar-thin"></i>
+                <i class="bar-thick"></i>
+              </span>
+              <span data-i18n="legendThickness">سماكة الخط = كثافة المصطلحات المعجمية</span>
+            </span>
+          </div>
+        </section>
       </div>
-
-      <div id="explorerLegend" class="graph-legend">
-        <span><i class="dot concept"></i> <span data-i18n="legendConcept">الجذر / المعنى</span></span>
-        <span><i class="dot surah"></i> <span data-i18n="legendSurah">السورة</span></span>
-        <span><i class="dot verse"></i> <span data-i18n="legendVerse">الآية</span></span>
-        <span><i class="line cooccur"></i> <span data-i18n="legendCooccur">تقارب معجمي</span></span>
-      </div>
-
-      <!-- مفتاح البصمة البصرية أسفل الرسم -->
-      <div id="fingerprintLegend" class="fp-vertical-legend" style="display: none;">
-        <div class="fp-leg-title">مفتاح قراءة البصمة البصرية (كل خط عمودي يمثل آية مرتبة من اليمين إلى اليسار):</div>
-        <div class="fp-leg-item"><i style="display:inline-block; height:16px; width:3px; background:#1b4d3e;"></i> <span><strong>طول الخط:</strong> يعكس عدد حروف الآية بدقة</span></div>
-        <div class="fp-leg-item"><i style="display:inline-block; height:14px; width:7px; background:#1b4d3e;"></i> <span><strong>سماكة الخط:</strong> تعكس الكثافة المعجمية وتفرّد ألفاظ الآية</span></div>
-        <div class="fp-leg-item"><i class="dot" style="background:#1b4d3e;"></i> <span><strong>الأخضر الزمردي:</strong> آية ثناء وتقرير وحقائق ثابتة (اسمي)</span></div>
-        <div class="fp-leg-item"><i class="dot" style="background:#2563eb;"></i> <span><strong>الأزرق:</strong> آية حركة وفعل وسرد</span></div>
-        <div class="fp-leg-item"><i class="dot" style="background:#d97706;"></i> <span><strong>الذهبي:</strong> آية دعاء أو أمر أو نداء وتشريع</span></div>
-        <div class="fp-leg-item"><i class="dot" style="background:#dc2626;"></i> <span><strong>الأحمر الياقوتي:</strong> آية نفي أو شرط أو إنذار وعاقبة</span></div>
-      </div>
-
-      <div id="statusOverlay" class="status-overlay" data-i18n="loading">جاري تحميل بيانات MASAQ...</div>
-    </section>
-
-    <!-- العمود الأيسر: الإحصاءات ومعاينة الآية -->
-    <aside class="inspector" id="inspector">
-      <div class="stats-panel" id="corpusStatsPanel">
-        <h3 data-i18n="statsTitle">التوزيع الصرفي والنحوي في المدونة</h3>
-        <div id="corpusStatsContent" class="stats-grid"></div>
-      </div>
-
-      <hr class="divider" />
-
-      <h2 data-i18n="inspectorTitle">تفاصيل الآيات والسياق</h2>
-      <p class="hint" id="inspectorHint" data-i18n="inspectorHint">اختر <strong>سورة</strong> من القائمة أو من الشبكة لعرض جميع آياتها وسياقها.</p>
-      <div id="inspectorContent"></div>
-    </aside>
-  </main>
+    </main>
+  </div>
 
   <script src="app.js"></script>
 </body>

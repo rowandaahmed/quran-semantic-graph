@@ -5,6 +5,7 @@ let lastQuery = "رحم";
 let currentLang = "ar";
 let selectedSurahId = null;
 let selectedVerseOcc = null;
+let activeDashboardView = "lexical"; // "lexical" | "semantic" | "fingerprint"
 
 const I18N = {
   ar: {
@@ -202,7 +203,7 @@ function setLanguage(lang) {
     if (dict[key]) el.title = dict[key];
   });
 
-  if (quranData) {
+  if (quranData && activeDashboardView !== "fingerprint") {
     runSearch(lastQuery);
     if (selectedSurahId && currentMatchesBySurah[selectedSurahId]) {
       expandSurahNode(selectedSurahId);
@@ -214,7 +215,7 @@ function setLanguage(lang) {
 }
 
 function normalizeArabic(text) {
-  return text
+  return (text || "")
     .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
     .replace(/[إأآٱا]/g, "ا")
     .replace(/ى/g, "ي")
@@ -264,32 +265,35 @@ function populateFilterDropdowns() {
 function initGraph() {
   cy = cytoscape({
     container: document.getElementById("cy"),
-    minZoom: 0.15,
-    maxZoom: 4,
-    wheelSensitivity: 0.25,
+    pixelRatio: "auto",
+    minZoom: 0.2,
+    maxZoom: 3.5,
+    minZoomedFontSize: 0,
+    wheelSensitivity: 0.18,
     userZoomingEnabled: true,
     userPanningEnabled: true,
+    boxSelectionEnabled: false,
     style: [
       {
         selector: "node",
         style: {
           label: "data(label)",
-          "font-family": "Amiri, Segoe UI, Tahoma, sans-serif",
-          "font-weight": "bold",
+          "font-family": "Tajawal, -apple-system, BlinkMacSystemFont, Segoe UI, Tahoma, sans-serif",
+          "font-weight": "700",
           "text-valign": "center",
           "text-halign": "center",
           color: "#ffffff",
           "text-wrap": "wrap",
-          "text-max-width": "54px"
+          "text-max-width": "64px"
         }
       },
       {
         selector: 'node[type="concept"]',
         style: {
           "background-color": "#c59b27",
-          width: 72,
-          height: 72,
-          "font-size": "18px"
+          width: 82,
+          height: 82,
+          "font-size": "19px"
         }
       },
       {
@@ -298,16 +302,17 @@ function initGraph() {
           "background-color": "#1b4d3e",
           width: "data(size)",
           height: "data(size)",
-          "font-size": "11px"
+          "font-size": "13px"
         }
       },
       {
         selector: 'node[type="verse"]',
         style: {
           "background-color": "#2b6cb0",
-          width: 44,
-          height: 44,
-          "font-size": "10.5px"
+          width: 46,
+          height: 46,
+          "font-size": "11px",
+          "z-index": 20
         }
       },
       {
@@ -317,7 +322,8 @@ function initGraph() {
           "line-color": "#94a3b8",
           "curve-style": "bezier",
           label: "data(label)",
-          "font-size": "11px",
+          "font-size": "11.5px",
+          "font-weight": "700",
           color: "#334155"
         }
       },
@@ -328,9 +334,9 @@ function initGraph() {
           "line-color": "#d97706",
           "line-style": "dashed",
           "curve-style": "bezier",
-          opacity: 0.45,
+          opacity: 0.5,
           label: "data(label)",
-          "font-size": "10px",
+          "font-size": "10.5px",
           color: "#b45309"
         }
       },
@@ -339,20 +345,23 @@ function initGraph() {
         style: {
           "background-color": "#7c9a8e",
           color: "#ffffff",
-          opacity: 0.88
+          opacity: 0.85
         }
       },
       {
         selector: "edge.dimmed",
         style: {
-          opacity: 0.28
+          opacity: 0.25
         }
       },
       {
         selector: "node.focused-surah",
         style: {
           "border-width": 4,
-          "border-color": "#c59b27"
+          "border-color": "#c59b27",
+          "background-color": "#1b4d3e",
+          opacity: 1,
+          "z-index": 15
         }
       }
     ]
@@ -369,15 +378,29 @@ function initGraph() {
   });
 
   document.getElementById("zoomInBtn").addEventListener("click", () => {
-    cy.zoom({ level: cy.zoom() * 1.25, renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 } });
+    cy.stop(true, true);
+    cy.zoom({ level: cy.zoom() * 1.2, renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 } });
   });
   document.getElementById("zoomOutBtn").addEventListener("click", () => {
-    cy.zoom({ level: cy.zoom() * 0.8, renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 } });
+    cy.stop(true, true);
+    cy.zoom({ level: cy.zoom() * 0.82, renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 } });
   });
   document.getElementById("fitGraphBtn").addEventListener("click", () => {
-    cy.elements().removeClass("dimmed");
-    cy.fit(undefined, 24);
+    cy.stop(true, true);
+    cy.nodes('[type="verse"]').remove();
+    cy.elements().removeClass("dimmed focused-surah");
+    cy.resize();
+    cy.fit(undefined, 40);
   });
+}
+
+function resetInspectorPanel() {
+  selectedSurahId = null;
+  selectedVerseOcc = null;
+  const container = document.getElementById("inspectorContent");
+  const hintEl = document.getElementById("inspectorHint");
+  if (container) container.innerHTML = "";
+  if (hintEl) hintEl.style.display = "block";
 }
 
 function computeSurahCooccurrenceEdges(surahIds) {
@@ -504,8 +527,15 @@ function runSearch(rawQuery) {
   if (!quranData) return;
   const dict = I18N[currentLang];
   lastQuery = rawQuery;
+
+  if (activeDashboardView === "semantic") {
+    runSemanticSearch(rawQuery);
+    return;
+  }
+
   window._lastExpandedSurah = null;
   window._lastExpandedPos = null;
+  resetInspectorPanel();
 
   const q = normalizeArabic(rawQuery);
   if (!q) return;
@@ -557,7 +587,7 @@ function runSearch(rawQuery) {
         label: `${surahName}\n(${count})`,
         type: "surah",
         surahId: sId,
-        size: Math.min(72, 52 + count * 1.4)
+        size: Math.min(78, 58 + count * 1.5)
       }
     });
     elements.push({
@@ -575,23 +605,26 @@ function runSearch(rawQuery) {
     elements.push(...computeSurahCooccurrenceEdges(surahIds));
   }
 
+  cy.stop(true, true);
   cy.elements().remove();
   cy.add(elements);
   cy.layout({
     name: "cose",
-    animate: true,
+    animate: false,
     fit: true,
-    padding: 30,
-    nodeRepulsion: 7500,
-    idealEdgeLength: 90
+    padding: 36,
+    nodeRepulsion: 9500,
+    idealEdgeLength: 105
   }).run();
 }
 
 function expandSurahNode(surahId) {
+  if (!cy) return;
   const dict = I18N[currentLang];
   selectedSurahId = surahId;
   const occs = currentMatchesBySurah[surahId] || [];
 
+  cy.stop(true, true);
   cy.nodes('[type="verse"]').remove();
   cy.elements().removeClass("dimmed focused-surah");
 
@@ -618,6 +651,7 @@ function expandSurahNode(surahId) {
   });
 
   const surahNode = cy.getElementById(`s_${surahId}`);
+  const conceptNode = cy.getElementById("concept");
   if (!surahNode.length) return;
 
   window._lastExpandedSurah = surahId;
@@ -627,8 +661,10 @@ function expandSurahNode(surahId) {
   const bb = mainNodes.boundingBox();
   const isRtl = currentLang === "ar";
 
-  const sideX = isRtl ? bb.x2 + 160 : bb.x1 - 160;
-  const centerY = (bb.y1 + bb.y2) / 2;
+  const sideX = isRtl
+    ? (Number.isFinite(bb.x2) ? bb.x2 + 150 : 260)
+    : (Number.isFinite(bb.x1) ? bb.x1 - 150 : -260);
+  const centerY = Number.isFinite(bb.y1) && Number.isFinite(bb.y2) ? (bb.y1 + bb.y2) / 2 : 0;
 
   surahNode.position({ x: sideX, y: centerY });
   surahNode.addClass("focused-surah");
@@ -636,7 +672,7 @@ function expandSurahNode(surahId) {
   mainNodes.not("#concept").addClass("dimmed");
   cy.edges().not(`#e_c_${surahId}`).addClass("dimmed");
 
-  const cols = verseGroups.length > 24 ? 6 : verseGroups.length > 10 ? 4 : 3;
+  const cols = verseGroups.length > 20 ? 5 : verseGroups.length > 8 ? 4 : 3;
   const colSpacing = 62;
   const rowSpacing = 56;
   const totalRows = Math.ceil(verseGroups.length / cols);
@@ -664,7 +700,7 @@ function expandSurahNode(surahId) {
         allOccs: group.items
       },
       position: {
-        x: sideX + dirSign * (110 + c * colSpacing),
+        x: sideX + dirSign * (105 + c * colSpacing),
         y: startY + r * rowSpacing
       }
     });
@@ -682,14 +718,12 @@ function expandSurahNode(surahId) {
 
   cy.add(newNodes);
 
-  const focusGroup = surahNode
-    .union(cy.nodes('[type="verse"]'))
-    .union(cy.getElementById("concept"));
+  const focusGroup = conceptNode
+    .union(surahNode)
+    .union(cy.nodes('[type="verse"]'));
 
-  cy.animate({
-    fit: { eles: focusGroup, padding: 55 },
-    duration: 420
-  });
+  cy.resize();
+  cy.fit({ eles: focusGroup, padding: 75 });
 
   if (verseGroups.length > 0) {
     showVerseContext(surahId, verseGroups[0].v, verseGroups[0].items[0], verseGroups);
@@ -715,6 +749,9 @@ function showVerseContext(surahId, verseId, occ, verseGroups = null) {
     });
   }
 
+  const hintEl = document.getElementById("inspectorHint");
+  if (hintEl) hintEl.style.display = "none";
+
   const container = document.getElementById("inspectorContent");
   const surahName = getSurahName(surahId);
   const prevText = quranData.verses[`${surahId}:${verseId - 1}`];
@@ -725,7 +762,9 @@ function showVerseContext(surahId, verseId, occ, verseGroups = null) {
   const wordsToHighlight = activeGroup ? [...new Set(activeGroup.items.map((i) => i.w))] : [occ.w];
   let highlighted = currText;
   wordsToHighlight.forEach((w) => {
-    highlighted = highlighted.split(w).join(`<span class="highlight">${w}</span>`);
+    if (w) {
+      highlighted = highlighted.split(w).join(`<span class="highlight">${w}</span>`);
+    }
   });
 
   let pillsHtml = `<div class="verse-pill-bar">`;
@@ -736,7 +775,44 @@ function showVerseContext(surahId, verseId, occ, verseGroups = null) {
   });
   pillsHtml += `</div>`;
 
+  const itemsList = activeGroup ? activeGroup.items : [occ];
+  const metaRowsHtml = itemsList
+    .map((item) => {
+      if (item.isSemantic && item.semanticMeta) {
+        const sm = item.semanticMeta;
+        const badgeText = sm.match_type === "conceptual_inference" ? "استنتاج مفاهيمي مباشر" : "توسيع دلالي";
+        const tagsBadges = (sm.morph_tags || [])
+          .map((t) => `<span class="tag-pill">${t}</span>`)
+          .join(" ");
+        return `
+        <div class="morph-meta" style="background:#fdf8f3; border-right:3px solid #c86d3b;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong style="color:#c86d3b;">${badgeText}</strong>
+            <span style="background:#2c5e4f; color:#fff; padding:1px 7px; border-radius:99px; font-size:0.74rem; font-weight:700;">تطابق ${Math.round(sm.score * 100)}%</span>
+          </div>
+          <div style="color:#231b17; line-height:1.55; margin-bottom:6px;"><strong>وجه الدلالة:</strong> ${sm.reason}</div>
+          <div><strong>الوسوم الصرفية (MASAQ):</strong> ${tagsBadges || "—"}</div>
+        </div>`;
+      }
+      return `
+      <div class="morph-meta">
+        <div><strong>${dict.wordLabel}:</strong> ${item.w} | <strong>${dict.stemLabel}:</strong> ${item.stem} <span class="tag-pill">${item.tag || "—"}</span></div>
+        <div><strong>${dict.roleLabel}:</strong> ${item.role || "—"} | <strong>${dict.posLabel}:</strong> ${item.pos || "—"}</div>
+        <div><strong>${dict.pfnLabel}:</strong> ${item.pfn || "—"} | <strong>${dict.cmLabel}:</strong> ${item.cm || "—"}</div>
+      </div>`;
+    })
+    .join("");
+
   let html = pillsHtml;
+  html += `
+    <div class="verse-card primary-verse" id="targetVerseCard">
+      <div class="verse-header">
+        <span>${dict.currHeader(surahName, verseId)}</span>
+        <span>${itemsList.length}×</span>
+      </div>
+      <div class="ayah-text">${highlighted}</div>
+      ${metaRowsHtml}
+    </div>`;
 
   if (prevText) {
     html += `
@@ -745,28 +821,6 @@ function showVerseContext(surahId, verseId, occ, verseGroups = null) {
         <div class="ayah-text">${prevText}</div>
       </div>`;
   }
-
-  const itemsList = activeGroup ? activeGroup.items : [occ];
-  const metaRowsHtml = itemsList
-    .map(
-      (item) => `
-      <div class="morph-meta">
-        <div><strong>${dict.wordLabel}:</strong> ${item.w} | <strong>${dict.stemLabel}:</strong> ${item.stem} <span class="tag-pill">${item.tag || "—"}</span></div>
-        <div><strong>${dict.roleLabel}:</strong> ${item.role || "—"} | <strong>${dict.posLabel}:</strong> ${item.pos || "—"}</div>
-        <div><strong>${dict.pfnLabel}:</strong> ${item.pfn || "—"} | <strong>${dict.cmLabel}:</strong> ${item.cm || "—"}</div>
-      </div>`
-    )
-    .join("");
-
-  html += `
-    <div class="verse-card">
-      <div class="verse-header">
-        <span>${dict.currHeader(surahName, verseId)}</span>
-        <span>${itemsList.length}×</span>
-      </div>
-      <div class="ayah-text">${highlighted}</div>
-      ${metaRowsHtml}
-    </div>`;
 
   if (nextText) {
     html += `
@@ -777,6 +831,9 @@ function showVerseContext(surahId, verseId, occ, verseGroups = null) {
   }
 
   container.innerHTML = html;
+  if (container.scrollHeight > container.clientHeight) {
+    container.scrollTop = 0;
+  }
 
   container.querySelectorAll(".verse-jump-pill").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -817,6 +874,9 @@ document.getElementById("resetFiltersBtn").addEventListener("click", () => {
   runSearch(lastQuery);
 });
 
+// ==========================================
+// قسم البصمة البنيوية والعدسة المكبرة
+// ==========================================
 let fingerprintData = null;
 let currentAppMode = "explorer";
 let currentFpSubMode = "surah";
@@ -827,10 +887,10 @@ let hoverMouseX = null;
 let lockedBarIndex = null;
 
 const CATEGORY_COLORS = {
-  nominal: "#1b4d3e",    // أخضر زمردي
-  verbal: "#2563eb",     // أزرق
-  directive: "#d97706",  // ذهبي
-  warning: "#dc2626"     // أحمر ياقوتي
+  nominal: "#1b4d3e",
+  verbal: "#2563eb",
+  directive: "#d97706",
+  warning: "#dc2626"
 };
 
 const CATEGORY_LABELS = {
@@ -847,15 +907,17 @@ async function loadFingerprintData() {
   fingerprintData = await res.json();
 
   const select = document.getElementById("fpSurahSelect");
-  select.innerHTML = "";
-  for (let i = 1; i <= 114; i++) {
-    const s = fingerprintData.surahs[String(i)];
-    const opt = document.createElement("option");
-    opt.value = i;
-    opt.textContent = `${i}. ${s.name} (${s.num_verses} آية)`;
-    select.appendChild(opt);
+  if (select) {
+    select.innerHTML = "";
+    for (let i = 1; i <= 114; i++) {
+      const s = fingerprintData.surahs[String(i)];
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = `${i}. ${s.name} (${s.num_verses} آية)`;
+      select.appendChild(opt);
+    }
+    select.value = "1";
   }
-  select.value = "1";
   return fingerprintData;
 }
 
@@ -1144,26 +1206,318 @@ if (vpCanvas) {
   });
 }
 
-async function switchAppMode(mode) {
-  currentAppMode = mode;
-  document.querySelectorAll(".mode-tab-btn").forEach((b) => {
-    b.classList.toggle("active", b.dataset.mode === mode);
+// ==========================================
+// البحث الدلالي المفاهيمي والتنقل بين التبويبات
+// ==========================================
+let semanticsData = null;
+let latestSemanticReqId = 0;
+
+async function ensureSemanticsData() {
+  if (semanticsData) return semanticsData;
+  const res = await fetch(`./data/quran_semantics.json?v=${Date.now()}`);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  semanticsData = await res.json();
+  return semanticsData;
+}
+
+function showSemanticWelcomeBoard() {
+  if (cy) {
+    cy.stop(true, true);
+    cy.elements().remove();
+  }
+  resetInspectorPanel();
+
+  const statusEl = document.getElementById("statusOverlay");
+  if (statusEl) {
+    statusEl.textContent = "اختر مفهوماً من الكروت للبدء بالاستكشاف الدلالي أو اكتب مفهوماً في شريط البحث";
+  }
+
+  const statsEl = document.getElementById("corpusStatsContent");
+  if (statsEl) {
+    statsEl.innerHTML = `
+      <div class="stat-box" style="grid-column: span 2;">
+        <div class="stat-title">وضع الاستكشاف الدلالي المفاهيمي</div>
+        <div class="stat-val" style="font-size:0.95rem; color:#c86d3b;">4 مفاهيم مقترحة للبدء</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-title">الأدوات المتاحة</div>
+        <div class="stat-val">شبكة + سياق الآيات</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-title">الحالة</div>
+        <div class="stat-val">بانتظار اختيار مفهوم</div>
+      </div>
+    `;
+  }
+
+  let board = document.getElementById("semanticWelcomeBoard");
+  const cyDiv = document.getElementById("cy");
+  if (!board && cyDiv && cyDiv.parentElement) {
+    board = document.createElement("div");
+    board.id = "semanticWelcomeBoard";
+    cyDiv.parentElement.appendChild(board);
+  }
+
+  if (board) {
+    const starterCards = [
+      { query: "فضاء", title: "فضاء", subtitle: "الآفاق الكونية والسماوات والملكوت" },
+      { query: "أمن قومي", title: "أمن قومي", subtitle: "حفظ الأمة والحدود والاستقرار والمنعة" },
+      { query: "مخابرات", title: "مخابرات", subtitle: "الاستطلاع واليقظة وتحليل المعلومات والستر" },
+      { query: "تفاوض دبلوماسي", title: "تفاوض دبلوماسي", subtitle: "المواثيق والعهود والحوار والسلم والصلح" }
+    ];
+
+    board.style.cssText = `
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      background: rgba(250, 248, 244, 0.96);
+      z-index: 25;
+    `;
+
+    board.innerHTML = `
+      <div style="text-align:center; max-width:540px;">
+        <div style="font-size:1.15rem; font-weight:700; color:#231b17; margin-bottom:4px;">ابدئي الاستكشاف الدلالي المفاهيمي</div>
+        <div style="font-size:0.88rem; color:#6e6259;">انقري على أحد الكروت التالية لعرض السور والآيات المرتبطة به</div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(2, minmax(190px, 250px)); gap:14px; width:100%; max-width:540px;">
+        ${starterCards
+          .map(
+            (c) => `
+          <button type="button" class="starter-card" data-query="${c.query}" style="
+            text-align:right;
+            background:#ffffff;
+            border:1.5px solid #e2d6c6;
+            border-radius:14px;
+            padding:16px 18px;
+            cursor:pointer;
+            box-shadow:0 4px 14px rgba(35,27,23,0.05);
+            transition:transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+          ">
+            <div style="font-size:1.05rem; font-weight:700; color:#c86d3b; margin-bottom:4px;">${c.title}</div>
+            <div style="font-size:0.8rem; color:#574d45; line-height:1.45;">${c.subtitle}</div>
+          </button>`
+          )
+          .join("")}
+      </div>
+    `;
+
+    board.querySelectorAll(".starter-card").forEach((card) => {
+      card.addEventListener("mouseenter", () => {
+        card.style.borderColor = "#c86d3b";
+        card.style.transform = "translateY(-2px)";
+        card.style.boxShadow = "0 8px 20px rgba(200,109,59,0.14)";
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.borderColor = "#e2d6c6";
+        card.style.transform = "translateY(0)";
+        card.style.boxShadow = "0 4px 14px rgba(35,27,23,0.05)";
+      });
+      card.addEventListener("click", () => {
+        const q = card.getAttribute("data-query");
+        const input = document.getElementById("searchInput");
+        if (input) input.value = q;
+        runSemanticSearch(q);
+      });
+    });
+  }
+}
+
+async function runSemanticSearch(rawQuery) {
+  const board = document.getElementById("semanticWelcomeBoard");
+  if (board) board.style.display = "none";
+  if (!quranData) return;
+
+  const reqId = ++latestSemanticReqId;
+  const statusEl = document.getElementById("statusOverlay");
+  const qClean = (rawQuery || "").trim();
+  const qNorm = normalizeArabic(qClean);
+  if (!qNorm) return;
+
+  resetInspectorPanel();
+  statusEl.textContent = `جاري الاستنتاج الدلالي حول «${qClean}»...`;
+
+  let results = [];
+  let centerLabel = qClean;
+  let conceptDescription = "";
+  let usedLiveAI = false;
+
+  try {
+    const apiRes = await fetch("/api/semantic-search", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: qClean, max_results: 18 })
+    });
+    if (apiRes.ok) {
+      const payload = await apiRes.json();
+      if (reqId !== latestSemanticReqId) return;
+      results = payload.matches || [];
+      centerLabel = payload.title || qClean;
+      conceptDescription = payload.description || "";
+      usedLiveAI = true;
+    }
+  } catch (err) {
+    console.warn("Live semantic API unavailable, falling back to static JSON:", err);
+  }
+
+  if (!usedLiveAI) {
+    try {
+      await ensureSemanticsData();
+      let matchedConcept = semanticsData.concepts.find((c) => {
+        const titleNorm = normalizeArabic(c.title);
+        if (titleNorm.includes(qNorm) || qNorm.includes(titleNorm)) return true;
+        return c.keywords.some((kw) => kw === qNorm || kw.includes(qNorm) || qNorm.includes(kw));
+      });
+
+      if (matchedConcept) {
+        results = matchedConcept.matches;
+        centerLabel = matchedConcept.title;
+        conceptDescription = matchedConcept.description;
+      } else {
+        const seen = new Set();
+        semanticsData.concepts.forEach((c) => {
+          c.matches.forEach((m) => {
+            const hay = normalizeArabic(`${m.reason} ${m.text} ${c.title}`);
+            if (hay.includes(qNorm) && !seen.has(m.ref)) {
+              seen.add(m.ref);
+              results.push(m);
+            }
+          });
+        });
+        conceptDescription = `نتائج الاستكشاف الدلالي المرتبطة بمفهوم «${qClean}»`;
+      }
+    } catch (err) {
+      statusEl.textContent = "تعذر تحميل بيانات البحث الدلالي";
+      console.error(err);
+      return;
+    }
+  }
+
+  currentMatchesBySurah = {};
+  results.forEach((m) => {
+    if (!currentMatchesBySurah[m.s]) currentMatchesBySurah[m.s] = [];
+    currentMatchesBySurah[m.s].push({
+      s: m.s,
+      v: m.v,
+      w: "",
+      stem: centerLabel,
+      tag: (m.morph_tags && m.morph_tags[0]) || "SEMANTIC",
+      role: m.match_type === "conceptual_inference" ? "استنتاج دلالي مباشر" : "توسيع معجمي",
+      pos: `${Math.round(m.score * 100)}%`,
+      pfn: m.reason,
+      cm: (m.morph_tags || []).join(" ، "),
+      isSemantic: true,
+      semanticMeta: m
+    });
   });
 
+  const surahIds = Object.keys(currentMatchesBySurah)
+    .map(Number)
+    .sort((a, b) => currentMatchesBySurah[b].length - currentMatchesBySurah[a].length);
+
+  renderSurahColumnList(surahIds);
+
+  const inferenceCount = results.filter((r) => r.match_type === "conceptual_inference").length;
+  const engineBadge = usedLiveAI ? "⚡ Groq / AI + MASAQ" : "📁 فهرس محلي";
+
+  document.getElementById("corpusStatsContent").innerHTML = `
+    <div class="stat-box" style="grid-column: span 2;">
+      <div class="stat-title">المجال الدلالي المكتشف (${engineBadge})</div>
+      <div class="stat-val" style="font-size:0.95rem; color:#c86d3b;">${centerLabel}</div>
+      <div style="font-size:0.76rem; color:#6e6259; margin-top:2px;">${conceptDescription}</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-title">شواهد الاستنتاج المباشر</div>
+      <div class="stat-val">${inferenceCount} آية محورية</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-title">إجمالي السور المرتبطة</div>
+      <div class="stat-val">${results.length} موضع في ${surahIds.length} سورة</div>
+    </div>
+  `;
+
+  statusEl.textContent = `البحث الدلالي عن "${qClean}": ${results.length} آية في ${surahIds.length} سورة`;
+
+  const shortNodeLabel = qClean.length > 16 ? qClean.slice(0, 15) + "…" : qClean;
+  const elements = [{ data: { id: "concept", label: shortNodeLabel, type: "concept" } }];
+
+  surahIds.forEach((sId) => {
+    const count = currentMatchesBySurah[sId].length;
+    const surahName = getSurahName(sId);
+    elements.push({
+      data: {
+        id: `s_${sId}`,
+        label: `${surahName}\n(${count})`,
+        type: "surah",
+        surahId: sId,
+        size: Math.min(78, 58 + count * 1.5)
+      }
+    });
+    elements.push({
+      data: {
+        id: `e_c_${sId}`,
+        source: "concept",
+        target: `s_${sId}`,
+        edgeType: "hierarchy",
+        label: `${count}`
+      }
+    });
+  });
+
+  cy.stop(true, true);
+  cy.elements().remove();
+  cy.add(elements);
+  cy.layout({
+    name: "concentric",
+    animate: false,
+    fit: true,
+    padding: 48,
+    minNodeSpacing: 38,
+    concentric: (node) => (node.data("type") === "concept" ? 10 : 5),
+    levelWidth: () => 2
+  }).run();
+}
+
+async function switchDashboardView(view) {
+  activeDashboardView = view;
+  currentAppMode = view;
+
+  document.querySelectorAll(".nav-item[data-view]").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.view === view);
+  });
+
+  const searchBarContainer = document.getElementById("searchBarContainer");
+  const lexicalChips = document.getElementById("lexicalChips");
+  const semanticChips = document.getElementById("semanticChips");
+  const explorerControls = document.getElementById("explorerControls");
+  const morphFiltersBox = document.getElementById("morphFiltersBox");
   const fpSidebar = document.getElementById("fingerprintSidebar");
-  const explorerGroups = document.querySelectorAll(".explorer-only");
-  const explorerLegend = document.getElementById("explorerLegend");
-  const fpLegend = document.getElementById("fingerprintLegend");
   const cyDiv = document.getElementById("cy");
   const zoomCtrls = document.getElementById("explorerZoomControls");
+  const explorerLegend = document.getElementById("explorerLegend");
+  const fpLegend = document.getElementById("fingerprintLegend");
+  const kpiStrip = document.getElementById("corpusStatsContent");
+  const viewTitle = document.getElementById("viewTitle");
+  const viewSubtitle = document.getElementById("viewSubtitle");
 
-  if (mode === "fingerprint") {
-    explorerGroups.forEach((el) => (el.style.display = "none"));
-    fpSidebar.style.display = "block";
-    if (explorerLegend) explorerLegend.style.display = "none";
-    if (fpLegend) fpLegend.style.display = "flex";
+  const welcomeBoard = document.getElementById("semanticWelcomeBoard");
+  if (welcomeBoard) welcomeBoard.style.display = "none";
+
+  if (view === "fingerprint") {
+    if (viewTitle) viewTitle.textContent = "بصمة السورة والقرآن الكريم (Structural Voiceprint)";
+    if (viewSubtitle) viewSubtitle.textContent = "التمثيل البصري للإيقاع اللفظي والتوازن الصرفي لآيات القرآن";
+    if (searchBarContainer) searchBarContainer.style.display = "none";
+    if (kpiStrip) kpiStrip.style.display = "none";
+    if (explorerControls) explorerControls.style.display = "none";
+    if (fpSidebar) fpSidebar.style.display = "block";
     if (cyDiv) cyDiv.style.display = "none";
     if (zoomCtrls) zoomCtrls.style.display = "none";
+    if (explorerLegend) explorerLegend.style.display = "none";
+    if (fpLegend) fpLegend.style.display = "flex";
     if (vpCanvas) vpCanvas.style.display = "block";
 
     await loadFingerprintData();
@@ -1172,41 +1526,89 @@ async function switchAppMode(mode) {
     } else {
       renderWholeQuranFingerprint();
     }
+    return;
+  }
+
+  if (searchBarContainer) searchBarContainer.style.display = "flex";
+  if (kpiStrip) kpiStrip.style.display = "grid";
+  if (explorerControls) {
+    explorerControls.style.display = "flex";
+    explorerControls.style.flexDirection = "column";
+    explorerControls.style.flex = "1";
+    explorerControls.style.minHeight = "0";
+  }
+  if (fpSidebar) fpSidebar.style.display = "none";
+  if (vpCanvas) vpCanvas.style.display = "none";
+  if (cyDiv) cyDiv.style.display = "block";
+  if (zoomCtrls) zoomCtrls.style.display = "flex";
+  if (explorerLegend) explorerLegend.style.display = "flex";
+  if (fpLegend) fpLegend.style.display = "none";
+  if (cy) cy.resize();
+
+  const mainLayout = document.querySelector(".app-main, .main-content, .dashboard-grid");
+  if (mainLayout) {
+    mainLayout.style.minWidth = "0";
+  }
+  document.querySelectorAll("aside, .sidebar, .right-panel, .left-panel").forEach((panel) => {
+    panel.style.minWidth = "0";
+    panel.style.overflowX = "hidden";
+  });
+
+  if (view === "semantic") {
+    if (viewTitle) viewTitle.textContent = "البحث الدلالي المفاهيمي (Conceptual Semantic AI)";
+    if (viewSubtitle) viewSubtitle.textContent = "ربط المفاهيم العصرية والاستنتاجية بالآيات والسياقات القرآنية";
+    if (lexicalChips) lexicalChips.style.display = "none";
+    if (semanticChips) semanticChips.style.display = "flex";
+    if (morphFiltersBox) morphFiltersBox.style.display = "none";
+    const input = document.getElementById("searchInput");
+    if (input) input.placeholder = "ابحث عن مفهوم (مخابرات، إدارة أزمات، تفاوض)...";
+    showSemanticWelcomeBoard();
   } else {
-    fpSidebar.style.display = "none";
-    explorerGroups.forEach((el) => (el.style.display = ""));
-    if (explorerLegend) explorerLegend.style.display = "flex";
-    if (fpLegend) fpLegend.style.display = "none";
-    if (vpCanvas) vpCanvas.style.display = "none";
-    if (cyDiv) cyDiv.style.display = "block";
-    if (zoomCtrls) zoomCtrls.style.display = "flex";
-    cy.resize();
-    runSearch(lastQuery);
+    if (viewTitle) viewTitle.textContent = I18N[currentLang].title;
+    if (viewSubtitle) viewSubtitle.textContent = "تحليل بنيوي وصرفي دقيق لمدونة MASAQ القرآنية";
+    if (lexicalChips) lexicalChips.style.display = "flex";
+    if (semanticChips) semanticChips.style.display = "none";
+    if (morphFiltersBox) morphFiltersBox.style.display = "block";
+    const input = document.getElementById("searchInput");
+    if (input) input.placeholder = I18N[currentLang].searchPlaceholder;
+    const q = input ? input.value.trim() : "";
+    runSearch(q || "رحم");
   }
 }
 
-document.querySelectorAll(".mode-tab-btn").forEach((btn) => {
-  btn.addEventListener("click", () => switchAppMode(btn.dataset.mode));
+document.querySelectorAll(".nav-item[data-view]").forEach((btn) => {
+  btn.addEventListener("click", () => switchDashboardView(btn.dataset.view));
 });
 
-document.getElementById("fpSurahSelect").addEventListener("change", (e) => {
-  renderSurahFingerprint(Number(e.target.value));
-});
+const fpSurahSelectEl = document.getElementById("fpSurahSelect");
+if (fpSurahSelectEl) {
+  fpSurahSelectEl.addEventListener("change", (e) => {
+    renderSurahFingerprint(Number(e.target.value));
+  });
+}
 
-document.getElementById("fpSurahModeBtn").addEventListener("click", () => {
-  currentFpSubMode = "surah";
-  document.getElementById("fpSurahModeBtn").classList.add("active");
-  document.getElementById("fpQuranModeBtn").classList.remove("active");
-  document.getElementById("fpSurahSelectorBox").style.display = "block";
-  renderSurahFingerprint(Number(document.getElementById("fpSurahSelect").value || 1));
-});
+const fpSurahModeBtn = document.getElementById("fpSurahModeBtn");
+if (fpSurahModeBtn) {
+  fpSurahModeBtn.addEventListener("click", () => {
+    currentFpSubMode = "surah";
+    fpSurahModeBtn.classList.add("active");
+    document.getElementById("fpQuranModeBtn")?.classList.remove("active");
+    const box = document.getElementById("fpSurahSelectorBox");
+    if (box) box.style.display = "block";
+    renderSurahFingerprint(Number(document.getElementById("fpSurahSelect")?.value || 1));
+  });
+}
 
-document.getElementById("fpQuranModeBtn").addEventListener("click", () => {
-  currentFpSubMode = "quran";
-  document.getElementById("fpQuranModeBtn").classList.add("active");
-  document.getElementById("fpSurahModeBtn").classList.remove("active");
-  document.getElementById("fpSurahSelectorBox").style.display = "none";
-  renderWholeQuranFingerprint();
-});
+const fpQuranModeBtn = document.getElementById("fpQuranModeBtn");
+if (fpQuranModeBtn) {
+  fpQuranModeBtn.addEventListener("click", () => {
+    currentFpSubMode = "quran";
+    fpQuranModeBtn.classList.add("active");
+    document.getElementById("fpSurahModeBtn")?.classList.remove("active");
+    const box = document.getElementById("fpSurahSelectorBox");
+    if (box) box.style.display = "none";
+    renderWholeQuranFingerprint();
+  });
+}
 
 init();
