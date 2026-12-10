@@ -78,6 +78,19 @@ CURATED_CONCEPT_ANCHORS = {
         ("86:11", 0.91, "conceptual_inference", "الغلاف الجوي والسماء ذات الرجع التي تحمي الأرض وتعيد النافع إليها."),
         ("21:32", 0.90, "conceptual_inference", "جعل السماء سقفاً محفوظاً يحمي الحياة على الأرض من إشعاعات الفضاء ونيازكه."),
     ],
+
+    "resilience": [
+        ("2:153", 0.98, "conceptual_inference", "الاستعانة بالصبر والصلاة كدعامتين أساسيتين للثبات النفسي والاتزان أمام الشدائد."),
+        ("3:139", 0.97, "conceptual_inference", "النهي عن الوهن والحزن وتأكيد العلو المعنوي والنفسي لأصحاب الإيمان عند الابتلاء."),
+        ("18:14", 0.96, "conceptual_inference", "رباطة الجأش والثبات المبدئي عند الوقوف في وجه الضغط والابتلاء (وَرَبَطْنَا عَلَىٰ قُلُوبِهِمْ)."),
+        ("9:40", 0.95, "conceptual_inference", "السكينة والطمأنينة الداخلية في لحظات الخطر والمطاردة (لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا)."),
+        ("13:28", 0.95, "conceptual_inference", "الطمأنينة النفسية والسكينة القلبية (أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ)."),
+        ("3:146", 0.94, "conceptual_inference", "الصمود النفسي وعدم الوهن أو الاستكانة لما يصيب الإنسان في مسيرته."),
+        ("2:250", 0.93, "conceptual_inference", "الدعاء بالصبر وتثبيت الأقدام عند مواجهة التحديات والخصوم."),
+        ("11:115", 0.92, "lexical_expansion", "الثبات على المنهج والصبر على أذى أو تقصير الآخرين دون انكسار."),
+        ("94:5", 0.91, "conceptual_inference", "بناء التوقع الإيجابي والمرونة النفسية بأن العسر يقترن باليسر."),
+        ("2:286", 0.90, "conceptual_inference", "مراعاة الطاقة النفسية والقدرة البشرية في التكليف وطلب عدم التحميل بما لا يُطاق."),
+    ],
 }
 
 # ربط المرادفات العربية والتركية والإنجليزية بنفس الحقول
@@ -100,6 +113,23 @@ CONCEPT_ALIASES = {
     "cosmos": "space",
     "astronomy": "space",
     "uzay": "space",
+    "resilience": "resilience",
+    "الصلابة النفسية": "resilience",
+    "صلابة نفسية": "resilience",
+    "الصلابه النفسيه": "resilience",
+    "المرونة النفسية": "resilience",
+    "مرونة نفسية": "resilience",
+    "الصبر": "resilience",
+    "صبر": "resilience",
+    "السكينة": "resilience",
+    "سكينة": "resilience",
+    "الطمأنينة": "resilience",
+    "طمانينة": "resilience",
+    "ثبات": "resilience",
+    "الثبات": "resilience",
+    "psychological resilience": "resilience",
+    "mental resilience": "resilience",
+    "psikolojik dayaniklilik": "resilience",
 }
 
 
@@ -181,11 +211,13 @@ async def semantic_search(req: SemanticQueryRequest):
 
     # 2) استدعاء الذكاء الاصطناعي (Groq) لاستخراج شواهد إضافية عميقة ومفتوحة لأي مفهوم
     system_msg = (
-        "You are an expert Quranic semantic scholar and computational linguist. "
-        "Understand queries in ANY language (Arabic, English, Turkish) and retrieve deeply relevant Quranic verses "
-        "(including metaphorical, narrative, and strategic contexts—not just literal word matches). "
+        "You are an expert Quranic semantic scholar, psychologist of religion, and computational linguist. "
+        "When given an abstract or psychological concept (such as 'الصلابة النفسية' / psychological resilience, "
+        "anxiety regulation, gratitude, justice, or inner peace), decompose the concept into its Quranic semantic "
+        "dimensions (steadfastness/صبر, tranquility/سكينة, non-despair/عدم القنوط, inner strength/رباطة الجأش) "
+        "and retrieve deeply relevant verses across literal, narrative, and psychological contexts. "
         "Output ONLY valid JSON: {\"title\": \"...\", \"description\": \"...\", "
-        "\"matches\": [{\"s\": 12, \"v\": 67, \"score\": 0.94, \"match_type\": \"conceptual_inference\", \"reason\": \"...\"}]}. "
+        "\"matches\": [{\"s\": 2, \"v\": 153, \"score\": 0.95, \"match_type\": \"conceptual_inference\", \"reason\": \"...\"}]}. "
         "All text fields (title, description, reason) MUST be in clear, scholarly Arabic."
     )
 

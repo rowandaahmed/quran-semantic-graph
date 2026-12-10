@@ -163,6 +163,20 @@ def build_all_fingerprints():
             "verses": verse_nodes
         }
 
+    # Standardize every feature (z-score) across the 114 Surahs before cosine.
+    # Raw features are all positive and on similar scales, which made almost every
+    # pair look ~99% similar; z-scores make the comparison discriminative.
+    dims = len(next(iter(feature_vectors.values())))
+    means = [sum(vec[i] for vec in feature_vectors.values()) / total_surahs for i in range(dims)]
+    stds = [
+        math.sqrt(sum((vec[i] - means[i]) ** 2 for vec in feature_vectors.values()) / total_surahs) or 1.0
+        for i in range(dims)
+    ]
+    feature_vectors = {
+        s: [(vec[i] - means[i]) / stds[i] for i in range(dims)]
+        for s, vec in feature_vectors.items()
+    }
+
     sequential_similarities = []
     macro_edges = []
 
@@ -208,7 +222,8 @@ def build_all_fingerprints():
         if (sum(rand_sims) / len(rand_sims)) >= real_mean_seq_sim:
             higher_count += 1
 
-    p_value = round(higher_count / trials, 4)
+    # Add-one estimate so the p-value is never reported as exactly 0.
+    p_value = round((higher_count + 1) / (trials + 1), 4)
 
     output = {
         "macro_stats": {

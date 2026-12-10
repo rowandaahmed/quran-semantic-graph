@@ -6,6 +6,10 @@ let currentLang = "ar";
 let selectedSurahId = null;
 let selectedVerseOcc = null;
 let activeDashboardView = "lexical"; // "lexical" | "semantic" | "fingerprint"
+let lastSemanticPayload = null; // آخر نتيجة بحث دلالي لإعادة رسمها عند تبديل اللغة
+let lastSemanticQuery = "";
+let latestSemanticReqId = 0; // لتجاهل ردود البحث القديمة إذا بدأ بحث أحدث
+const SEMANTIC_API_URL = (window.SEMANTIC_API_BASE || "") + "/api/semantic-search";
 
 const I18N = {
   ar: {
@@ -142,6 +146,247 @@ const I18N = {
   }
 };
 
+// نصوص الواجهة الإضافية (القائمة الجانبية، البحث الدلالي، البصمة) بثلاث لغات
+Object.assign(I18N.ar, {
+  navExplore: "مساحة الاستكشاف",
+  navLexical: "البحث الصرفي والجذري",
+  navSemantic: "البحث الدلالي المفاهيمي",
+  navFingerprint: "بصمة السورة والقرآن",
+  navUpcoming: "مختبرات قادمة",
+  navRhetoric: "التحولات البلاغية (قريباً)",
+  navStories: "شبكات القصص القرآني (قريباً)",
+  rightsReserved: "جميع الحقوق محفوظة",
+  statsBranchTitle: "إحصاءات العرض الحالي",
+  verseListTitle: "قائمة الآيات",
+  verseListHint: "اختر سورة لعرض آياتها هنا.",
+  lexicalSubtitle: "تحليل بنيوي وصرفي دقيق لمدونة MASAQ القرآنية",
+  semanticTitle: "البحث الدلالي المفاهيمي",
+  semanticSubtitle: "ربط المفاهيم العصرية والاستنتاجية بالآيات والسياقات القرآنية",
+  semanticPlaceholder: "ابحث عن مفهوم (مخابرات، إدارة أزمات، تفاوض)...",
+  semanticChipsLabel: "مفاهيم استنتاجية:",
+  semWelcomeTitle: "ابدأ الاستكشاف الدلالي المفاهيمي",
+  semWelcomeSub: "انقر على أحد المفاهيم التالية لعرض السور والآيات المرتبطة به",
+  semStatusPrompt: "اختر مفهوماً من البطاقات أو اكتب مفهوماً في شريط البحث",
+  semModeTitle: "وضع الاستكشاف الدلالي المفاهيمي",
+  semSuggested: "4 مفاهيم مقترحة للبدء",
+  semTools: "الأدوات المتاحة",
+  semToolsVal: "شبكة + سياق الآيات",
+  semState: "الحالة",
+  semStateVal: "بانتظار اختيار مفهوم",
+  semLoadingBtn: "جاري التحليل...",
+  semLoadingStatus: "جاري التحليل الدلالي والبحث...",
+  semResults: (t, n, s) => `نتائج «${t}»: ${n} شاهد في ${s} سورة`,
+  semOfflineTag: " (نتائج محفوظة مسبقاً)",
+  semError: (m) => `تعذر إتمام البحث الدلالي (${m})`,
+  semNoOffline: (list) => `البحث المفتوح بالذكاء الاصطناعي غير متاح في النسخة المنشورة حالياً. جرّب أحد المفاهيم الجاهزة: ${list}`,
+  semInference: "استنتاج مفاهيمي مباشر",
+  semExpansion: "توسيع دلالي",
+  semMatch: (p) => `تطابق ${p}%`,
+  semReason: "وجه الدلالة",
+  semTags: "الوسوم الصرفية (MASAQ)",
+  starterCards: [
+    { query: "فضاء", title: "فضاء", subtitle: "الآفاق الكونية والسماوات والملكوت" },
+    { query: "أمن قومي", title: "أمن قومي", subtitle: "حفظ الأمة والحدود والاستقرار والمنعة" },
+    { query: "مخابرات", title: "مخابرات", subtitle: "الاستطلاع واليقظة وتحليل المعلومات والستر" },
+    { query: "تفاوض دبلوماسي", title: "تفاوض دبلوماسي", subtitle: "المواثيق والعهود والحوار والسلم والصلح" }
+  ],
+  fpTitle: "بصمة السورة والقرآن الكريم",
+  fpSubtitle: "التمثيل البصري للإيقاع اللفظي والتوازن الصرفي لآيات القرآن",
+  fpScope: "نطاق البصمة البنيوية",
+  fpSurahMode: "بصمة سورة",
+  fpQuranMode: "بصمة القرآن",
+  fpChooseSurah: "اختر السورة:",
+  fpOption: (i, name, n) => `${i}. ${name} (${n} آية)`,
+  catNominal: "ثناء وتقرير",
+  catVerbal: "حركة وسرد",
+  catDirective: "دعاء / أمر / تشريع",
+  catWarning: "نفي / شرط / إنذار",
+  legendThickness: "سماكة الخط = كثافة المصطلحات المعجمية",
+  fpLocked: "مُثبّت بالنقر",
+  fpLength: "الطول",
+  fpContent: "المحتوى",
+  fpVerseTitle: (name, v) => `${name} — الآية ${v}`,
+  fpVerseLen: (c, w) => `${c} حرفاً (${w} كلمات)`,
+  fpSurahLen: (n, c) => `${n} آية | ${c} حرفاً`,
+  fpTwin: (name, p) => `أقرب سورة بنيوياً: ${name} (${p}%)`,
+  fpLines: "عدد خطوط البصمة (الآيات)",
+  fpVersesWords: (n, w) => `${n} آية | ${w} كلمة`,
+  fpBalance: "التوازن الصرفي (اسم / فعل)",
+  fpShift: "أول تحول أسلوبي",
+  fpShiftVal: (v) => `الآية ${v}`,
+  fpStable: "ثبات أسلوبي",
+  fpClosest: "أقرب سورة بنيوياً",
+  fpDistinctive: "الألفاظ الأكثر تفرداً (TF-IDF)",
+  fpSurahStatus: (name, n) => `بصمة ${name} (${n} خطاً) — مرّر الفأرة على أي خط لمعاينة الآية`,
+  fpSeqCorr: "معامل الترابط المتتالي",
+  fpPValue: "الدلالة الإحصائية (p-value)",
+  fpTrials: (t) => `${t} تجربة`,
+  fpQuranStatus: (sim, p) => `البصمة الكلية للقرآن (114 خطاً) — معامل الترابط المتتالي: ${sim} | ${p}`
+});
+
+Object.assign(I18N.en, {
+  navExplore: "Explore",
+  navLexical: "Morphology & Root Search",
+  navSemantic: "Conceptual Semantic Search",
+  navFingerprint: "Surah & Quran Fingerprint",
+  navUpcoming: "Coming Soon",
+  navRhetoric: "Rhetorical Shifts (soon)",
+  navStories: "Quranic Story Networks (soon)",
+  rightsReserved: "All rights reserved",
+  statsBranchTitle: "Current View Stats",
+  verseListTitle: "Verses",
+  verseListHint: "Select a Surah to list its verses here.",
+  lexicalSubtitle: "Fine-grained structural and morphological analysis of the MASAQ Quranic corpus",
+  semanticTitle: "Conceptual Semantic Search",
+  semanticSubtitle: "Linking modern and inferred concepts to Quranic verses and contexts",
+  semanticPlaceholder: "Search a concept (e.g. مخابرات، إدارة أزمات، تفاوض)...",
+  semanticChipsLabel: "Inferred concepts:",
+  semWelcomeTitle: "Start conceptual semantic exploration",
+  semWelcomeSub: "Click a concept below to see its related Surahs and verses",
+  semStatusPrompt: "Pick a concept card or type a concept in the search bar",
+  semModeTitle: "Conceptual semantic mode",
+  semSuggested: "4 suggested concepts",
+  semTools: "Available tools",
+  semToolsVal: "Graph + verse context",
+  semState: "Status",
+  semStateVal: "Waiting for a concept",
+  semLoadingBtn: "Analyzing...",
+  semLoadingStatus: "Running semantic analysis...",
+  semResults: (t, n, s) => `"${t}" results: ${n} verses across ${s} Surahs`,
+  semOfflineTag: " (pre-computed results)",
+  semError: (m) => `Semantic search failed (${m})`,
+  semNoOffline: (list) => `Open AI-powered search is not available on the published site yet. Try one of the ready concepts: ${list}`,
+  semInference: "Direct conceptual inference",
+  semExpansion: "Semantic expansion",
+  semMatch: (p) => `${p}% match`,
+  semReason: "Rationale",
+  semTags: "Morphological tags (MASAQ)",
+  starterCards: [
+    { query: "فضاء", title: "Space · فضاء", subtitle: "Cosmic horizons, the heavens and the dominion" },
+    { query: "أمن قومي", title: "National security · أمن قومي", subtitle: "Protecting the nation, borders, stability and strength" },
+    { query: "مخابرات", title: "Intelligence · مخابرات", subtitle: "Reconnaissance, vigilance, information analysis and secrecy" },
+    { query: "تفاوض دبلوماسي", title: "Diplomacy · تفاوض", subtitle: "Covenants, dialogue, peace and reconciliation" }
+  ],
+  fpTitle: "Surah & Quran Structural Voiceprint",
+  fpSubtitle: "Visualizing verbal rhythm and morphological balance across the Quran",
+  fpScope: "Fingerprint scope",
+  fpSurahMode: "Surah",
+  fpQuranMode: "Whole Quran",
+  fpChooseSurah: "Choose a Surah:",
+  fpOption: (i, name, n) => `${i}. ${name} (${n} verses)`,
+  catNominal: "Praise & assertion",
+  catVerbal: "Action & narrative",
+  catDirective: "Prayer / command / law",
+  catWarning: "Negation / condition / warning",
+  legendThickness: "Line thickness = lexical term density",
+  fpLocked: "Pinned",
+  fpLength: "Length",
+  fpContent: "Content",
+  fpVerseTitle: (name, v) => `${name} — Verse ${v}`,
+  fpVerseLen: (c, w) => `${c} letters (${w} words)`,
+  fpSurahLen: (n, c) => `${n} verses | ${c} letters`,
+  fpTwin: (name, p) => `Closest structural Surah: ${name} (${p}%)`,
+  fpLines: "Fingerprint lines (verses)",
+  fpVersesWords: (n, w) => `${n} verses | ${w} words`,
+  fpBalance: "Noun / verb balance",
+  fpShift: "First stylistic shift",
+  fpShiftVal: (v) => `Verse ${v}`,
+  fpStable: "Stylistically stable",
+  fpClosest: "Closest structural Surah",
+  fpDistinctive: "Most distinctive stems (TF-IDF)",
+  fpSurahStatus: (name, n) => `${name} fingerprint (${n} lines) — hover any line to preview the verse`,
+  fpSeqCorr: "Sequential similarity",
+  fpPValue: "Statistical significance (p-value)",
+  fpTrials: (t) => `${t} permutations`,
+  fpQuranStatus: (sim, p) => `Whole-Quran fingerprint (114 lines) — sequential similarity: ${sim} | ${p}`
+});
+
+Object.assign(I18N.tr, {
+  navExplore: "Keşif Alanı",
+  navLexical: "Morfoloji ve Kök Arama",
+  navSemantic: "Kavramsal Anlam Arama",
+  navFingerprint: "Sure ve Kur'an Parmak İzi",
+  navUpcoming: "Yakında",
+  navRhetoric: "Belâgat Geçişleri (yakında)",
+  navStories: "Kur'an Kıssa Ağları (yakında)",
+  rightsReserved: "Tüm hakları saklıdır",
+  statsBranchTitle: "Mevcut Görünüm İstatistikleri",
+  verseListTitle: "Ayetler",
+  verseListHint: "Ayetlerini burada listelemek için bir sure seçin.",
+  lexicalSubtitle: "MASAQ Kur'an derleminin yapısal ve morfolojik analizi",
+  semanticTitle: "Kavramsal Anlam Arama",
+  semanticSubtitle: "Çağdaş ve çıkarımsal kavramları Kur'an ayetleri ve bağlamlarıyla ilişkilendirme",
+  semanticPlaceholder: "Bir kavram arayın (örn: مخابرات، إدارة أزمات، تفاوض)...",
+  semanticChipsLabel: "Çıkarımsal kavramlar:",
+  semWelcomeTitle: "Kavramsal anlam keşfine başlayın",
+  semWelcomeSub: "İlgili sure ve ayetleri görmek için aşağıdaki kavramlardan birine tıklayın",
+  semStatusPrompt: "Bir kavram kartı seçin veya arama çubuğuna bir kavram yazın",
+  semModeTitle: "Kavramsal anlam modu",
+  semSuggested: "4 önerilen kavram",
+  semTools: "Araçlar",
+  semToolsVal: "Ağ + ayet bağlamı",
+  semState: "Durum",
+  semStateVal: "Kavram seçimi bekleniyor",
+  semLoadingBtn: "Analiz ediliyor...",
+  semLoadingStatus: "Anlamsal analiz yapılıyor...",
+  semResults: (t, n, s) => `"${t}" sonuçları: ${s} surede ${n} ayet`,
+  semOfflineTag: " (önceden hesaplanmış sonuçlar)",
+  semError: (m) => `Anlamsal arama tamamlanamadı (${m})`,
+  semNoOffline: (list) => `Yapay zekâ destekli açık arama yayındaki sitede henüz kullanılamıyor. Hazır kavramlardan birini deneyin: ${list}`,
+  semInference: "Doğrudan kavramsal çıkarım",
+  semExpansion: "Anlamsal genişleme",
+  semMatch: (p) => `%${p} eşleşme`,
+  semReason: "Gerekçe",
+  semTags: "Morfolojik etiketler (MASAQ)",
+  starterCards: [
+    { query: "فضاء", title: "Uzay · فضاء", subtitle: "Kozmik ufuklar, gökler ve melekût" },
+    { query: "أمن قومي", title: "Ulusal güvenlik · أمن قومي", subtitle: "Ümmetin, sınırların ve istikrarın korunması" },
+    { query: "مخابرات", title: "İstihbarat · مخابرات", subtitle: "Keşif, uyanıklık, bilgi analizi ve gizlilik" },
+    { query: "تفاوض دبلوماسي", title: "Diplomasi · تفاوض", subtitle: "Ahitler, diyalog, barış ve uzlaşma" }
+  ],
+  fpTitle: "Sure ve Kur'an Yapısal Parmak İzi",
+  fpSubtitle: "Kur'an ayetlerinde lafzî ritim ve morfolojik dengenin görselleştirilmesi",
+  fpScope: "Parmak izi kapsamı",
+  fpSurahMode: "Sure",
+  fpQuranMode: "Tüm Kur'an",
+  fpChooseSurah: "Sure seçin:",
+  fpOption: (i, name, n) => `${i}. ${name} (${n} ayet)`,
+  catNominal: "Övgü ve tespit",
+  catVerbal: "Eylem ve anlatı",
+  catDirective: "Dua / emir / hüküm",
+  catWarning: "Olumsuzluk / şart / uyarı",
+  legendThickness: "Çizgi kalınlığı = sözcüksel terim yoğunluğu",
+  fpLocked: "Sabitlendi",
+  fpLength: "Uzunluk",
+  fpContent: "İçerik",
+  fpVerseTitle: (name, v) => `${name} — Ayet ${v}`,
+  fpVerseLen: (c, w) => `${c} harf (${w} kelime)`,
+  fpSurahLen: (n, c) => `${n} ayet | ${c} harf`,
+  fpTwin: (name, p) => `Yapısal olarak en yakın sure: ${name} (%${p})`,
+  fpLines: "Parmak izi çizgileri (ayetler)",
+  fpVersesWords: (n, w) => `${n} ayet | ${w} kelime`,
+  fpBalance: "İsim / fiil dengesi",
+  fpShift: "İlk üslup geçişi",
+  fpShiftVal: (v) => `Ayet ${v}`,
+  fpStable: "Üslup sabit",
+  fpClosest: "Yapısal olarak en yakın sure",
+  fpDistinctive: "En ayırt edici gövdeler (TF-IDF)",
+  fpSurahStatus: (name, n) => `${name} parmak izi (${n} çizgi) — ayeti görmek için bir çizginin üzerine gelin`,
+  fpSeqCorr: "Ardışık benzerlik",
+  fpPValue: "İstatistiksel anlamlılık (p-değeri)",
+  fpTrials: (t) => `${t} permütasyon`,
+  fpQuranStatus: (sim, p) => `Tüm Kur'an parmak izi (114 çizgi) — ardışık benzerlik: ${sim} | ${p}`
+});
+
+// p-value من اختبار التبديل: إذا لم تتجاوز أي تجربة القيمة الحقيقية نعرضها كحد أعلى
+function formatPValue(stats) {
+  const p = Number(stats.permutation_p_value);
+  const minP = 1 / (stats.trials || 1000);
+  if (!Number.isFinite(p)) return "p = —";
+  if (p <= minP + 1e-9) return `p ≤ ${minP.toFixed(3)}`;
+  return `p = ${p}`;
+}
+
 const SURAH_NAMES_TR = {
   1:"Fatiha",2:"Bakara",3:"Al-i İmran",4:"Nisa",5:"Maide",6:"En'am",7:"A'raf",8:"Enfal",9:"Tevbe",10:"Yunus",
   11:"Hud",12:"Yusuf",13:"Ra'd",14:"İbrahim",15:"Hicr",16:"Nahl",17:"İsra",18:"Kehf",19:"Meryem",20:"Taha",
@@ -203,26 +448,274 @@ function setLanguage(lang) {
     if (dict[key]) el.title = dict[key];
   });
 
-  if (quranData && activeDashboardView !== "fingerprint") {
-    runSearch(lastQuery);
-    if (selectedSurahId && currentMatchesBySurah[selectedSurahId]) {
-      expandSurahNode(selectedSurahId);
-      if (selectedVerseOcc) {
-        showVerseContext(selectedSurahId, selectedVerseOcc.v, selectedVerseOcc);
+  applyViewChrome();
+  if (!quranData) return;
+
+  if (activeDashboardView === "fingerprint") {
+    if (fingerprintData) {
+      populateFingerprintSelect();
+      if (currentFpSubMode === "surah") {
+        renderSurahFingerprint(Number(document.getElementById("fpSurahSelect").value || 1));
+      } else {
+        renderWholeQuranFingerprint();
       }
+    }
+    return;
+  }
+
+  // حفظ الاختيار الحالي قبل إعادة الرسم حتى لا تضيع النتائج عند تبديل اللغة
+  const keepSurah = selectedSurahId;
+  const keepOcc = selectedVerseOcc;
+
+  if (activeDashboardView === "semantic") {
+    if (lastSemanticPayload) {
+      renderSemanticResults(lastSemanticPayload, lastSemanticQuery, { surahId: keepSurah, occ: keepOcc });
+    } else {
+      showSemanticWelcomeBoard();
+    }
+    return;
+  }
+
+  runSearch(lastQuery);
+  if (keepSurah && currentMatchesBySurah[keepSurah]) {
+    expandSurahNode(keepSurah);
+    if (keepOcc) {
+      showVerseContext(keepSurah, keepOcc.v, keepOcc);
     }
   }
 }
 
+// عناوين الشريط العلوي حسب القسم واللغة الحالية
+function applyViewChrome() {
+  const dict = I18N[currentLang];
+  const viewTitle = document.getElementById("viewTitle");
+  const viewSubtitle = document.getElementById("viewSubtitle");
+  const input = document.getElementById("searchInput");
+  let title = dict.title;
+  let subtitle = dict.lexicalSubtitle;
+  let placeholder = dict.searchPlaceholder;
+  if (activeDashboardView === "fingerprint") {
+    title = dict.fpTitle;
+    subtitle = dict.fpSubtitle;
+  } else if (activeDashboardView === "semantic") {
+    title = dict.semanticTitle;
+    subtitle = dict.semanticSubtitle;
+    placeholder = dict.semanticPlaceholder;
+  }
+  if (viewTitle) viewTitle.textContent = title;
+  if (viewSubtitle) viewSubtitle.textContent = subtitle;
+  if (input) input.placeholder = placeholder;
+}
+
 function normalizeArabic(text) {
   return (text || "")
-    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "")
     .replace(/[إأآٱا]/g, "ا")
     .replace(/ى/g, "ي")
     .replace(/ؤ/g, "ء")
     .replace(/ئ/g, "ء")
     .trim();
 }
+
+function getCandidateRootPatterns(normStr) {
+  const patterns = new Set();
+  if (!normStr) return patterns;
+  patterns.add(normStr);
+
+  // إزالة ألف اسم الفاعل بعد الحرف الأول (مثال: قانت -> قنت)
+  if (normStr.length >= 4 && normStr[1] === "ا") {
+    patterns.add(normStr[0] + normStr.slice(2));
+  }
+
+  // إزالة البادئات الشائعة (ال، ا، است، يت، تت، نت، ات) لإبراز الجذر المحتمل
+  const prefixes = ["ال", "است", "يت", "تت", "نت", "ات", "ا"];
+  for (const p of prefixes) {
+    if (normStr.startsWith(p) && normStr.length - p.length >= 3) {
+      const stripped = normStr.slice(p.length);
+      patterns.add(stripped);
+      if (stripped.length >= 4 && stripped[1] === "ا") {
+        patterns.add(stripped[0] + stripped.slice(2));
+      }
+    }
+  }
+
+  // استخراج ثلاثيات حروف متجاورة كمرشحات جذرية مساعدة عند البحث بجذر ثلاثي
+  if (normStr.length >= 3) {
+    for (let i = 0; i <= normStr.length - 3; i++) {
+      patterns.add(normStr.slice(i, i + 3));
+    }
+  }
+
+  return patterns;
+}
+
+function doesStemMatchQuery(rawStem, q) {
+  const stemNorm = normalizeArabic(rawStem);
+  if (!stemNorm || !q) return false;
+
+  if (stemNorm === q || stemNorm.includes(q) || q.includes(stemNorm)) {
+    return true;
+  }
+
+  const qPatterns = getCandidateRootPatterns(q);
+  const stemPatterns = getCandidateRootPatterns(stemNorm);
+
+  for (const qp of qPatterns) {
+    if (qp.length >= 3 && (stemNorm.includes(qp) || stemPatterns.has(qp))) {
+      return true;
+    }
+  }
+
+  for (const sp of stemPatterns) {
+    if (sp.length >= 3 && qPatterns.has(sp)) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+function clearStageForModeSwitch() {
+  lastQuery = "";
+  lastSemanticPayload = null;
+  lastSemanticQuery = "";
+  latestSemanticReqId++;
+  currentMatchesBySurah = {};
+  window._lastExpandedSurah = null;
+  window._lastExpandedPos = null;
+
+  const inputEl =
+    document.getElementById("searchInput") ||
+    document.querySelector('input[type="search"], input[type="text"]');
+  if (inputEl) {
+    inputEl.value = "";
+  }
+
+  if (typeof cy !== "undefined" && cy) {
+    cy.stop(true, true);
+    cy.elements().remove();
+  }
+
+  if (typeof updateCorpusStats === "function") updateCorpusStats([]);
+  if (typeof renderSurahColumnList === "function") renderSurahColumnList([]);
+  if (typeof resetVerseListPanel === "function") resetVerseListPanel();
+  if (typeof resetInspectorPanel === "function") resetInspectorPanel();
+
+  const statusEl = document.getElementById("statusOverlay");
+  if (statusEl) {
+    statusEl.textContent = "";
+  }
+}
+
+function runSearch(rawQuery) {
+  if (!quranData) return;
+  const q = normalizeArabic(rawQuery);
+  if (!q) {
+    clearStageForModeSwitch();
+    return;
+  }
+
+  const dict = I18N[currentLang];
+  lastQuery = rawQuery;
+
+  if (activeDashboardView === "semantic") {
+    runSemanticSearch(rawQuery);
+    return;
+  }
+
+  window._lastExpandedSurah = null;
+  window._lastExpandedPos = null;
+  resetInspectorPanel();
+
+  const selectedMorph = document.getElementById("morphFilter").value;
+  const selectedPhrasal = document.getElementById("phrasalFilter").value;
+  const showCooccur = document.getElementById("cooccurToggle").checked;
+
+  const matchedOccs = [];
+  const seenOccKeys = new Set();
+
+  for (const [stem, occs] of Object.entries(quranData.stems)) {
+    if (doesStemMatchQuery(stem, q)) {
+      occs.forEach((o) => {
+        const morphOk = selectedMorph === "ALL" || o.tag === selectedMorph;
+        const phrasalOk = selectedPhrasal === "ALL" || o.pfn === selectedPhrasal;
+        if (morphOk && phrasalOk) {
+          const uniqueKey = `${o.s}:${o.v}:${o.w || ""}:${o.tag || ""}:${o.pfn || ""}`;
+          if (!seenOccKeys.has(uniqueKey)) {
+            seenOccKeys.add(uniqueKey);
+            matchedOccs.push(o);
+          }
+        }
+      });
+    }
+  }
+
+  updateCorpusStats(matchedOccs);
+
+  currentMatchesBySurah = {};
+  matchedOccs.forEach((occ) => {
+    if (!currentMatchesBySurah[occ.s]) currentMatchesBySurah[occ.s] = [];
+    currentMatchesBySurah[occ.s].push(occ);
+  });
+
+  const surahIds = Object.keys(currentMatchesBySurah)
+    .map(Number)
+    .sort((a, b) => currentMatchesBySurah[b].length - currentMatchesBySurah[a].length);
+
+  renderSurahColumnList(surahIds);
+
+  document.getElementById("statusOverlay").textContent =
+    dict.statusSummary(rawQuery, matchedOccs.length, surahIds.length);
+
+  const elements = [
+    { data: { id: "concept", label: rawQuery, type: "concept" } }
+  ];
+
+  surahIds.forEach((sId) => {
+    const count = currentMatchesBySurah[sId].length;
+    const surahName = getSurahName(sId);
+    elements.push({
+      data: {
+        id: `s_${sId}`,
+        label: `${surahName}\n(${count})`,
+        type: "surah",
+        surahId: sId,
+        size: Math.min(78, 58 + count * 1.5)
+      }
+    });
+    elements.push({
+      data: {
+        id: `e_c_${sId}`,
+        source: "concept",
+        target: `s_${sId}`,
+        edgeType: "hierarchy",
+        label: `${count}`
+      }
+    });
+  });
+
+  if (showCooccur) {
+    elements.push(...computeSurahCooccurrenceEdges(surahIds));
+  }
+
+  cy.stop(true, true);
+  cy.elements().remove();
+  cy.add(elements);
+  const lay = cy.layout({
+    name: "cose",
+    animate: false,
+    fit: false,
+    nodeRepulsion: 16000,
+    idealEdgeLength: 130,
+    nodeOverlap: 18,
+    gravity: 0.45
+  });
+  lay.on("layoutstop", () => {
+    cy.fit(undefined, 28);
+  });
+  lay.run();
+}
+
 
 async function init() {
   const status = document.getElementById("statusOverlay");
@@ -401,6 +894,7 @@ function resetInspectorPanel() {
   const hintEl = document.getElementById("inspectorHint");
   if (container) container.innerHTML = "";
   if (hintEl) hintEl.style.display = "block";
+  renderContextExtensionBlocks([]);
 }
 
 function computeSurahCooccurrenceEdges(surahIds) {
@@ -523,99 +1017,46 @@ function renderSurahColumnList(surahIds) {
   });
 }
 
-function runSearch(rawQuery) {
-  if (!quranData) return;
-  const dict = I18N[currentLang];
-  lastQuery = rawQuery;
 
-  if (activeDashboardView === "semantic") {
-    runSemanticSearch(rawQuery);
-    return;
+
+function resetVerseListPanel() {
+  const listEl = document.getElementById("verseColumnList");
+  const badgeEl = document.getElementById("verseCountBadge");
+  const dict = (typeof I18N !== "undefined" && I18N[currentLang]) || {};
+  if (badgeEl) badgeEl.textContent = "0";
+  if (listEl) {
+    listEl.innerHTML = `<p class="muted-hint small-hint">${dict.verseListHint || "اختر سورة لعرض آياتها هنا."}</p>`;
   }
+}
 
-  window._lastExpandedSurah = null;
-  window._lastExpandedPos = null;
-  resetInspectorPanel();
+function renderVerseColumnList(surahId, verseGroups, activeVerseId = null) {
+  const listEl = document.getElementById("verseColumnList");
+  const badgeEl = document.getElementById("verseCountBadge");
+  if (!listEl || !badgeEl) return;
 
-  const q = normalizeArabic(rawQuery);
-  if (!q) return;
+  const dict = (typeof I18N !== "undefined" && I18N[currentLang]) || {};
+  badgeEl.textContent = verseGroups.length;
+  listEl.innerHTML = "";
 
-  const selectedMorph = document.getElementById("morphFilter").value;
-  const selectedPhrasal = document.getElementById("phrasalFilter").value;
-  const showCooccur = document.getElementById("cooccurToggle").checked;
-
-  const matchedOccs = [];
-  for (const [stem, occs] of Object.entries(quranData.stems)) {
-    if (stem === q || stem.includes(q)) {
-      occs.forEach((o) => {
-        const morphOk = selectedMorph === "ALL" || o.tag === selectedMorph;
-        const phrasalOk = selectedPhrasal === "ALL" || o.pfn === selectedPhrasal;
-        if (morphOk && phrasalOk) {
-          matchedOccs.push(o);
-        }
-      });
-    }
-  }
-
-  updateCorpusStats(matchedOccs);
-
-  currentMatchesBySurah = {};
-  matchedOccs.forEach((occ) => {
-    if (!currentMatchesBySurah[occ.s]) currentMatchesBySurah[occ.s] = [];
-    currentMatchesBySurah[occ.s].push(occ);
-  });
-
-  const surahIds = Object.keys(currentMatchesBySurah)
-    .map(Number)
-    .sort((a, b) => currentMatchesBySurah[b].length - currentMatchesBySurah[a].length);
-
-  renderSurahColumnList(surahIds);
-
-  document.getElementById("statusOverlay").textContent =
-    dict.statusSummary(rawQuery, matchedOccs.length, surahIds.length);
-
-  const elements = [
-    { data: { id: "concept", label: rawQuery, type: "concept" } }
-  ];
-
-  surahIds.forEach((sId) => {
-    const count = currentMatchesBySurah[sId].length;
-    const surahName = getSurahName(sId);
-    elements.push({
-      data: {
-        id: `s_${sId}`,
-        label: `${surahName}\n(${count})`,
-        type: "surah",
-        surahId: sId,
-        size: Math.min(78, 58 + count * 1.5)
+  verseGroups.forEach((group) => {
+    const verseText = (quranData && quranData.verses && quranData.verses[`${surahId}:${group.v}`]) || "";
+    const mult = group.items.length > 1 ? ` (×${group.items.length})` : "";
+    const verseLabel = typeof dict.verseNode === "function" ? dict.verseNode(group.v) : `آية ${group.v}`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `verse-row-btn ${group.v === activeVerseId ? "active" : ""}`;
+    btn.dataset.verseId = group.v;
+    btn.innerHTML = `
+      <span>${verseLabel}${mult}</span>
+      <span class="verse-row-snippet">${verseText}</span>
+    `;
+    btn.addEventListener("click", () => {
+      if (typeof showVerseContext === "function") {
+        showVerseContext(surahId, group.v, group.items[0], verseGroups);
       }
     });
-    elements.push({
-      data: {
-        id: `e_c_${sId}`,
-        source: "concept",
-        target: `s_${sId}`,
-        edgeType: "hierarchy",
-        label: `${count}`
-      }
-    });
+    listEl.appendChild(btn);
   });
-
-  if (showCooccur) {
-    elements.push(...computeSurahCooccurrenceEdges(surahIds));
-  }
-
-  cy.stop(true, true);
-  cy.elements().remove();
-  cy.add(elements);
-  cy.layout({
-    name: "cose",
-    animate: false,
-    fit: true,
-    padding: 36,
-    nodeRepulsion: 9500,
-    idealEdgeLength: 105
-  }).run();
 }
 
 function expandSurahNode(surahId) {
@@ -650,6 +1091,7 @@ function expandSurahNode(surahId) {
     byVerse.get(occ.v).items.push(occ);
   });
 
+  renderVerseColumnList(surahId, verseGroups, verseGroups[0]?.v || null);
   const surahNode = cy.getElementById(`s_${surahId}`);
   const conceptNode = cy.getElementById("concept");
   if (!surahNode.length) return;
@@ -730,7 +1172,25 @@ function expandSurahNode(surahId) {
   }
 }
 
-function showVerseContext(surahId, verseId, occ, verseGroups = null) {
+function renderContextExtensionBlocks(blocks = []) {
+  const slot = document.getElementById("contextExtensionsSlot");
+  if (!slot) return;
+  if (!Array.isArray(blocks) || blocks.length === 0) {
+    slot.innerHTML = "";
+    return;
+  }
+  slot.innerHTML = blocks
+    .map(
+      (b) => `
+      <section class="verse-card context-ext-card" data-ext-id="${b.id || ""}">
+        <div class="verse-header"><span>${b.title || ""}</span></div>
+        <div class="context-ext-body">${b.html || ""}</div>
+      </section>`
+    )
+    .join("");
+}
+
+function showVerseContext(surahId, verseId, occ, verseGroups = null, extraBlocks = []) {
   const dict = I18N[currentLang];
   selectedSurahId = surahId;
   selectedVerseOcc = occ;
@@ -759,7 +1219,9 @@ function showVerseContext(surahId, verseId, occ, verseGroups = null) {
   const nextText = quranData.verses[`${surahId}:${verseId + 1}`];
 
   const activeGroup = verseGroups.find((g) => g.v === verseId);
-  const wordsToHighlight = activeGroup ? [...new Set(activeGroup.items.map((i) => i.w))] : [occ.w];
+  const wordsToHighlight = activeGroup
+    ? [...new Set(activeGroup.items.map((i) => i.w))]
+    : [occ && occ.w];
   let highlighted = currText;
   wordsToHighlight.forEach((w) => {
     if (w) {
@@ -775,23 +1237,24 @@ function showVerseContext(surahId, verseId, occ, verseGroups = null) {
   });
   pillsHtml += `</div>`;
 
-  const itemsList = activeGroup ? activeGroup.items : [occ];
+  const itemsList = activeGroup ? activeGroup.items : occ ? [occ] : [];
   const metaRowsHtml = itemsList
     .map((item) => {
       if (item.isSemantic && item.semanticMeta) {
         const sm = item.semanticMeta;
-        const badgeText = sm.match_type === "conceptual_inference" ? "استنتاج مفاهيمي مباشر" : "توسيع دلالي";
+        const badgeText =
+          sm.match_type === "conceptual_inference" ? dict.semInference : dict.semExpansion;
         const tagsBadges = (sm.morph_tags || [])
           .map((t) => `<span class="tag-pill">${t}</span>`)
           .join(" ");
         return `
-        <div class="morph-meta" style="background:#fdf8f3; border-right:3px solid #c86d3b;">
+        <div class="morph-meta" style="background:#fdf8f3; border-inline-start:3px solid #c86d3b;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
             <strong style="color:#c86d3b;">${badgeText}</strong>
-            <span style="background:#2c5e4f; color:#fff; padding:1px 7px; border-radius:99px; font-size:0.74rem; font-weight:700;">تطابق ${Math.round(sm.score * 100)}%</span>
+            <span style="background:#2c5e4f; color:#fff; padding:1px 7px; border-radius:99px; font-size:0.74rem; font-weight:700;">${dict.semMatch(Math.round(sm.score * 100))}</span>
           </div>
-          <div style="color:#231b17; line-height:1.55; margin-bottom:6px;"><strong>وجه الدلالة:</strong> ${sm.reason}</div>
-          <div><strong>الوسوم الصرفية (MASAQ):</strong> ${tagsBadges || "—"}</div>
+          <div style="color:#231b17; line-height:1.55; margin-bottom:6px;"><strong>${dict.semReason}:</strong> ${sm.reason}</div>
+          <div><strong>${dict.semTags}:</strong> ${tagsBadges || "—"}</div>
         </div>`;
       }
       return `
@@ -804,6 +1267,15 @@ function showVerseContext(surahId, verseId, occ, verseGroups = null) {
     .join("");
 
   let html = pillsHtml;
+
+  if (prevText) {
+    html += `
+      <div class="verse-card context prev-verse">
+        <div class="verse-header"><span>${dict.prevContext(surahName, verseId - 1)}</span></div>
+        <div class="ayah-text">${prevText}</div>
+      </div>`;
+  }
+
   html += `
     <div class="verse-card primary-verse" id="targetVerseCard">
       <div class="verse-header">
@@ -814,25 +1286,20 @@ function showVerseContext(surahId, verseId, occ, verseGroups = null) {
       ${metaRowsHtml}
     </div>`;
 
-  if (prevText) {
-    html += `
-      <div class="verse-card context">
-        <div class="verse-header"><span>${dict.prevContext(surahName, verseId - 1)}</span></div>
-        <div class="ayah-text">${prevText}</div>
-      </div>`;
-  }
-
   if (nextText) {
     html += `
-      <div class="verse-card context">
+      <div class="verse-card context next-verse">
         <div class="verse-header"><span>${dict.nextContext(surahName, verseId + 1)}</span></div>
         <div class="ayah-text">${nextText}</div>
       </div>`;
   }
 
   container.innerHTML = html;
-  if (container.scrollHeight > container.clientHeight) {
-    container.scrollTop = 0;
+  renderContextExtensionBlocks(extraBlocks);
+
+  const contextCol = document.getElementById("contextColumn");
+  if (contextCol) {
+    contextCol.scrollTop = 0;
   }
 
   container.querySelectorAll(".verse-jump-pill").forEach((btn) => {
@@ -840,11 +1307,13 @@ function showVerseContext(surahId, verseId, occ, verseGroups = null) {
       const targetV = Number(btn.dataset.v);
       const targetGroup = verseGroups.find((g) => g.v === targetV);
       if (targetGroup) {
-        showVerseContext(surahId, targetV, targetGroup.items[0], verseGroups);
+        showVerseContext(surahId, targetV, targetGroup.items[0], verseGroups, extraBlocks);
       }
     });
   });
 }
+
+
 
 document.querySelectorAll(".lang-btn").forEach((btn) => {
   btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
@@ -893,40 +1362,49 @@ const CATEGORY_COLORS = {
   warning: "#dc2626"
 };
 
-const CATEGORY_LABELS = {
-  nominal: "ثناء وتقرير (اسمي)",
-  verbal: "حركة وسرد (فعلي)",
-  directive: "دعاء / أمر / تشريع",
-  warning: "نفي / شرط / إنذار"
-};
+function getCategoryLabel(category) {
+  const dict = I18N[currentLang];
+  const map = {
+    nominal: dict.catNominal,
+    verbal: dict.catVerbal,
+    directive: dict.catDirective,
+    warning: dict.catWarning
+  };
+  return map[category] || category;
+}
 
 async function loadFingerprintData() {
   if (fingerprintData) return fingerprintData;
   const res = await fetch(`./data/quran_fingerprints.json?v=${Date.now()}`);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   fingerprintData = await res.json();
-
-  const select = document.getElementById("fpSurahSelect");
-  if (select) {
-    select.innerHTML = "";
-    for (let i = 1; i <= 114; i++) {
-      const s = fingerprintData.surahs[String(i)];
-      const opt = document.createElement("option");
-      opt.value = i;
-      opt.textContent = `${i}. ${s.name} (${s.num_verses} آية)`;
-      select.appendChild(opt);
-    }
-    select.value = "1";
-  }
+  populateFingerprintSelect();
   return fingerprintData;
+}
+
+function populateFingerprintSelect() {
+  const select = document.getElementById("fpSurahSelect");
+  if (!select || !fingerprintData) return;
+  const dict = I18N[currentLang];
+  const current = select.value || "1";
+  select.innerHTML = "";
+  for (let i = 1; i <= 114; i++) {
+    const s = fingerprintData.surahs[String(i)];
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = dict.fpOption(i, getSurahName(i), s.num_verses);
+    select.appendChild(opt);
+  }
+  select.value = current;
 }
 
 function updateInspectorCard(it, isLocked = false) {
   if (!it) return;
+  const dict = I18N[currentLang];
   const hint = document.getElementById("inspectorHint");
   if (hint) hint.style.display = "none";
   const badge = isLocked
-    ? `<span style="background:#c59b27; color:#102a22; padding:2px 8px; border-radius:6px; font-size:0.75rem; font-weight:700;">مُثبّت بالنقر</span>`
+    ? `<span style="background:#c59b27; color:#102a22; padding:2px 8px; border-radius:6px; font-size:0.75rem; font-weight:700;">${dict.fpLocked}</span>`
     : "";
   document.getElementById("inspectorContent").innerHTML = `
     <div class="verse-card" style="border-right: 4px solid ${CATEGORY_COLORS[it.category]};">
@@ -935,7 +1413,7 @@ function updateInspectorCard(it, isLocked = false) {
         ${badge}
       </div>
       <div style="font-size:0.82rem; color:#475569; margin:4px 0;">
-        <strong>الطول:</strong> ${it.lengthLabel} | <strong>المحتوى:</strong> ${CATEGORY_LABELS[it.category]}
+        <strong>${dict.fpLength}:</strong> ${it.lengthLabel} | <strong>${dict.fpContent}:</strong> ${getCategoryLabel(it.category)}
       </div>
       <div class="verse-text" style="margin-top:8px; font-size:1.08rem;">${it.text}</div>
     </div>
@@ -1077,14 +1555,16 @@ function renderSurahFingerprint(surahId) {
   if (!fingerprintData) return;
   const profile = fingerprintData.surahs[String(surahId)];
   if (!profile) return;
+  const dict = I18N[currentLang];
+  const surahName = getSurahName(Number(surahId));
 
   hoverMouseX = null;
   lockedBarIndex = null;
 
   const items = profile.verses.map((v) => ({
-    title: `${profile.name} — الآية ${v.v}`,
+    title: dict.fpVerseTitle(surahName, v.v),
     lengthVal: v.chars || v.words || 1,
-    lengthLabel: `${v.chars || 0} حرفاً (${v.words} كلمات)`,
+    lengthLabel: dict.fpVerseLen(v.chars || 0, v.words),
     category: v.category || "nominal",
     densityVal: v.density || 0.05,
     text: v.text || ""
@@ -1096,35 +1576,36 @@ function renderSurahFingerprint(surahId) {
     .map((s) => `<span class="fp-stem-chip">${s.stem} (${s.count})</span>`)
     .join(" ");
 
+  const closest = profile.closest_surah;
   document.getElementById("fpSummaryMetrics").innerHTML = `
     <div class="stat-box">
-      <div class="stat-title">عدد خطوط البصمة (الآيات)</div>
-      <div class="stat-val">${profile.num_verses} آية | ${profile.total_words} كلمة</div>
+      <div class="stat-title">${dict.fpLines}</div>
+      <div class="stat-val">${dict.fpVersesWords(profile.num_verses, profile.total_words)}</div>
     </div>
     <div class="stat-box">
-      <div class="stat-title">التوازن الصرفي (اسم / فعل)</div>
-      <div class="stat-val">${Math.round(profile.noun_ratio * 100)}% اسم | ${Math.round(profile.verb_ratio * 100)}% فعل</div>
+      <div class="stat-title">${dict.fpBalance}</div>
+      <div class="stat-val">${dict.statRatioVal(Math.round(profile.noun_ratio * 100), Math.round(profile.verb_ratio * 100))}</div>
     </div>
     <div class="stat-box">
-      <div class="stat-title">أول تحول أسلوبي</div>
-      <div class="stat-val">${profile.shift_verse ? `الآية ${profile.shift_verse}` : "ثبات أسلوبي"}</div>
+      <div class="stat-title">${dict.fpShift}</div>
+      <div class="stat-val">${profile.shift_verse ? dict.fpShiftVal(profile.shift_verse) : dict.fpStable}</div>
     </div>
     <div class="stat-box">
-      <div class="stat-title">أقرب سورة بنيوياً</div>
-      <div class="stat-val">${profile.closest_surah.name} (${Math.round(profile.closest_surah.similarity * 100)}%)</div>
+      <div class="stat-title">${dict.fpClosest}</div>
+      <div class="stat-val">${getSurahName(closest.id)} (${Math.round(closest.similarity * 100)}%)</div>
     </div>
     <div class="stat-box" style="grid-column: 1 / -1;">
-      <div class="stat-title">الألفاظ الأكثر تفرداً (TF-IDF)</div>
+      <div class="stat-title">${dict.fpDistinctive}</div>
       <div style="margin-top:4px;">${stemsBadges}</div>
     </div>
   `;
 
-  document.getElementById("statusOverlay").textContent =
-    `بصمة ${profile.name} (${profile.num_verses} خطاً) — مرّري الفأرة على أي خط لمعاينة الآية`;
+  document.getElementById("statusOverlay").textContent = dict.fpSurahStatus(surahName, profile.num_verses);
 }
 
 function renderWholeQuranFingerprint() {
   if (!fingerprintData) return;
+  const dict = I18N[currentLang];
 
   hoverMouseX = null;
   lockedBarIndex = null;
@@ -1135,31 +1616,32 @@ function renderWholeQuranFingerprint() {
     const totalChars = prof.verses.reduce((acc, v) => acc + (v.chars || v.words || 1), 0);
     const cat = prof.verb_ratio > prof.noun_ratio ? "verbal" : "nominal";
     items.push({
-      title: `${s}. ${prof.name}`,
+      title: `${s}. ${getSurahName(s)}`,
       lengthVal: totalChars,
-      lengthLabel: `${prof.num_verses} آية | ${totalChars} حرفاً`,
+      lengthLabel: dict.fpSurahLen(prof.num_verses, totalChars),
       category: cat,
       densityVal: prof.distinctive_stems[0]?.score || 0.1,
-      text: `أقرب توأم بنيوي: ${prof.closest_surah.name} (${Math.round(prof.closest_surah.similarity * 100)}%)`
+      text: dict.fpTwin(getSurahName(prof.closest_surah.id), Math.round(prof.closest_surah.similarity * 100))
     });
   }
 
   drawBarsOnCanvas(items, true);
 
   const stats = fingerprintData.macro_stats;
+  const pText = formatPValue(stats);
   document.getElementById("fpSummaryMetrics").innerHTML = `
     <div class="stat-box">
-      <div class="stat-title">معامل الترابط المتتالي</div>
+      <div class="stat-title">${dict.fpSeqCorr}</div>
       <div class="stat-val">${stats.mean_sequential_similarity}</div>
     </div>
     <div class="stat-box">
-      <div class="stat-title">الدلالة الإحصائية (p-value)</div>
-      <div class="stat-val">${stats.permutation_p_value} (${stats.trials} تجربة)</div>
+      <div class="stat-title">${dict.fpPValue}</div>
+      <div class="stat-val"><bdi dir="ltr">${pText}</bdi> (${dict.fpTrials(stats.trials)})</div>
     </div>
   `;
 
   document.getElementById("statusOverlay").textContent =
-    `البصمة الكلية للقرآن (114 خطاً) — معامل الترابط المتتالي: ${stats.mean_sequential_similarity} | p-value = ${stats.permutation_p_value}`;
+    dict.fpQuranStatus(stats.mean_sequential_similarity, pText);
 }
 
 const vpCanvas = document.getElementById("voiceprintCanvas");
@@ -1210,7 +1692,7 @@ if (vpCanvas) {
 // البحث الدلالي المفاهيمي والتنقل بين التبويبات
 // ==========================================
 let semanticsData = null;
-let latestSemanticReqId = 0;
+let offlineSemantics = null;
 
 async function ensureSemanticsData() {
   if (semanticsData) return semanticsData;
@@ -1221,6 +1703,7 @@ async function ensureSemanticsData() {
 }
 
 function showSemanticWelcomeBoard() {
+  const dict = I18N[currentLang];
   if (cy) {
     cy.stop(true, true);
     cy.elements().remove();
@@ -1229,23 +1712,23 @@ function showSemanticWelcomeBoard() {
 
   const statusEl = document.getElementById("statusOverlay");
   if (statusEl) {
-    statusEl.textContent = "اختر مفهوماً من الكروت للبدء بالاستكشاف الدلالي أو اكتب مفهوماً في شريط البحث";
+    statusEl.textContent = dict.semStatusPrompt;
   }
 
   const statsEl = document.getElementById("corpusStatsContent");
   if (statsEl) {
     statsEl.innerHTML = `
       <div class="stat-box" style="grid-column: span 2;">
-        <div class="stat-title">وضع الاستكشاف الدلالي المفاهيمي</div>
-        <div class="stat-val" style="font-size:0.95rem; color:#c86d3b;">4 مفاهيم مقترحة للبدء</div>
+        <div class="stat-title">${dict.semModeTitle}</div>
+        <div class="stat-val" style="font-size:0.95rem; color:#c86d3b;">${dict.semSuggested}</div>
       </div>
       <div class="stat-box">
-        <div class="stat-title">الأدوات المتاحة</div>
-        <div class="stat-val">شبكة + سياق الآيات</div>
+        <div class="stat-title">${dict.semTools}</div>
+        <div class="stat-val">${dict.semToolsVal}</div>
       </div>
       <div class="stat-box">
-        <div class="stat-title">الحالة</div>
-        <div class="stat-val">بانتظار اختيار مفهوم</div>
+        <div class="stat-title">${dict.semState}</div>
+        <div class="stat-val">${dict.semStateVal}</div>
       </div>
     `;
   }
@@ -1259,16 +1742,16 @@ function showSemanticWelcomeBoard() {
   }
 
   if (board) {
-    const starterCards = [
-      { query: "فضاء", title: "فضاء", subtitle: "الآفاق الكونية والسماوات والملكوت" },
-      { query: "أمن قومي", title: "أمن قومي", subtitle: "حفظ الأمة والحدود والاستقرار والمنعة" },
-      { query: "مخابرات", title: "مخابرات", subtitle: "الاستطلاع واليقظة وتحليل المعلومات والستر" },
-      { query: "تفاوض دبلوماسي", title: "تفاوض دبلوماسي", subtitle: "المواثيق والعهود والحوار والسلم والصلح" }
-    ];
+    const starterCards = dict.starterCards;
+    const textAlign = dict.dir === "rtl" ? "right" : "left";
 
+    // تبدأ اللوحة أسفل شريط الأدوات حتى يبقى شريط الحالة ظاهراً
     board.style.cssText = `
       position: absolute;
-      inset: 0;
+      top: 52px;
+      right: 12px;
+      bottom: 44px;
+      left: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1276,20 +1759,24 @@ function showSemanticWelcomeBoard() {
       gap: 18px;
       padding: 24px;
       background: rgba(250, 248, 244, 0.96);
+      border-radius: 10px;
       z-index: 25;
+      overflow-y: auto;
+      max-width: none;
+      max-height: none;
     `;
 
     board.innerHTML = `
       <div style="text-align:center; max-width:540px;">
-        <div style="font-size:1.15rem; font-weight:700; color:#231b17; margin-bottom:4px;">ابدئي الاستكشاف الدلالي المفاهيمي</div>
-        <div style="font-size:0.88rem; color:#6e6259;">انقري على أحد الكروت التالية لعرض السور والآيات المرتبطة به</div>
+        <div style="font-size:1.15rem; font-weight:700; color:#231b17; margin-bottom:4px;">${dict.semWelcomeTitle}</div>
+        <div style="font-size:0.88rem; color:#6e6259;">${dict.semWelcomeSub}</div>
       </div>
-      <div style="display:grid; grid-template-columns:repeat(2, minmax(190px, 250px)); gap:14px; width:100%; max-width:540px;">
+      <div class="starter-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:14px; width:100%; max-width:540px;">
         ${starterCards
           .map(
             (c) => `
           <button type="button" class="starter-card" data-query="${c.query}" style="
-            text-align:right;
+            text-align:${textAlign};
             background:#ffffff;
             border:1.5px solid #e2d6c6;
             border-radius:14px;
@@ -1327,164 +1814,10 @@ function showSemanticWelcomeBoard() {
   }
 }
 
-async function runSemanticSearch(rawQuery) {
-  const board = document.getElementById("semanticWelcomeBoard");
-  if (board) board.style.display = "none";
-  if (!quranData) return;
-
-  const reqId = ++latestSemanticReqId;
-  const statusEl = document.getElementById("statusOverlay");
-  const qClean = (rawQuery || "").trim();
-  const qNorm = normalizeArabic(qClean);
-  if (!qNorm) return;
-
-  resetInspectorPanel();
-  statusEl.textContent = `جاري الاستنتاج الدلالي حول «${qClean}»...`;
-
-  let results = [];
-  let centerLabel = qClean;
-  let conceptDescription = "";
-  let usedLiveAI = false;
-
-  try {
-    const apiRes = await fetch("/api/semantic-search", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ query: qClean, max_results: 18 })
-    });
-    if (apiRes.ok) {
-      const payload = await apiRes.json();
-      if (reqId !== latestSemanticReqId) return;
-      results = payload.matches || [];
-      centerLabel = payload.title || qClean;
-      conceptDescription = payload.description || "";
-      usedLiveAI = true;
-    }
-  } catch (err) {
-    console.warn("Live semantic API unavailable, falling back to static JSON:", err);
-  }
-
-  if (!usedLiveAI) {
-    try {
-      await ensureSemanticsData();
-      let matchedConcept = semanticsData.concepts.find((c) => {
-        const titleNorm = normalizeArabic(c.title);
-        if (titleNorm.includes(qNorm) || qNorm.includes(titleNorm)) return true;
-        return c.keywords.some((kw) => kw === qNorm || kw.includes(qNorm) || qNorm.includes(kw));
-      });
-
-      if (matchedConcept) {
-        results = matchedConcept.matches;
-        centerLabel = matchedConcept.title;
-        conceptDescription = matchedConcept.description;
-      } else {
-        const seen = new Set();
-        semanticsData.concepts.forEach((c) => {
-          c.matches.forEach((m) => {
-            const hay = normalizeArabic(`${m.reason} ${m.text} ${c.title}`);
-            if (hay.includes(qNorm) && !seen.has(m.ref)) {
-              seen.add(m.ref);
-              results.push(m);
-            }
-          });
-        });
-        conceptDescription = `نتائج الاستكشاف الدلالي المرتبطة بمفهوم «${qClean}»`;
-      }
-    } catch (err) {
-      statusEl.textContent = "تعذر تحميل بيانات البحث الدلالي";
-      console.error(err);
-      return;
-    }
-  }
-
-  currentMatchesBySurah = {};
-  results.forEach((m) => {
-    if (!currentMatchesBySurah[m.s]) currentMatchesBySurah[m.s] = [];
-    currentMatchesBySurah[m.s].push({
-      s: m.s,
-      v: m.v,
-      w: "",
-      stem: centerLabel,
-      tag: (m.morph_tags && m.morph_tags[0]) || "SEMANTIC",
-      role: m.match_type === "conceptual_inference" ? "استنتاج دلالي مباشر" : "توسيع معجمي",
-      pos: `${Math.round(m.score * 100)}%`,
-      pfn: m.reason,
-      cm: (m.morph_tags || []).join(" ، "),
-      isSemantic: true,
-      semanticMeta: m
-    });
-  });
-
-  const surahIds = Object.keys(currentMatchesBySurah)
-    .map(Number)
-    .sort((a, b) => currentMatchesBySurah[b].length - currentMatchesBySurah[a].length);
-
-  renderSurahColumnList(surahIds);
-
-  const inferenceCount = results.filter((r) => r.match_type === "conceptual_inference").length;
-  const engineBadge = usedLiveAI ? "⚡ Groq / AI + MASAQ" : "📁 فهرس محلي";
-
-  document.getElementById("corpusStatsContent").innerHTML = `
-    <div class="stat-box" style="grid-column: span 2;">
-      <div class="stat-title">المجال الدلالي المكتشف (${engineBadge})</div>
-      <div class="stat-val" style="font-size:0.95rem; color:#c86d3b;">${centerLabel}</div>
-      <div style="font-size:0.76rem; color:#6e6259; margin-top:2px;">${conceptDescription}</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-title">شواهد الاستنتاج المباشر</div>
-      <div class="stat-val">${inferenceCount} آية محورية</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-title">إجمالي السور المرتبطة</div>
-      <div class="stat-val">${results.length} موضع في ${surahIds.length} سورة</div>
-    </div>
-  `;
-
-  statusEl.textContent = `البحث الدلالي عن "${qClean}": ${results.length} آية في ${surahIds.length} سورة`;
-
-  const shortNodeLabel = qClean.length > 16 ? qClean.slice(0, 15) + "…" : qClean;
-  const elements = [{ data: { id: "concept", label: shortNodeLabel, type: "concept" } }];
-
-  surahIds.forEach((sId) => {
-    const count = currentMatchesBySurah[sId].length;
-    const surahName = getSurahName(sId);
-    elements.push({
-      data: {
-        id: `s_${sId}`,
-        label: `${surahName}\n(${count})`,
-        type: "surah",
-        surahId: sId,
-        size: Math.min(78, 58 + count * 1.5)
-      }
-    });
-    elements.push({
-      data: {
-        id: `e_c_${sId}`,
-        source: "concept",
-        target: `s_${sId}`,
-        edgeType: "hierarchy",
-        label: `${count}`
-      }
-    });
-  });
-
-  cy.stop(true, true);
-  cy.elements().remove();
-  cy.add(elements);
-  cy.layout({
-    name: "concentric",
-    animate: false,
-    fit: true,
-    padding: 48,
-    minNodeSpacing: 38,
-    concentric: (node) => (node.data("type") === "concept" ? 10 : 5),
-    levelWidth: () => 2
-  }).run();
-}
-
 async function switchDashboardView(view) {
   activeDashboardView = view;
   currentAppMode = view;
+  clearStageForModeSwitch();
 
   document.querySelectorAll(".nav-item[data-view]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.view === view);
@@ -1501,15 +1834,13 @@ async function switchDashboardView(view) {
   const explorerLegend = document.getElementById("explorerLegend");
   const fpLegend = document.getElementById("fingerprintLegend");
   const kpiStrip = document.getElementById("corpusStatsContent");
-  const viewTitle = document.getElementById("viewTitle");
-  const viewSubtitle = document.getElementById("viewSubtitle");
 
   const welcomeBoard = document.getElementById("semanticWelcomeBoard");
   if (welcomeBoard) welcomeBoard.style.display = "none";
 
+  applyViewChrome();
+
   if (view === "fingerprint") {
-    if (viewTitle) viewTitle.textContent = "بصمة السورة والقرآن الكريم (Structural Voiceprint)";
-    if (viewSubtitle) viewSubtitle.textContent = "التمثيل البصري للإيقاع اللفظي والتوازن الصرفي لآيات القرآن";
     if (searchBarContainer) searchBarContainer.style.display = "none";
     if (kpiStrip) kpiStrip.style.display = "none";
     if (explorerControls) explorerControls.style.display = "none";
@@ -1545,34 +1876,16 @@ async function switchDashboardView(view) {
   if (fpLegend) fpLegend.style.display = "none";
   if (cy) cy.resize();
 
-  const mainLayout = document.querySelector(".app-main, .main-content, .dashboard-grid");
-  if (mainLayout) {
-    mainLayout.style.minWidth = "0";
-  }
-  document.querySelectorAll("aside, .sidebar, .right-panel, .left-panel").forEach((panel) => {
-    panel.style.minWidth = "0";
-    panel.style.overflowX = "hidden";
-  });
-
   if (view === "semantic") {
-    if (viewTitle) viewTitle.textContent = "البحث الدلالي المفاهيمي (Conceptual Semantic AI)";
-    if (viewSubtitle) viewSubtitle.textContent = "ربط المفاهيم العصرية والاستنتاجية بالآيات والسياقات القرآنية";
     if (lexicalChips) lexicalChips.style.display = "none";
     if (semanticChips) semanticChips.style.display = "flex";
     if (morphFiltersBox) morphFiltersBox.style.display = "none";
-    const input = document.getElementById("searchInput");
-    if (input) input.placeholder = "ابحث عن مفهوم (مخابرات، إدارة أزمات، تفاوض)...";
     showSemanticWelcomeBoard();
   } else {
-    if (viewTitle) viewTitle.textContent = I18N[currentLang].title;
-    if (viewSubtitle) viewSubtitle.textContent = "تحليل بنيوي وصرفي دقيق لمدونة MASAQ القرآنية";
     if (lexicalChips) lexicalChips.style.display = "flex";
     if (semanticChips) semanticChips.style.display = "none";
     if (morphFiltersBox) morphFiltersBox.style.display = "block";
-    const input = document.getElementById("searchInput");
-    if (input) input.placeholder = I18N[currentLang].searchPlaceholder;
-    const q = input ? input.value.trim() : "";
-    runSearch(q || "رحم");
+    runSearch("رحم");
   }
 }
 
@@ -1609,6 +1922,237 @@ if (fpQuranModeBtn) {
     if (box) box.style.display = "none";
     renderWholeQuranFingerprint();
   });
+}
+
+function setExploreLoading(isLoading) {
+  const dict = I18N[currentLang];
+  const btn = document.getElementById("searchBtn");
+  const statusEl = document.getElementById("statusOverlay");
+
+  if (btn) {
+    if (isLoading) {
+      btn.disabled = true;
+      btn.classList.add("is-loading");
+      btn.innerHTML = `<span class="btn-spinner" aria-hidden="true"></span><span>${dict.semLoadingBtn}</span>`;
+    } else {
+      btn.disabled = false;
+      btn.classList.remove("is-loading");
+      btn.textContent = dict.searchBtn;
+    }
+  }
+
+  if (statusEl && isLoading) {
+    statusEl.textContent = dict.semLoadingStatus;
+  }
+}
+
+// ==========================================
+// النسخة الثابتة (GitHub Pages): مفاهيم محفوظة مسبقاً عند غياب خادم الذكاء الاصطناعي
+// ==========================================
+async function loadOfflineSemantics() {
+  if (offlineSemantics) return offlineSemantics;
+  const res = await fetch("./data/semantic_offline.json");
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  offlineSemantics = await res.json();
+  return offlineSemantics;
+}
+
+function normalizeConceptKey(text) {
+  return normalizeArabic(text || "")
+    .toLowerCase()
+    .replace(/ة/g, "ه")
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((t) => (t.length > 3 && t.startsWith("ال") ? t.slice(2) : t))
+    .join(" ");
+}
+
+function findOfflineConcept(query, concepts) {
+  const q = normalizeConceptKey(query);
+  if (!q) return null;
+  const qTokens = new Set(q.split(" "));
+  let best = null;
+  let bestScore = 0;
+
+  concepts.forEach((c) => {
+    (c.aliases || []).forEach((alias) => {
+      const a = normalizeConceptKey(alias);
+      if (!a) return;
+      let score = 0;
+      if (a === q) score = 3;
+      else if (qTokens.has(a) || (a.length >= 4 && q.includes(a))) score = 2;
+      else if (q.length >= 4 && a.includes(q)) score = 1;
+      const richer = best && score === bestScore && (c.matches || []).length > (best.matches || []).length;
+      if (score > bestScore || richer) {
+        bestScore = score;
+        best = c;
+      }
+    });
+  });
+  return best;
+}
+
+async function fetchSemanticPayload(query) {
+  try {
+    const res = await fetch(SEMANTIC_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query, max_results: 18 })
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (Array.isArray(data.matches) && data.matches.length) return data;
+    throw new Error("no matches");
+  } catch (serverErr) {
+    // الخادم غير متاح (مثل GitHub Pages): نستخدم المفاهيم المحفوظة مسبقاً
+    const offline = await loadOfflineSemantics();
+    const concept = findOfflineConcept(query, offline.concepts || []);
+    if (concept) {
+      return {
+        query,
+        title: concept.title,
+        description: concept.description,
+        matches: concept.matches,
+        offline: true
+      };
+    }
+    const err = new Error("offline");
+    err.offlineList = (offline.concepts || []).map((c) => c.title);
+    err.cause = serverErr;
+    throw err;
+  }
+}
+
+async function runSemanticSearch(rawQuery) {
+  const query = (rawQuery || "").trim();
+  if (!query) return;
+  const dict = I18N[currentLang];
+  const reqId = ++latestSemanticReqId;
+
+  setExploreLoading(true);
+
+  const welcomeBoard = document.getElementById("semanticWelcomeBoard");
+  if (welcomeBoard) {
+    welcomeBoard.style.display = "none";
+  }
+
+  try {
+    const data = await fetchSemanticPayload(query);
+    if (reqId !== latestSemanticReqId) return;
+    lastSemanticPayload = data;
+    lastSemanticQuery = query;
+    renderSemanticResults(data, query);
+  } catch (err) {
+    if (reqId !== latestSemanticReqId) return;
+    console.error("Semantic search error:", err);
+    const statusEl = document.getElementById("statusOverlay");
+    if (statusEl) {
+      statusEl.textContent = err.offlineList
+        ? dict.semNoOffline(err.offlineList.join("، "))
+        : dict.semError(err.message);
+    }
+  } finally {
+    if (reqId === latestSemanticReqId) setExploreLoading(false);
+  }
+}
+
+function renderSemanticResults(data, query, keep = {}) {
+  const dict = I18N[currentLang];
+  const matches = Array.isArray(data.matches) ? data.matches : [];
+
+  const welcomeBoard = document.getElementById("semanticWelcomeBoard");
+  if (welcomeBoard) welcomeBoard.style.display = "none";
+
+  currentMatchesBySurah = {};
+  const allOccs = [];
+
+  matches.forEach((m) => {
+    const sId = Number(m.s);
+    const vId = Number(m.v);
+    const occ = {
+      s: sId,
+      v: vId,
+      w: query,
+      stem: data.title || query,
+      tag: (m.morph_tags && m.morph_tags[0]) || "SEMANTIC",
+      role: m.match_type === "conceptual_inference" ? dict.semInference : dict.semExpansion,
+      pos: "",
+      pfn: "",
+      cm: "",
+      isSemantic: true,
+      semanticMeta: m
+    };
+    allOccs.push(occ);
+    if (!currentMatchesBySurah[sId]) currentMatchesBySurah[sId] = [];
+    currentMatchesBySurah[sId].push(occ);
+  });
+
+  const surahIds = Object.keys(currentMatchesBySurah)
+    .map(Number)
+    .sort((a, b) => (currentMatchesBySurah[b].length || 0) - (currentMatchesBySurah[a].length || 0));
+
+  updateCorpusStats(allOccs);
+  renderSurahColumnList(surahIds);
+  resetVerseListPanel();
+  resetInspectorPanel();
+
+  const statusEl = document.getElementById("statusOverlay");
+  const statusText =
+    dict.semResults(data.title || query, allOccs.length, surahIds.length) + (data.offline ? dict.semOfflineTag : "");
+  if (statusEl) statusEl.textContent = statusText;
+
+  if (!cy) return;
+
+  const elements = [{ data: { id: "concept", label: data.title || query, type: "concept" } }];
+  surahIds.forEach((sId) => {
+    const count = currentMatchesBySurah[sId].length;
+    elements.push({
+      data: {
+        id: `s_${sId}`,
+        label: `${getSurahName(sId)}\n(${count})`,
+        type: "surah",
+        surahId: sId,
+        size: Math.min(78, 58 + count * 1.5)
+      }
+    });
+    elements.push({
+      data: {
+        id: `e_c_${sId}`,
+        source: "concept",
+        target: `s_${sId}`,
+        edgeType: "hierarchy",
+        label: `${count}`
+      }
+    });
+  });
+
+  cy.stop(true, true);
+  cy.elements().remove();
+  cy.add(elements);
+
+  const lay = cy.layout({
+    name: "cose",
+    animate: false,
+    fit: false,
+    nodeRepulsion: 16000,
+    idealEdgeLength: 130,
+    nodeOverlap: 18,
+    gravity: 0.45
+  });
+  lay.on("layoutstop", () => {
+    cy.fit(undefined, 28);
+    // فتح السورة التي تحوي أقوى شاهد (أو السورة المختارة سابقاً) لتعبئة قائمة الآيات
+    const focusSurah =
+      keep.surahId && currentMatchesBySurah[keep.surahId] ? keep.surahId : allOccs[0] && allOccs[0].s;
+    if (!focusSurah) return;
+    expandSurahNode(focusSurah);
+    const focusOcc =
+      (keep.occ && currentMatchesBySurah[focusSurah].find((o) => o.v === keep.occ.v)) ||
+      (allOccs[0] && allOccs[0].s === focusSurah ? allOccs[0] : null);
+    if (focusOcc) showVerseContext(focusSurah, focusOcc.v, focusOcc);
+    if (statusEl) statusEl.textContent = statusText;
+  });
+  lay.run();
 }
 
 init();

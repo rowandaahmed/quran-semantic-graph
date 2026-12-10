@@ -1,5 +1,5 @@
 raw_data/
 __pycache__/
 .DS_Store
-.env.vscode/
 .env
+.vscode/

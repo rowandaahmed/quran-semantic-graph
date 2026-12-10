@@ -39,6 +39,7 @@ SURAH_NAMES = {
 }
 
 verses_words = defaultdict(dict)
+last_word_in_verse = {}
 stem_index = defaultdict(list)
 surah_top_stems = defaultdict(Counter)
 all_morph_tags = Counter()
@@ -61,8 +62,17 @@ with open("raw_data/MASAQ.csv", mode="r", encoding="utf-8-sig", newline="") as f
         if not word_text:
             continue
 
-        if word_id not in verses_words[(sura, verse)]:
-            verses_words[(sura, verse)][word_id] = word_text
+        # MASAQ splits some fused written words (e.g. يَاأَيُّهَا = يا + أيها) into
+        # separate IDs that repeat the same full Word. Keep the written word once,
+        # but still keep genuine repetitions such as «دَكًّا دَكًّا».
+        part_text = (row.get("Without_Diacritics") or "").strip()
+        v_key = (sura, verse)
+        prev = last_word_in_verse.get(v_key)
+        if word_id not in verses_words[v_key]:
+            is_split_part = prev is not None and prev[0] == word_text and prev[1] != part_text
+            if not is_split_part:
+                verses_words[v_key][word_id] = word_text
+                last_word_in_verse[v_key] = (word_text, part_text)
 
         if row.get("Morph_Type") == "Stem":
             raw_stem = (row.get("Segmented_Word") or "").strip()
