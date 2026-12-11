@@ -62,6 +62,15 @@ def build():
             "matches": c.get("matches", []),
         })
 
+    # قائمة المفاهيم الحديثة (build_modern_concepts.py)
+    modern_path = BASE_DIR / "data" / "modern_concepts.json"
+    if modern_path.exists():
+        modern = json.loads(modern_path.read_text(encoding="utf-8"))
+        known = {c["id"] for c in concepts}
+        for c in modern.get("concepts", []):
+            if c["id"] not in known:
+                concepts.append(c)
+
     out = BASE_DIR / "data" / "semantic_offline.json"
     with open(out, "w", encoding="utf-8") as f:
         json.dump({"version": "1.0", "concepts": concepts}, f, ensure_ascii=False, separators=(",", ":"))

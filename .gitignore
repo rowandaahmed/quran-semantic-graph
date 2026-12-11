@@ -3,3 +3,5 @@ __pycache__/
 .DS_Store
 .env
 .vscode/
+data/modern_concepts_cache/
+data/modern_concepts_deep/

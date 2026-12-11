@@ -1,20 +1,21 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
   <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>منصة التحليل الدلالي والصرفي للقرآن الكريم | MASAQ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261210" />
+  <link rel="stylesheet" href="style.css?v=20261212t2" />
   <script src="https://unpkg.com/cytoscape@3.28.1/dist/cytoscape.min.js"></script>
 </head>
 <body>
   <div class="dashboard-shell">
     <!-- القائمة الجانبية الأنيقة (Sidebar Navigation) -->
     <aside class="nav-sidebar">
-      <div class="brand-header">
+      <div class="brand-header" title="الصفحة الرئيسية" data-i18n-title="homeTitle" role="button" tabindex="0">
         <div class="brand-icon">ق</div>
         <div class="brand-text">
           <h1>بصائر القرآن</h1>
@@ -59,6 +60,11 @@
         <div class="banner-info">
           <h2 id="viewTitle" data-i18n="title">مستكشف المعاني والأنماط الصرفية</h2>
           <p id="viewSubtitle" data-i18n="lexicalSubtitle">تحليل بنيوي وصرفي دقيق لمدونة MASAQ القرآنية</p>
+          <div class="lang-switcher" role="group" aria-label="Language switcher">
+            <button class="lang-btn active" data-lang="ar">العربية</button>
+            <button class="lang-btn" data-lang="tr">Türkçe</button>
+            <button class="lang-btn" data-lang="en">English</button>
+          </div>
         </div>
 
         <div class="search-bar-wrap" id="searchBarContainer">
@@ -70,8 +76,9 @@
               placeholder="ابحث عن جذر (رحم، علم، صبر)..."
               autocomplete="off"
             />
-            <button id="searchBtn" data-i18n="searchBtn">استكشاف</button>
           </div>
+          <div class="search-actions">
+            <button id="searchBtn" data-i18n="searchBtn">استكشاف</button>
           <div class="quick-chips" id="lexicalChips">
             <span class="chips-label" data-i18n="examples">أمثلة:</span>
             <button class="chip" data-q="رحم">رحم</button>
@@ -87,65 +94,60 @@
             <button class="chip semantic-chip" data-q="تفاوض">تفاوض ودبلوماسية</button>
             <button class="chip semantic-chip" data-q="الصلابة النفسية">صلابة نفسية</button>
           </div>
-        </div>
-
-        <div class="top-lang-wrap">
-          <div class="lang-switcher" role="group" aria-label="Language switcher">
-            <button class="lang-btn active" data-lang="ar">العربية</button>
-            <button class="lang-btn" data-lang="tr">Türkçe</button>
-            <button class="lang-btn" data-lang="en">English</button>
           </div>
         </div>
+
       </header>
 
       <!-- شبكة العمل المتلاصقة: القائمة الفرعية اليمنى | مسرح الرسم الواسع إلى أقصى اليسار -->
       <div class="workspace-grid">
         <!-- القائمة الفرعية الطولية (ملاصقة للقائمة الرئيسية على اليمين) -->
         <aside class="panel-card control-panel">
+          <div class="panel-query" id="panelQuery" hidden>
+            <span class="panel-query-kind" id="panelQueryKind"></span>
+            <strong class="panel-query-term" id="panelQueryTerm"></strong>
+            <span class="panel-query-sub" id="panelQuerySub"></span>
+          </div>
           <!-- فرع 1: الفلاتر والسور (في وضع المستكشف) -->
           <div id="explorerControls" class="drawer-branch">
-            <details open class="branch-group">
-              <summary class="branch-title" data-i18n="filtersTitle">تصفية النتائج (Filters)</summary>
+            <details class="branch-group filters-group">
+              <summary class="branch-title" data-i18n="filtersTitle">تصفية النتائج</summary>
               <div id="morphFiltersBox" class="branch-body">
                 <div class="form-group">
-                  <label for="morphFilter" data-i18n="morphLabel">الوسم الصرفي (Morph_Tag):</label>
+                  <label for="morphFilter" data-i18n="morphLabel">الوسم الصرفي:</label>
                   <select id="morphFilter">
-                    <option value="ALL" data-i18n="allTags">الكل (All Tags)</option>
+                    <option value="ALL" data-i18n="allTags">الكل</option>
                   </select>
                 </div>
                 <div class="form-group">
-                  <label for="phrasalFilter" data-i18n="phrasalLabel">الوظيفة التركيبية (Phrasal_Function):</label>
+                  <label for="phrasalFilter" data-i18n="phrasalLabel">الوظيفة التركيبية:</label>
                   <select id="phrasalFilter">
-                    <option value="ALL" data-i18n="allFunctions">الكل (All Functions)</option>
+                    <option value="ALL" data-i18n="allFunctions">الكل</option>
                   </select>
                 </div>
                 <div class="checkbox-row">
                   <input type="checkbox" id="cooccurToggle" />
-                  <label for="cooccurToggle" data-i18n="cooccurLabel">إظهار روابط التقارب المعجمي</label>
+                  <label for="cooccurToggle" data-i18n="cooccurLabel">إظهار روابط التقارب المعجمي بين السور</label>
                 </div>
                 <button id="resetFiltersBtn" class="btn-secondary" data-i18n="resetBtn">إعادة ضبط المرشحات</button>
               </div>
             </details>
 
-            <!-- القائمة الأولى: السور المطابقة -->
-            <details open class="branch-group">
-              <summary class="branch-title">
+            <!-- اختيار السورة والآية من قائمتين منسدلتين -->
+            <div class="picker-group">
+              <label for="surahSelect" class="picker-label">
                 <span data-i18n="surahListTitle">السور المطابقة</span>
                 <span id="surahCountBadge" class="count-pill">0</span>
-              </summary>
-              <div id="surahColumnList" class="surah-scroll-list"></div>
-            </details>
-
-            <!-- القائمة الثانية: قائمة الآيات المطابقة في السورة المختارة -->
-            <details open class="branch-group" id="verseListGroup">
-              <summary class="branch-title">
+              </label>
+              <select id="surahSelect" class="picker-select"></select>
+              <label for="verseSelect" class="picker-label">
                 <span data-i18n="verseListTitle">قائمة الآيات</span>
                 <span id="verseCountBadge" class="count-pill">0</span>
-              </summary>
-              <div id="verseColumnList" class="verse-scroll-list">
-                <p class="muted-hint small-hint" data-i18n="verseListHint">اختر سورة لعرض آياتها هنا.</p>
-              </div>
-            </details>
+              </label>
+              <select id="verseSelect" class="picker-select" disabled></select>
+            </div>
+            <div id="surahColumnList" hidden></div>
+            <div id="verseColumnList" hidden></div>
           </div>
 
           <!-- فرع 2: خيارات البصمة البنيوية -->
@@ -161,41 +163,57 @@
             </div>
             <div id="fpSummaryMetrics" class="fp-metrics-stack"></div>
           </div>
+          <!-- الآية المختارة وسياقها: في باقي العمود الجانبي -->
+          <aside class="verse-window" id="contextColumn" aria-label="سياق الآية">
+            <div class="verse-window-head">
+              <h3 class="panel-title" data-i18n="inspectorTitle">تفاصيل الآيات والسياق</h3>
+              <button type="button" id="verseWindowDock" class="verse-window-close verse-window-dock" title="إرجاع العمود إلى جانب الرسم" data-i18n-title="dockWindow">📌</button>
+              <button type="button" id="verseWindowClose" class="verse-window-close" title="إغلاق" data-i18n-title="closeWindow">×</button>
+            </div>
+            <div class="verse-window-body">
+              <p id="inspectorHint" class="muted-hint" data-i18n="inspectorHint">
+                اختر <strong>سورة</strong> ثم <strong>آية</strong> لعرض نصها وسياقها.
+              </p>
+              <div id="inspectorContent" class="inspector-scroll"></div>
+              <div id="contextExtensionsSlot" class="context-extensions-slot"></div>
+            </div>
+          </aside>
         </aside>
 
-       
-
-       <!-- القائمة العمودية الثالثة الطولية: الآية والسياق والإضافات التحليلية -->
-        <aside class="panel-card context-column" id="contextColumn" aria-label="سياق الآية">
-          <section class="kpi-strip" id="corpusStatsContent"></section>
-          <div class="drawer-branch inspector-branch" id="inspectorBranch">
-            <h3 class="panel-title" data-i18n="inspectorTitle">تفاصيل الآيات والسياق</h3>
-            <p id="inspectorHint" class="muted-hint" data-i18n="inspectorHint">
-              اختر <strong>سورة</strong> ثم <strong>آية</strong> لعرض نصها وسياقها والترجمة.
-            </p>
-            <div id="inspectorContent" class="inspector-scroll"></div>
-            <div id="contextExtensionsSlot" class="context-extensions-slot"></div>
-          </div>
-        </aside>
-
-        
-
-
-        <!-- مسرح الرسم الواسع: يمتد من بعد القائمتين حتى أقصى اليسار -->
+        <!-- مسرح الرسم الواسع: يمتد بجانب القائمة الجانبية حتى أقصى اليسار -->
         <section class="panel-card canvas-panel">
           <div class="canvas-toolbar">
             <span id="statusOverlay" class="status-badge" data-i18n="loading">جاري تحميل بيانات MASAQ...</span>
             <div class="zoom-actions" id="explorerZoomControls">
+              <select id="layoutModeSelect" class="layout-select" title="شكل الرسم" data-i18n-title="layoutTitle">
+                <option value="honeycomb" data-i18n="layoutHoneycomb">خلية نحل</option>
+                <option value="tree" data-i18n="layoutTree">شجرة</option>
+                <option value="grid" data-i18n="layoutGrid">مربع مرتب</option>
+              </select>
+              <button id="homeBtn" title="الصفحة الرئيسية" data-i18n-title="homeTitle">🏠</button>
+              <button id="lensToggleBtn" class="lens-toggle" title="عدسة التكبير" data-i18n-title="lensTitle" aria-pressed="false">🔍</button>
               <button id="zoomInBtn" title="تكبير" data-i18n-title="zoomIn">+</button>
               <button id="zoomOutBtn" title="تصغير" data-i18n-title="zoomOut">−</button>
               <button id="fitGraphBtn" title="احتواء الشبكة" data-i18n-title="fitGraph">⊡</button>
             </div>
           </div>
 
-          <div id="cy"></div>
-          <canvas id="voiceprintCanvas" style="display: none;"></canvas>
+          <!-- شريط إحصاءات مختصر -->
+          <section class="kpi-strip" id="corpusStatsContent"></section>
 
-          <div id="semanticWelcomeBoard" class="semantic-welcome-board" style="display: none;"></div>
+          <div class="stage-area" id="stageArea">
+            <div class="stage-main" id="stageMain">
+              <div id="cy"></div>
+              <canvas id="voiceprintCanvas" style="display: none;"></canvas>
+
+              <div id="semanticWelcomeBoard" class="semantic-welcome-board" style="display: none;"></div>
+            </div>
+
+            <!-- عدسة التكبير وبطاقة المعلومات عند المرور بالفأرة -->
+            <canvas id="graphLens" class="graph-lens" aria-hidden="true"></canvas>
+            <div id="graphTooltip" class="graph-tooltip" role="tooltip"></div>
+
+          </div>
 
           <!-- المفاتيح التوضيحية أسفل الرسم -->
           <div class="graph-legend" id="explorerLegend">
@@ -223,6 +241,6 @@
     </main>
   </div>
 
-  <script src="app.js?v=20261210"></script>
+  <script src="app.js?v=20261212t2"></script>
 </body>
 </html>

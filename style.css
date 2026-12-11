@@ -1276,7 +1276,8 @@ body {
 }
 
 /* ==========================================================
-   إصلاحات التخطيط النهائية (تأتي في آخر الملف لتتغلب على القواعد السابقة)
+   التخطيط النهائي: عمودان (قائمة جانبية + مسرح رسم واسع)
+   يأتي في آخر الملف ليتغلب على القواعد السابقة
    ========================================================== */
 
 /* اتجاه النص للإنجليزية والتركية */
@@ -1284,70 +1285,246 @@ html[dir="ltr"] body {
   direction: ltr;
 }
 
-/* الشاشات الكبيرة: الأعمدة تملأ المساحة المتبقية تحت الشريط العلوي مهما كان ارتفاعه */
-@media (min-width: 1281px) {
-  .workspace-grid {
-    flex: 1 1 auto;
-    min-height: 0;
-    grid-template-rows: minmax(0, 1fr);
-    align-items: stretch;
-  }
-
-  .control-panel,
-  .context-column {
-    height: 100%;
-    max-height: 100%;
-  }
-
-  .canvas-panel {
-    height: 100%;
-    min-height: 0;
-  }
-
-  #cy,
-  #voiceprintCanvas {
-    min-height: 0;
-  }
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
 }
 
-/* الشاشات المتوسطة: الفلاتر + الرسم في صف، والسياق تحتهما بعرض كامل */
+/* القائمة الجانبية: الفلاتر مطوية، والقائمتان تتقاسمان المساحة بالتساوي */
+.control-panel {
+  max-width: none;
+  height: 100%;
+  max-height: 100%;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.control-panel #explorerControls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.control-panel .filters-group {
+  flex: 0 0 auto;
+}
+
+.control-panel .list-group {
+  flex: 0 0 auto;
+}
+
+/* القائمتان بارتفاع متساوٍ يتقاسمان المساحة المتبقية */
+.control-panel .surah-scroll-list,
+.control-panel .verse-scroll-list {
+  height: calc((100vh - 300px) / 2);
+  min-height: 110px;
+  max-height: none;
+  padding: 6px 4px 4px;
+}
+
+.control-panel #fingerprintSidebar {
+  overflow-y: auto;
+  min-height: 0;
+}
+
+/* مسرح الرسم */
+.canvas-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: 10px 12px;
+  overflow: hidden;
+}
+
+.stage-area {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.stage-area #cy,
+.stage-area #voiceprintCanvas {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100% !important;
+}
+
+/* شريط الإحصاءات المختصر */
+.canvas-panel .kpi-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 0 8px;
+  margin: 0;
+}
+
+.canvas-panel .kpi-strip .stat-box {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  grid-column: auto !important;
+}
+
+.canvas-panel .kpi-strip .stat-title {
+  margin: 0;
+  font-size: 0.72rem;
+}
+
+.canvas-panel .kpi-strip .stat-val {
+  font-size: 0.8rem !important;
+  white-space: nowrap;
+}
+
+/* نافذة الآية والسياق فوق الرسم */
+.verse-window {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  inset-inline-end: 8px;
+  width: 340px;
+  max-width: calc(100% - 16px);
+  display: none;
+  flex-direction: column;
+  background: #fffdf9;
+  border: 1px solid var(--border-sand);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(35, 27, 23, 0.16);
+  z-index: 30;
+  overflow: hidden;
+}
+
+.verse-window.open {
+  display: flex;
+}
+
+.verse-window-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-sand);
+  background: #faf5ee;
+}
+
+.verse-window-head .panel-title {
+  margin: 0;
+}
+
+.verse-window-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border-sand);
+  background: #fff;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--text-dark);
+}
+
+.verse-window-close:hover {
+  background: #f3ece3;
+}
+
+.verse-window-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.verse-window .inspector-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: none;
+  overflow: visible;
+}
+
+.verse-window .ayah-text {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+/* بطاقة المعلومات عند المرور بالفأرة */
+.graph-tooltip {
+  position: absolute;
+  z-index: 40;
+  pointer-events: none;
+  display: none;
+  max-width: 260px;
+  padding: 8px 11px;
+  background: rgba(36, 25, 20, 0.94);
+  color: #fff;
+  border-radius: 9px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+}
+
+.graph-tooltip strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.graph-tooltip .tt-verse {
+  font-family: "Amiri", serif;
+  font-size: 0.95rem;
+  margin-top: 3px;
+  opacity: 0.92;
+}
+
+/* عدسة التكبير */
+.graph-lens {
+  position: absolute;
+  z-index: 35;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  border: 3px solid #c59b27;
+  box-shadow: 0 10px 28px rgba(35, 27, 23, 0.28);
+  pointer-events: none;
+  display: none;
+  background: #fdfbf8;
+}
+
+.lens-toggle.active {
+  background: #c59b27 !important;
+  border-color: #a8821c !important;
+}
+
+.stage-area.lens-on #cy,
+.stage-area.lens-on #voiceprintCanvas {
+  cursor: none !important;
+}
+
+/* الشاشات المتوسطة */
 @media (max-width: 1280px) {
   .workspace-grid {
-    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-columns: 260px minmax(0, 1fr);
   }
 
-  .control-panel {
-    max-width: none;
-    height: auto;
-    max-height: 75vh;
-  }
-
-  .context-column {
-    grid-column: 1 / -1;
-    max-width: none;
-    position: static;
-    max-height: none;
-    overflow-y: visible;
-  }
-
-  .canvas-panel {
-    grid-column: 2;
-    grid-row: 1;
-    height: 75vh;
-    min-height: 460px;
-  }
-
-  .control-panel {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .context-column {
-    grid-row: 2;
-  }
-
-  .main-workspace {
-    overflow-y: auto;
+  .verse-window {
+    width: 310px;
   }
 }
 
@@ -1355,27 +1532,32 @@ html[dir="ltr"] body {
 @media (max-width: 1100px) {
   .workspace-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .canvas-panel,
-  .control-panel,
-  .context-column {
-    grid-column: 1;
-    grid-row: auto;
+    grid-template-rows: none;
   }
 
   .canvas-panel {
     order: -1;
-    height: 70vh;
+    height: 75vh;
+    min-height: 460px;
   }
 
-  .control-panel,
-  .context-column {
+  .control-panel {
     position: static;
-    max-width: none;
     height: auto;
     max-height: none;
-    overflow-y: visible;
+    overflow: visible;
+  }
+
+  .control-panel .list-group[open] > .surah-scroll-list,
+  .control-panel .list-group[open] > .verse-scroll-list {
+    max-height: 260px;
+  }
+
+  .verse-window {
+    top: auto;
+    inset-inline: 8px;
+    width: auto;
+    max-height: 60%;
   }
 
   /* القائمة الجانبية تصبح شريطاً علوياً مضغوطاً */
@@ -1409,4 +1591,673 @@ html[dir="ltr"] body {
   .nav-sidebar .copyright-note br {
     display: none;
   }
+}
+
+.verse-window.compact {
+  bottom: auto;
+  max-height: 55%;
+}
+
+/* شريط الإحصاءات في سطر واحد */
+.canvas-panel .kpi-strip {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 5px;
+}
+
+.canvas-panel .kpi-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.canvas-panel .kpi-strip .stat-box {
+  flex: 0 0 auto;
+  padding: 3px 9px;
+}
+
+.canvas-panel .kpi-strip .stat-title {
+  font-size: 0.68rem;
+}
+
+.canvas-panel .kpi-strip .stat-val {
+  font-size: 0.76rem !important;
+}
+
+/* نافذة الآية: أنحف وأطول، قابلة للسحب، مع إبراز الآية المقصودة */
+.verse-window {
+  width: 300px;
+}
+
+.verse-window-head {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.verse-window.dragging .verse-window-head {
+  cursor: grabbing;
+}
+
+.verse-window.dragging {
+  box-shadow: 0 18px 40px rgba(35, 27, 23, 0.26);
+}
+
+.verse-window .verse-pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.verse-window .verse-card.context {
+  opacity: 0.55;
+  padding: 8px 10px;
+  background: #faf7f2;
+  box-shadow: none;
+}
+
+.verse-window .verse-card.context .verse-header {
+  font-size: 0.72rem;
+}
+
+.verse-window .verse-card.context .ayah-text {
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.verse-window .verse-card.primary-verse {
+  background: #fffaf2;
+  border-inline-start: 4px solid #c86d3b;
+  box-shadow: 0 6px 18px rgba(200, 109, 59, 0.14);
+  padding: 12px;
+}
+
+.verse-window .verse-card.primary-verse .ayah-text {
+  font-size: 1.28rem;
+  line-height: 2;
+}
+
+.verse-window .highlight {
+  background: #f9d66b;
+  color: #231b17;
+  border-radius: 5px;
+  padding: 0 3px;
+  box-shadow: 0 0 0 2px rgba(200, 109, 59, 0.35);
+}
+
+.morph-details {
+  margin-top: 8px;
+  font-size: 0.8rem;
+}
+
+.morph-details summary {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.morph-details .morph-meta {
+  margin-top: 6px;
+}
+
+@media (max-width: 1280px) {
+  .verse-window {
+    width: 280px;
+  }
+}
+
+/* نافذة أنحف وسياق مختصر حتى تظهر الآيات الثلاث معاً */
+.verse-window {
+  width: 270px;
+}
+
+.verse-window .verse-card.context .ayah-text {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.verse-window .verse-card.context:hover .ayah-text {
+  -webkit-line-clamp: unset;
+}
+
+.verse-window .verse-card.primary-verse .ayah-text {
+  font-size: 1.12rem;
+  line-height: 1.9;
+}
+
+.verse-window-body {
+  padding: 10px 12px 12px;
+  gap: 8px;
+}
+
+.verse-window .inspector-scroll {
+  gap: 8px;
+}
+
+@media (max-width: 1280px) {
+  .verse-window {
+    width: 260px;
+  }
+}
+
+/* النافذة بطول محتواها فقط */
+.verse-window {
+  bottom: auto;
+  max-height: calc(100% - 16px);
+}
+
+/* ===== عمود الآية جانبي ثابت: لا يغطي الرسم ولا البصمة ===== */
+.stage-area {
+  flex-direction: row;
+  gap: 8px;
+}
+
+.stage-main {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.stage-main #cy,
+.stage-main #voiceprintCanvas {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.verse-window,
+.verse-window.compact {
+  position: static;
+  inset: auto;
+  flex: 0 0 270px;
+  width: 270px;
+  max-width: none;
+  max-height: none;
+  height: auto;
+  align-self: stretch;
+  box-shadow: none;
+  z-index: auto;
+}
+
+.verse-window-head {
+  cursor: default;
+}
+
+.graph-tooltip,
+.graph-lens {
+  z-index: 40;
+}
+
+@media (max-width: 1280px) {
+  .verse-window,
+  .verse-window.compact {
+    flex-basis: 250px;
+    width: 250px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .stage-area {
+    flex-direction: column;
+  }
+
+  .verse-window,
+  .verse-window.compact {
+    flex: 0 0 auto;
+    width: auto;
+    max-height: 40%;
+  }
+}
+
+/* قائمة السور والآيات أنحف */
+.workspace-grid {
+  grid-template-columns: 236px minmax(0, 1fr);
+}
+
+@media (max-width: 1280px) {
+  .workspace-grid {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1100px) {
+  .workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.control-panel .surah-row-btn,
+.control-panel .verse-row-btn {
+  font-size: 0.86rem;
+}
+
+/* عمود الآية: يُسحب من شريط عنوانه ليصبح نافذة حرة */
+.verse-window-head {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.verse-window-head .panel-title {
+  flex: 1;
+}
+
+.verse-window-dock {
+  display: none;
+  margin-inline-end: 6px;
+}
+
+.verse-window.floating {
+  position: absolute;
+  z-index: 35;
+  box-shadow: 0 14px 34px rgba(35, 27, 23, 0.22);
+}
+
+.verse-window.floating .verse-window-dock {
+  display: inline-flex;
+}
+
+.verse-window.dragging,
+.verse-window.dragging .verse-window-head {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* ===== عمود جانبي واحد: قائمتان منسدلتان ثم الآية وسياقها ===== */
+.workspace-grid {
+  grid-template-columns: 330px minmax(0, 1fr);
+}
+
+@media (max-width: 1280px) {
+  .workspace-grid {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1100px) {
+  .workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.control-panel #explorerControls,
+.control-panel #fingerprintSidebar {
+  flex: 0 0 auto;
+}
+
+.picker-group {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.picker-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 0.86rem;
+  margin-top: 4px;
+}
+
+.picker-select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border-sand);
+  border-radius: 10px;
+  background: #fffdf9;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.control-panel .verse-window,
+.control-panel .verse-window.compact,
+.control-panel .verse-window.floating {
+  position: static;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: auto;
+  max-height: none;
+  height: auto;
+  margin-top: 10px;
+  border: none;
+  border-top: 1px solid var(--border-sand);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.control-panel .verse-window-head {
+  cursor: default;
+  padding-inline: 0;
+  background: transparent;
+  border: none;
+}
+
+.control-panel .verse-window-close,
+.control-panel .verse-window-dock {
+  display: none !important;
+}
+
+.control-panel .verse-window-body {
+  padding: 4px 0 0;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+/* أرقام الآيات مكررة مع القائمة المنسدلة */
+.control-panel .verse-pill-bar {
+  display: none;
+}
+
+.control-panel .verse-window .verse-card.context .ayah-text {
+  -webkit-line-clamp: 3;
+}
+
+.control-panel .verse-window .verse-card.primary-verse .ayah-text {
+  font-size: 1.22rem;
+}
+
+/* شريط الإحصاءات أُزيل: عنوان النتائج وأزرار التكبير في سطر واحد يكفيان */
+.canvas-panel .kpi-strip {
+  display: none !important;
+}
+
+/* ملخص النتائج في رأس العمود الجانبي بدل فوق الرسم */
+.panel-status {
+  font-weight: 800;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--text-main, #2d221c);
+  padding: 2px 2px 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border-sand);
+}
+
+.picker-label .count-pill {
+  display: none;
+}
+
+.canvas-toolbar {
+  justify-content: flex-end;
+}
+
+.picker-label .count-pill {
+  display: inline-block;
+  width: auto;
+  padding: 2px 10px;
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+
+.canvas-toolbar {
+  justify-content: space-between;
+}
+
+.brand-header {
+  cursor: pointer;
+}
+
+/* مكتبة المفاهيم الحديثة في صفحة البحث الدلالي */
+.concept-library {
+  width: 100%;
+  max-width: 900px;
+  display: grid;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.concept-library-head {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #231b17;
+  text-align: center;
+}
+
+.concept-domain-title {
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: #c86d3b;
+  margin-bottom: 6px;
+}
+
+.concept-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.concept-chip {
+  border: 1px solid #e2d6c6;
+  background: #ffffff;
+  border-radius: 99px;
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.concept-chip small {
+  color: #9b8d80;
+  margin-inline-start: 4px;
+}
+
+.concept-chip:hover {
+  border-color: #c86d3b;
+  color: #c86d3b;
+}
+
+.status-badge:empty {
+  display: none;
+}
+
+.layout-select {
+  height: 34px;
+  border: 1px solid var(--border-sand);
+  border-radius: 9px;
+  background: #fffdf9;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0 8px;
+}
+
+/* ===== الشريط العلوي: كل الأزرار في جهة اليمين ===== */
+.workspace-banner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 10px 22px;
+}
+
+.banner-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.banner-info .lang-switcher {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 2px;
+  margin-top: 6px;
+  padding: 3px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.banner-info .lang-btn {
+  border: none;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.banner-info .lang-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.banner-info .lang-btn.active {
+  background: #fff;
+  color: #a4542b;
+}
+
+.search-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.search-input-group #searchInput {
+  width: 100%;
+}
+
+.search-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#searchBtn {
+  flex: 0 0 auto;
+  border: none;
+  border-radius: 99px;
+  padding: 8px 26px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #3a2410;
+  background: linear-gradient(135deg, #f6d27a, #e9b44c);
+  box-shadow: 0 4px 12px rgba(80, 40, 10, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#searchBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(80, 40, 10, 0.3);
+}
+
+.search-actions .quick-chips {
+  margin-inline-start: auto;
+  margin-top: 0;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1100px) {
+  .workspace-banner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* أدوات الرسم ثابتة في جهة البداية (اليمين بالعربية) دائماً */
+.canvas-toolbar { justify-content: flex-start !important; }
+.canvas-toolbar .status-badge { order: 2; margin-inline-start: auto; }
+
+/* مكتبة المفاهيم: محاذاة وسطية */
+.concept-chips { justify-content: center; }
+
+/* كلمة البحث أعلى القائمة الجانبية */
+.panel-query {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0 0 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #c8743f, #c39a4c);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(120, 60, 20, 0.18);
+}
+.panel-query[hidden] { display: none; }
+.panel-query-kind { font-size: 0.85rem; opacity: 0.9; }
+.panel-query-term { font-size: 1.45rem; font-weight: 800; line-height: 1.3; }
+.panel-query-sub { flex-basis: 100%; font-size: 0.8rem; opacity: 0.85; }
+
+/* قائمة جانبية أكثر إحكاماً لتقليل التمرير */
+.control-panel { gap: 8px !important; padding: 12px !important; }
+.control-panel .panel-query { padding: 8px 12px; margin-bottom: 6px; }
+.control-panel .panel-query-term { font-size: 1.2rem; }
+.control-panel .picker-group { gap: 4px !important; }
+.control-panel .picker-select { padding: 6px 10px !important; font-size: 0.85rem !important; min-height: 0 !important; }
+.control-panel .picker-label { font-size: 0.85rem !important; margin: 2px 0 !important; }
+.control-panel .filters-group summary { padding: 4px 0 !important; font-size: 0.9rem !important; }
+.control-panel .verse-window { gap: 6px !important; }
+.control-panel .verse-window .context-card,
+.control-panel .verse-window .verse-card { padding: 8px 10px !important; margin-bottom: 6px !important; }
+.control-panel .verse-window .verse-text,
+.control-panel .verse-window .primary-verse { font-size: 1.08rem !important; line-height: 1.75 !important; }
+.control-panel .verse-window-head { padding: 4px 0 !important; font-size: 0.92rem !important; }
+.control-panel hr, .control-panel .divider { margin: 6px 0 !important; }
+.control-panel .verse-card .verse-header { margin-bottom: 2px !important; font-size: 0.8rem !important; }
+.control-panel .verse-card.context .ayah-text { font-size: 0.95rem !important; line-height: 1.65 !important; }
+.control-panel .verse-card.primary-verse .ayah-text { font-size: 1.15rem !important; line-height: 1.8 !important; }
+
+/* ===== الهاتف: شكل مرتب دون تمرير جانبي ===== */
+@media (max-width: 700px) {
+  .nav-sidebar { padding: 10px 12px !important; gap: 8px !important; }
+  .nav-sidebar .brand-header { margin: 0 !important; }
+  .nav-sidebar .nav-section-label, .nav-sidebar .upcoming-nav, .nav-sidebar .upcoming-label { display: none !important; }
+  .nav-sidebar .nav-menu {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px !important;
+    overflow: visible !important;
+    width: 100%;
+  }
+  .nav-sidebar .nav-item {
+    justify-content: center !important;
+    text-align: center;
+    padding: 8px 4px !important;
+    font-size: 0.74rem !important;
+    line-height: 1.3;
+    white-space: normal !important;
+    min-width: 0 !important;
+  }
+  .nav-sidebar .nav-item .nav-dot { display: none !important; }
+  .nav-sidebar .sidebar-footer { font-size: 0.68rem !important; padding: 4px 0 0 !important; margin: 0 !important; }
+  .nav-sidebar .sidebar-footer br { display: none; }
+
+  .main-workspace { padding: 10px !important; gap: 10px !important; }
+  .workspace-banner { padding: 14px !important; }
+  .banner-info h2 { font-size: 1.15rem !important; }
+  .banner-info p { font-size: 0.78rem !important; }
+  .search-actions { flex-wrap: wrap; }
+  .search-actions .quick-chips { margin-inline-start: 0; }
+
+  .canvas-toolbar { flex-wrap: wrap; gap: 6px; }
+  .canvas-toolbar .zoom-actions, .canvas-toolbar > div { gap: 4px !important; }
+  .canvas-toolbar button { width: 34px !important; height: 34px !important; }
+  .stage-main, #stageMain { min-height: 420px !important; height: 62vh !important; }
+  .graph-legend, .legend-strip { font-size: 0.72rem !important; flex-wrap: wrap; }
+
+  .control-panel { padding: 10px !important; }
+  .control-panel .verse-card.primary-verse .ayah-text { font-size: 1.1rem !important; }
+  #voiceprintCanvas { max-width: 100%; }
+}
+@media (max-width: 700px) {
+  .nav-sidebar .nav-menu.upcoming-nav, .nav-sidebar .nav-section-label.upcoming-label { display: none !important; }
 }

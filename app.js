@@ -18,12 +18,12 @@ const I18N = {
     searchPlaceholder: "ابحث عن جذر أو معنى (مثال: رحم، علم، صبر، نور، قلب)...",
     searchBtn: "استكشاف",
     examples: "أمثلة:",
-    filtersTitle: "تصفية النتائج (Filters)",
-    morphLabel: "الوسم الصرفي (Morph_Tag):",
-    allTags: "الكل (All Tags)",
-    phrasalLabel: "الوظيفة التركيبية (Phrasal_Function):",
-    allFunctions: "الكل (All Functions)",
-    cooccurLabel: "إظهار روابط التقارب المعجمي (أقوى 3 روابط للسورة)",
+    filtersTitle: "تصفية النتائج",
+    morphLabel: "الوسم الصرفي:",
+    allTags: "الكل",
+    phrasalLabel: "الوظيفة التركيبية:",
+    allFunctions: "الكل",
+    cooccurLabel: "إظهار روابط التقارب المعجمي بين السور",
     resetBtn: "إعادة ضبط المرشحات",
     surahListTitle: "قائمة السور المطابقة",
     zoomIn: "تكبير",
@@ -36,14 +36,14 @@ const I18N = {
     loading: "جاري تحميل بيانات MASAQ...",
     statsTitle: "التوزيع الصرفي والنحوي في المدونة",
     inspectorTitle: "تفاصيل الآيات والسياق",
-    inspectorHint: "اختر <strong>سورة</strong> من القائمة أو من الشبكة لعرض جميع آياتها وسياقها.",
+    inspectorHint: "اختر <strong>سورة</strong> من القائمة أو من الشبكة لعرض آياتها وسياقها.",
     statRatioTitle: "نسبة الاسمية / الفعلية",
     statRatioVal: (n, v) => `${n}% اسم | ${v}% فعل`,
     statTopTag: "أبرز وسم صرفي",
     statTopPfn: "أبرز وظيفة تركيبية",
     statTotal: "إجمالي الشواهد",
     statTotalUnit: (c) => `${c} موضع`,
-    statusSummary: (q, m, s) => `نتائج "${q}": ${m} موضع في ${s} سورة`,
+    statusSummary: (q) => `الجذر «${q}»`,
     surahPrefix: (id, name) => `${id}. سورة ${name}`,
     verseNode: (v) => `آية ${v}`,
     prevContext: (name, v) => `السياق السابق — ${name} (${v})`,
@@ -63,10 +63,10 @@ const I18N = {
     searchBtn: "Keşfet",
     examples: "Örnekler:",
     filtersTitle: "Sonuçları Filtrele",
-    morphLabel: "Morfolojik Etiket (Morph_Tag):",
-    allTags: "Tümü (All Tags)",
-    phrasalLabel: "Sözdizimsel İşlev (Phrasal_Function):",
-    allFunctions: "Tümü (All Functions)",
+    morphLabel: "Morfolojik etiket:",
+    allTags: "Tümü",
+    phrasalLabel: "Sözdizimsel işlev:",
+    allFunctions: "Tümü",
     cooccurLabel: "Sureler arası sözlüksel yakınlık bağlarını göster",
     resetBtn: "Filtreleri Sıfırla",
     surahListTitle: "Eşleşen Sureler",
@@ -87,7 +87,7 @@ const I18N = {
     statTopPfn: "En Sık Sözdizimsel İşlev",
     statTotal: "Toplam Geçiş",
     statTotalUnit: (c) => `${c} geçiş`,
-    statusSummary: (q, m, s) => `"${q}" sonuçları: ${s} surede ${m} geçiş`,
+    statusSummary: (q) => `"${q}" kökü`,
     surahPrefix: (id, name) => `${id}. ${name} Suresi`,
     verseNode: (v) => `Ayet ${v}`,
     prevContext: (name, v) => `Önceki Ayet — ${name} (${v})`,
@@ -107,9 +107,9 @@ const I18N = {
     searchBtn: "Explore",
     examples: "Examples:",
     filtersTitle: "Filter Results",
-    morphLabel: "Morphological Tag (Morph_Tag):",
+    morphLabel: "Morphological tag:",
     allTags: "All Tags",
-    phrasalLabel: "Phrasal Function (Phrasal_Function):",
+    phrasalLabel: "Phrasal function:",
     allFunctions: "All Functions",
     cooccurLabel: "Show Surah lexical co-occurrence edges (top links)",
     resetBtn: "Reset Filters",
@@ -131,7 +131,7 @@ const I18N = {
     statTopPfn: "Top Phrasal Function",
     statTotal: "Total Occurrences",
     statTotalUnit: (c) => `${c} matches`,
-    statusSummary: (q, m, s) => `"${q}" results: ${m} matches across ${s} Surahs`,
+    statusSummary: (q) => `Root "${q}"`,
     surahPrefix: (id, name) => `${id}. Surah ${name}`,
     verseNode: (v) => `Verse ${v}`,
     prevContext: (name, v) => `Previous Context — ${name} (${v})`,
@@ -148,6 +148,11 @@ const I18N = {
 
 // نصوص الواجهة الإضافية (القائمة الجانبية، البحث الدلالي، البصمة) بثلاث لغات
 Object.assign(I18N.ar, {
+  morphDetails: "التحليل الصرفي للكلمة",
+  lensTitle: "عدسة التكبير",
+  closeWindow: "إغلاق",
+  ttMatches: (n) => `${n} موضع`,
+  ttVerse: (name, v) => `${name} — الآية ${v}`,
   navExplore: "مساحة الاستكشاف",
   navLexical: "البحث الصرفي والجذري",
   navSemantic: "البحث الدلالي المفاهيمي",
@@ -175,7 +180,7 @@ Object.assign(I18N.ar, {
   semStateVal: "بانتظار اختيار مفهوم",
   semLoadingBtn: "جاري التحليل...",
   semLoadingStatus: "جاري التحليل الدلالي والبحث...",
-  semResults: (t, n, s) => `نتائج «${t}»: ${n} شاهد في ${s} سورة`,
+  semResults: (t) => `المفهوم «${t}»`,
   semOfflineTag: " (نتائج محفوظة مسبقاً)",
   semError: (m) => `تعذر إتمام البحث الدلالي (${m})`,
   semNoOffline: (list) => `البحث المفتوح بالذكاء الاصطناعي غير متاح في النسخة المنشورة حالياً. جرّب أحد المفاهيم الجاهزة: ${list}`,
@@ -225,6 +230,11 @@ Object.assign(I18N.ar, {
 });
 
 Object.assign(I18N.en, {
+  morphDetails: "Word morphology",
+  lensTitle: "Magnifier lens",
+  closeWindow: "Close",
+  ttMatches: (n) => `${n} matches`,
+  ttVerse: (name, v) => `${name} — Verse ${v}`,
   navExplore: "Explore",
   navLexical: "Morphology & Root Search",
   navSemantic: "Conceptual Semantic Search",
@@ -252,7 +262,7 @@ Object.assign(I18N.en, {
   semStateVal: "Waiting for a concept",
   semLoadingBtn: "Analyzing...",
   semLoadingStatus: "Running semantic analysis...",
-  semResults: (t, n, s) => `"${t}" results: ${n} verses across ${s} Surahs`,
+  semResults: (t) => `Concept "${t}"`,
   semOfflineTag: " (pre-computed results)",
   semError: (m) => `Semantic search failed (${m})`,
   semNoOffline: (list) => `Open AI-powered search is not available on the published site yet. Try one of the ready concepts: ${list}`,
@@ -302,6 +312,11 @@ Object.assign(I18N.en, {
 });
 
 Object.assign(I18N.tr, {
+  morphDetails: "Kelime morfolojisi",
+  lensTitle: "Büyüteç",
+  closeWindow: "Kapat",
+  ttMatches: (n) => `${n} geçiş`,
+  ttVerse: (name, v) => `${name} — Ayet ${v}`,
   navExplore: "Keşif Alanı",
   navLexical: "Morfoloji ve Kök Arama",
   navSemantic: "Kavramsal Anlam Arama",
@@ -329,7 +344,7 @@ Object.assign(I18N.tr, {
   semStateVal: "Kavram seçimi bekleniyor",
   semLoadingBtn: "Analiz ediliyor...",
   semLoadingStatus: "Anlamsal analiz yapılıyor...",
-  semResults: (t, n, s) => `"${t}" sonuçları: ${s} surede ${n} ayet`,
+  semResults: (t) => `"${t}" kavramı`,
   semOfflineTag: " (önceden hesaplanmış sonuçlar)",
   semError: (m) => `Anlamsal arama tamamlanamadı (${m})`,
   semNoOffline: (list) => `Yapay zekâ destekli açık arama yayındaki sitede henüz kullanılamıyor. Hazır kavramlardan birini deneyin: ${list}`,
@@ -553,7 +568,8 @@ function doesStemMatchQuery(rawStem, q) {
   const stemNorm = normalizeArabic(rawStem);
   if (!stemNorm || !q) return false;
 
-  if (stemNorm === q || stemNorm.includes(q) || q.includes(stemNorm)) {
+  // جذع من حرفين (مثل «بر») لا يُعدّ مطابقاً لمجرد أنه داخل الكلمة المبحوثة (مثل «صبر»)
+  if (stemNorm === q || (q.length >= 3 && stemNorm.includes(q)) || (stemNorm.length >= 3 && q.includes(stemNorm))) {
     return true;
   }
 
@@ -609,6 +625,8 @@ function clearStageForModeSwitch() {
 
 function runSearch(rawQuery) {
   if (!quranData) return;
+  const homeBoard = document.getElementById("semanticWelcomeBoard");
+  if (homeBoard) homeBoard.style.display = "none";
   const q = normalizeArabic(rawQuery);
   if (!q) {
     clearStageForModeSwitch();
@@ -664,11 +682,12 @@ function runSearch(rawQuery) {
 
   renderSurahColumnList(surahIds);
 
-  document.getElementById("statusOverlay").textContent =
-    dict.statusSummary(rawQuery, matchedOccs.length, surahIds.length);
+  // لا نكرر اسم الجذر فوق الرسم: الشريط يبقى للأدوات فقط
+  document.getElementById("statusOverlay").textContent = "";
+  setPanelQuery("root", rawQuery);
 
   const elements = [
-    { data: { id: "concept", label: rawQuery, type: "concept" } }
+    conceptNodeElement(rawQuery)
   ];
 
   surahIds.forEach((sId) => {
@@ -680,7 +699,7 @@ function runSearch(rawQuery) {
         label: `${surahName}\n(${count})`,
         type: "surah",
         surahId: sId,
-        size: Math.min(78, 58 + count * 1.5)
+        size: Math.min(86, 64 + count * 1.5)
       }
     });
     elements.push({
@@ -701,17 +720,10 @@ function runSearch(rawQuery) {
   cy.stop(true, true);
   cy.elements().remove();
   cy.add(elements);
-  const lay = cy.layout({
-    name: "cose",
-    animate: false,
-    fit: false,
-    nodeRepulsion: 16000,
-    idealEdgeLength: 130,
-    nodeOverlap: 18,
-    gravity: 0.45
-  });
+  const lay = cy.layout(surahRingLayoutOptions());
   lay.on("layoutstop", () => {
-    cy.fit(undefined, 28);
+    cy.resize();
+    fitSpacious();
   });
   lay.run();
 }
@@ -725,7 +737,7 @@ async function init() {
     quranData = await res.json();
     populateFilterDropdowns();
     initGraph();
-    runSearch("رحم");
+    showLexicalHome();
   } catch (err) {
     status.textContent = "Error loading data/quran_index.json";
     console.error(err);
@@ -755,6 +767,232 @@ function populateFilterDropdowns() {
   }
 }
 
+// عقدة المفهوم المركزية: حجمها وخطها يتكيفان مع طول النص حتى يبقى داخل الدائرة
+// تمديد الشبكة أفقياً لتملأ مساحة الرسم العريضة بدل دائرة صغيرة في الوسط
+// ترتيب السور في شبكة خلايا سداسية تملأ مساحة الرسم كلها، والمفهوم في الوسط:
+// الأكثر شواهد أقرب إلى المركز، وكل دائرة كبيرة وكتابتها واضحة دون تداخل
+let graphLayoutMode = localStorage.getItem("graphLayoutMode") || "honeycomb";
+
+// ترتيب الشجرة أو المربع: صفوف منتظمة مرتبة حسب عدد المواضع
+function surahRowsPositions(surahs, conceptGap) {
+  const cell = 128;
+  const rowH = 118;
+  const n = surahs.length;
+  // أعمدة بنسبة عرض المساحة إلى ارتفاعها، فيملأ المربع المساحة كلها
+  const aspect = Math.max(0.6, Math.min(3, cy.width() / Math.max(cy.height() - 70, 1)));
+  const cols = Math.max(1, Math.min(n, Math.round(Math.sqrt(n * aspect * (rowH / cell)))));
+  const positions = { concept: { x: 0, y: -conceptGap } };
+  surahs.forEach((node, i) => {
+    const r = Math.floor(i / cols);
+    const inRow = Math.min(cols, n - r * cols);
+    const c = i % cols;
+    const dirSign = document.documentElement.dir === "rtl" ? -1 : 1;
+    positions[node.id()] = { x: dirSign * (c - (inRow - 1) / 2) * cell, y: r * rowH };
+  });
+  return positions;
+}
+
+// الشجرة: المفهوم في الأعلى، ثم فروع حسب عدد المواضع، وتحت كل فرع سوره مرتبة
+const TREE_BUCKETS = [
+  { id: "b1", min: 20 },
+  { id: "b2", min: 10 },
+  { id: "b3", min: 5 },
+  { id: "b4", min: 2 },
+  { id: "b5", min: 1 }
+];
+
+function treePositions(sorted) {
+  const dict = I18N[currentLang];
+  const cell = 124;
+  const rowH = 112;
+  const groups = TREE_BUCKETS.map((b) => ({ ...b, items: [] }));
+  sorted.forEach((n) => {
+    const c = (currentMatchesBySurah[n.data("surahId")] || []).length;
+    groups.find((g) => c >= g.min).items.push(n);
+  });
+  const used = groups.filter((g) => g.items.length);
+  const total = sorted.length;
+  const aspect = Math.max(0.6, Math.min(3, cy.width() / Math.max(cy.height() - 140, 1)));
+  // نختار عدد الصفوف الذي يجعل نسبة الشجرة أقرب لنسبة المساحة، فتملؤها
+  const stageAspect = cy.width() / Math.max(cy.height(), 1);
+  let best = null;
+  for (let rows = 1; rows <= total; rows++) {
+    const w = used.reduce((acc, g) => acc + Math.max(Math.ceil(g.items.length / rows) * cell, 260), 0) + 60 * (used.length - 1);
+    const h = 260 + rows * rowH;
+    const score = Math.abs(Math.log(w / h / stageAspect));
+    if (!best || score < best.score) best = { rows, score };
+  }
+  const rows = best.rows;
+  used.forEach((g) => {
+    g.cols = Math.max(1, Math.ceil(g.items.length / rows));
+  });
+  const gap = 60;
+  used.forEach((g) => {
+    g.blockW = Math.max(g.cols * cell, 260);
+  });
+  const width = used.reduce((w, g) => w + g.blockW, 0) + gap * (used.length - 1);
+  const isRtl = document.documentElement.dir === "rtl";
+  let cursor = -width / 2;
+  const positions = { concept: { x: 0, y: -260 } };
+  const bucketEls = [];
+  used.forEach((g) => {
+    const blockW = g.blockW;
+    const innerPad = (blockW - g.cols * cell) / 2;
+    const startX = isRtl ? width / 2 - (cursor + width / 2) - blockW : cursor;
+    const centerX = startX + blockW / 2;
+    bucketEls.push({
+      group: "nodes",
+      data: { id: `bucket_${g.id}`, type: "bucket", label: dict.treeBucket(g.id, g.items.length) },
+      position: { x: centerX, y: -120 }
+    });
+    bucketEls.push({ group: "edges", data: { id: `e_bucket_${g.id}`, source: "concept", target: `bucket_${g.id}`, edgeType: "tree" } });
+    g.items.forEach((n, i) => {
+      const r = Math.floor(i / g.cols);
+      const c = i % g.cols;
+      const x = isRtl ? startX + blockW - innerPad - cell / 2 - c * cell : startX + innerPad + cell / 2 + c * cell;
+      positions[n.id()] = { x, y: r * rowH };
+    });
+    cursor += blockW + gap;
+  });
+  return { positions, bucketEls };
+}
+
+function surahRingLayoutOptions() {
+  cy.remove('[type="bucket"]');
+  if (graphLayoutMode === "tree" || graphLayoutMode === "grid") {
+    const sorted = cy.nodes('[type="surah"]').sort((a, b) =>
+      (currentMatchesBySurah[b.data("surahId")] || []).length - (currentMatchesBySurah[a.data("surahId")] || []).length
+    );
+    let positions;
+    if (graphLayoutMode === "tree") {
+      const t = treePositions(sorted);
+      positions = t.positions;
+      cy.add(t.bucketEls);
+    } else {
+      positions = surahRowsPositions(sorted, 210);
+    }
+    cy.edges('[edgeType="hierarchy"]').addClass("grid-edge");
+    return { name: "preset", animate: false, fit: false, positions: (node) => positions[node.id()] || node.position() };
+  }
+  cy.edges().removeClass("tree-edge grid-edge");
+  const surahs = cy.nodes('[type="surah"]').sort((a, b) => {
+    const ca = (currentMatchesBySurah[a.data("surahId")] || []).length;
+    const cb = (currentMatchesBySurah[b.data("surahId")] || []).length;
+    return cb - ca;
+  });
+  // الشكل يأخذ نسبة المساحة نفسها فيملؤها بدل أن يبقى دائرة في الوسط
+  const aspect = Math.max(0.6, Math.min(3.2, cy.width() / Math.max(cy.height() - 50, 1)));
+  const cell = 124;
+  const rowH = cell * 0.88;
+  const total = surahs.length + 7;
+  let cols = Math.max(1, Math.round(Math.sqrt(total * aspect * (cell / rowH) ** -1)));
+  let rows = Math.ceil(total / cols);
+  while ((cols - 1) * Math.ceil(total / (cols - 1)) >= total && cols > 1 && cols / rows > aspect * 1.25) {
+    cols--;
+    rows = Math.ceil(total / cols);
+  }
+  if (cols % 2 === 0 && cols * rows - total > rows) cols--;
+  rows = Math.ceil(total / cols) + (Math.ceil(total / cols) % 2 === 0 ? 1 : 0);
+  const midR = (rows - 1) / 2;
+  const midC = (cols - 1) / 2;
+  const cells = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const x = (c - midC) * cell + (r % 2 ? cell / 2 : 0) - (Math.round(midR) % 2 ? cell / 2 : 0);
+      const y = (r - midR) * rowH;
+      // مسافة «شبه مستطيلة» تملأ زوايا المساحة أيضاً
+      cells.push({ x, y, d: Math.pow(Math.pow(Math.abs(x / aspect), 4) + Math.pow(Math.abs(y), 4), 0.25) });
+    }
+  }
+  cells.sort((p, q) => p.d - q.d);
+  const positions = { concept: { x: cells[0].x, y: cells[0].y } };
+  // نترك الحلقة الأولى حول المفهوم فارغة ليتسع لدائرة أكبر
+  const free = cells.slice(1).filter((c) => Math.hypot(c.x - cells[0].x, c.y - cells[0].y) > cell * 1.05);
+  surahs.forEach((n, i) => {
+    const c = free[i];
+    if (c) positions[n.id()] = { x: c.x, y: c.y };
+  });
+  return {
+    name: "preset",
+    animate: false,
+    fit: false,
+    positions: (node) => positions[node.id()] || node.position()
+  };
+}
+
+// إبقاء الكتابة مقروءة عند أي تكبير: لا يقل الخط الظاهر عن ١٢ بكسل
+function applyReadableLabels() {
+  if (!cy) return;
+  const z = cy.zoom() || 1;
+  const wide = graphLayoutMode !== "honeycomb";
+  const surahFont = Math.min(wide ? 30 : 23, Math.max(15, 14 / z));
+  const verseFont = Math.min(19, Math.max(14, 12.5 / z));
+  cy.batch(() => {
+    // كلمة البحث أكبر دائرة في الرسم دائماً، ليكون واضحاً عمّ نبحث
+    const surahMax = Math.min(wide ? 120 : 112, surahFont * 4.6);
+    cy.nodes('[type="concept"]').forEach((n) => {
+      const size = Math.max(n.data("size") || 90, surahMax * 1.6);
+      // الخط يملأ الدائرة: كلمة قصيرة مثل «علم» تكبر أكثر
+      // الخط يناسب الدائرة: نحسب أطول كلمة وعدد الأسطر فلا يخرج النص منها
+      const words = String(n.data("label") || "").split(/\s+/).filter(Boolean);
+      const longest = Math.max(2, ...words.map((w) => w.length));
+      const lines = Math.max(1, words.length);
+      const font = Math.max(
+        12,
+        Math.min(size * 0.42, (size * 0.78) / (longest * 0.58), (size * 0.72) / (lines * 1.2))
+      );
+      n.style({
+        width: size,
+        height: size,
+        "font-size": font,
+        "font-weight": 700,
+        "text-max-width": size - 18
+      });
+    });
+    cy.nodes('[type="surah"]').forEach((n) => {
+      const base = n.data("size") || 70;
+      const size = Math.max(base, Math.min(wide ? 120 : 112, surahFont * 4.6));
+      n.style({ width: size, height: size, "font-size": surahFont, "text-max-width": size - 8 });
+    });
+    cy.nodes('[type="verse"]').forEach((n) => {
+      const size = 62;
+      n.style({ width: size, height: size, "font-size": verseFont, "text-max-width": size - 4 });
+    });
+  });
+}
+
+function stretchGraphToStage() {
+  if (!cy || cy.nodes().length < 3) return;
+  const bb = cy.nodes().boundingBox();
+  if (!bb.w || !bb.h) return;
+  const target = cy.width() / Math.max(cy.height(), 1);
+  const current = bb.w / bb.h;
+  if (current >= target * 0.95) return;
+  const k = Math.min(target / current, 1.9);
+  const cx = (bb.x1 + bb.x2) / 2;
+  cy.nodes().positions((n) => {
+    const p = n.position();
+    return { x: cx + (p.x - cx) * k, y: p.y };
+  });
+}
+
+function conceptNodeElement(label) {
+  const text = String(label || "").trim();
+  const len = text.length;
+  const size = Math.min(120, Math.max(82, 46 + len * 5));
+  const fontSize = len <= 6 ? 19 : len <= 12 ? 16 : 14;
+  return {
+    data: {
+      id: "concept",
+      label: text,
+      type: "concept",
+      size,
+      fontSize: `${fontSize}px`,
+      textWidth: `${size - 14}px`
+    }
+  };
+}
+
 function initGraph() {
   cy = cytoscape({
     container: document.getElementById("cy"),
@@ -762,7 +1000,7 @@ function initGraph() {
     minZoom: 0.2,
     maxZoom: 3.5,
     minZoomedFontSize: 0,
-    wheelSensitivity: 0.18,
+    wheelSensitivity: 0.35,
     userZoomingEnabled: true,
     userPanningEnabled: true,
     boxSelectionEnabled: false,
@@ -777,16 +1015,29 @@ function initGraph() {
           "text-halign": "center",
           color: "#ffffff",
           "text-wrap": "wrap",
-          "text-max-width": "64px"
+          "text-max-width": "70px"
         }
       },
       {
         selector: 'node[type="concept"]',
         style: {
           "background-color": "#c59b27",
-          width: 82,
-          height: 82,
-          "font-size": "19px"
+          width: "data(size)",
+          height: "data(size)",
+          "font-size": "data(fontSize)",
+          "text-max-width": "data(textWidth)"
+        }
+      },
+      {
+        selector: "node.hovered",
+        style: {
+          "border-width": 3,
+          "border-color": "#c59b27",
+          "font-size": "17px",
+          "text-max-width": "110px",
+          "text-outline-color": "#1b4d3e",
+          "text-outline-width": 2,
+          "z-index": 99
         }
       },
       {
@@ -795,16 +1046,16 @@ function initGraph() {
           "background-color": "#1b4d3e",
           width: "data(size)",
           height: "data(size)",
-          "font-size": "13px"
+          "font-size": "14px"
         }
       },
       {
         selector: 'node[type="verse"]',
         style: {
           "background-color": "#2b6cb0",
-          width: 46,
-          height: 46,
-          "font-size": "11px",
+          width: 58,
+          height: 58,
+          "font-size": "13px",
           "z-index": 20
         }
       },
@@ -814,11 +1065,60 @@ function initGraph() {
           width: 1.8,
           "line-color": "#94a3b8",
           "curve-style": "bezier",
-          label: "data(label)",
           "font-size": "11.5px",
           "font-weight": "700",
           color: "#334155"
         }
+      },
+      {
+        selector: "edge.tree-edge",
+        style: {
+          "curve-style": "taxi",
+          "taxi-direction": "downward",
+          "taxi-turn": "60%",
+          width: 1.4,
+          "line-color": "#b9c4bd"
+        }
+      },
+      {
+        selector: "edge.grid-edge",
+        style: { display: "none" }
+      },
+      {
+        selector: 'edge[edgeType="tree"]',
+        style: {
+          "curve-style": "taxi",
+          "taxi-direction": "downward",
+          "taxi-turn": "50%",
+          width: 2,
+          "line-color": "#c9b79c"
+        }
+      },
+      {
+        selector: 'node[type="bucket"]',
+        style: {
+          shape: "round-rectangle",
+          width: "label",
+          height: 34,
+          padding: "10px",
+          "background-color": "#f3e8d8",
+          "border-width": 1.5,
+          "border-color": "#c86d3b",
+          color: "#7a3e1d",
+          "font-size": "20px",
+          "text-wrap": "wrap",
+          "text-max-width": "250px",
+          height: 58,
+          events: "no"
+        }
+      },
+      {
+        selector: "edge.thin-verse-edge",
+        style: { width: 0.8, opacity: 0.45, "line-color": "#2f5d8a", "z-index": 0 }
+      },
+      {
+        selector: "node.verse-head",
+        style: { height: 34, "font-size": "18px", "font-weight": 700 }
       },
       {
         selector: 'edge[edgeType="cooccur"]',
@@ -870,24 +1170,60 @@ function initGraph() {
     }
   });
 
-  document.getElementById("zoomInBtn").addEventListener("click", () => {
-    cy.stop(true, true);
-    cy.zoom({ level: cy.zoom() * 1.2, renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 } });
+  cy.on("mouseover", "node", (evt) => {
+    evt.target.addClass("hovered");
+    showGraphTooltip(evt.target, evt.renderedPosition);
   });
-  document.getElementById("zoomOutBtn").addEventListener("click", () => {
+  cy.on("mousemove", "node", (evt) => moveGraphTooltip(evt.renderedPosition));
+  cy.on("mouseout", "node", (evt) => {
+    evt.target.removeClass("hovered");
+    hideGraphTooltip();
+  });
+  cy.on("pan zoom", hideGraphTooltip);
+  let labelFrame = null;
+  cy.on("zoom", () => {
+    if (labelFrame) return;
+    labelFrame = requestAnimationFrame(() => {
+      labelFrame = null;
+      applyReadableLabels();
+    });
+  });
+
+  // تكبير وتصغير متحرك وسلس حول مركز الرسم
+  const smoothZoom = (factor, renderedPosition) => {
     cy.stop(true, true);
-    cy.zoom({ level: cy.zoom() * 0.82, renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 } });
+    const level = Math.max(cy.minZoom(), Math.min(cy.maxZoom(), cy.zoom() * factor));
+    const rp = renderedPosition || { x: cy.width() / 2, y: cy.height() / 2 };
+    const pan = cy.pan();
+    const modelX = (rp.x - pan.x) / cy.zoom();
+    const modelY = (rp.y - pan.y) / cy.zoom();
+    cy.animate(
+      { zoom: level, pan: { x: rp.x - modelX * level, y: rp.y - modelY * level } },
+      { duration: 260, easing: "ease-out-cubic" }
+    );
+  };
+  document.getElementById("zoomInBtn").addEventListener("click", () => smoothZoom(1.4));
+  document.getElementById("zoomOutBtn").addEventListener("click", () => smoothZoom(1 / 1.4));
+  // نقر مزدوج على مساحة فارغة للتكبير عند تلك النقطة
+  cy.on("dbltap", (evt) => {
+    if (evt.target === cy) smoothZoom(1.6, evt.renderedPosition);
   });
   document.getElementById("fitGraphBtn").addEventListener("click", () => {
     cy.stop(true, true);
-    cy.nodes('[type="verse"]').remove();
+    cy.nodes('[type="verse"], [id^="vhead_"]').remove();
     cy.elements().removeClass("dimmed focused-surah");
+    if (window._lastExpandedSurah && window._lastExpandedPos) {
+      cy.getElementById(`s_${window._lastExpandedSurah}`).position(window._lastExpandedPos);
+      window._lastExpandedSurah = null;
+      window._lastExpandedPos = null;
+    }
     cy.resize();
-    cy.fit(undefined, 40);
+    cy.animate({ fit: { eles: cy.elements(), padding: 44 } }, { duration: 320, easing: "ease-out-cubic" });
   });
 }
 
 function resetInspectorPanel() {
+  openVerseWindow();
   selectedSurahId = null;
   selectedVerseOcc = null;
   const container = document.getElementById("inspectorContent");
@@ -999,7 +1335,8 @@ function renderSurahColumnList(surahIds) {
   const dict = I18N[currentLang];
   const listEl = document.getElementById("surahColumnList");
   const badgeEl = document.getElementById("surahCountBadge");
-  badgeEl.textContent = surahIds.length;
+  const totalOccs = surahIds.reduce((n, id) => n + (currentMatchesBySurah[id] || []).length, 0);
+  badgeEl.textContent = dict.surahBadge(surahIds.length, totalOccs);
   listEl.innerHTML = "";
 
   surahIds.forEach((sId) => {
@@ -1015,6 +1352,17 @@ function renderSurahColumnList(surahIds) {
     btn.addEventListener("click", () => expandSurahNode(sId));
     listEl.appendChild(btn);
   });
+
+  // القائمة المنسدلة للسور
+  const sel = document.getElementById("surahSelect");
+  if (sel) {
+    sel.innerHTML =
+      `<option value="">${dict.pickSurah}</option>` +
+      surahIds
+        .map((sId) => `<option value="${sId}">${dict.surahPrefix(sId, getSurahName(sId))} (${currentMatchesBySurah[sId].length})</option>`)
+        .join("");
+    sel.value = "";
+  }
 }
 
 
@@ -1024,6 +1372,11 @@ function resetVerseListPanel() {
   const badgeEl = document.getElementById("verseCountBadge");
   const dict = (typeof I18N !== "undefined" && I18N[currentLang]) || {};
   if (badgeEl) badgeEl.textContent = "0";
+  const vSel = document.getElementById("verseSelect");
+  if (vSel) {
+    vSel.innerHTML = `<option value="">${dict.pickVerse || "—"}</option>`;
+    vSel.disabled = true;
+  }
   if (listEl) {
     listEl.innerHTML = `<p class="muted-hint small-hint">${dict.verseListHint || "اختر سورة لعرض آياتها هنا."}</p>`;
   }
@@ -1035,7 +1388,7 @@ function renderVerseColumnList(surahId, verseGroups, activeVerseId = null) {
   if (!listEl || !badgeEl) return;
 
   const dict = (typeof I18N !== "undefined" && I18N[currentLang]) || {};
-  badgeEl.textContent = verseGroups.length;
+  badgeEl.textContent = typeof dict.verseBadge === "function" ? dict.verseBadge(verseGroups.length) : verseGroups.length;
   listEl.innerHTML = "";
 
   verseGroups.forEach((group) => {
@@ -1057,7 +1410,35 @@ function renderVerseColumnList(surahId, verseGroups, activeVerseId = null) {
     });
     listEl.appendChild(btn);
   });
+
+  // القائمة المنسدلة للآيات
+  const vSel = document.getElementById("verseSelect");
+  if (vSel) {
+    window._verseGroupsForSelect = { surahId, verseGroups };
+    vSel.innerHTML = verseGroups
+      .map((g) => {
+        const t = ((quranData && quranData.verses && quranData.verses[`${surahId}:${g.v}`]) || "").split(" ").slice(0, 5).join(" ");
+        const mult = g.items.length > 1 ? ` ×${g.items.length}` : "";
+        return `<option value="${g.v}">${g.v}${mult} — ${t}…</option>`;
+      })
+      .join("");
+    vSel.disabled = verseGroups.length === 0;
+    if (activeVerseId) vSel.value = String(activeVerseId);
+  }
 }
+
+// ربط القائمتين المنسدلتين بالرسم والسياق
+document.getElementById("surahSelect")?.addEventListener("change", (e) => {
+  const id = Number(e.target.value);
+  if (id) expandSurahNode(id);
+});
+document.getElementById("verseSelect")?.addEventListener("change", (e) => {
+  const data = window._verseGroupsForSelect;
+  if (!data) return;
+  const v = Number(e.target.value);
+  const g = data.verseGroups.find((x) => x.v === v);
+  if (g) showVerseContext(data.surahId, g.v, g.items[0], data.verseGroups);
+});
 
 function expandSurahNode(surahId) {
   if (!cy) return;
@@ -1066,7 +1447,7 @@ function expandSurahNode(surahId) {
   const occs = currentMatchesBySurah[surahId] || [];
 
   cy.stop(true, true);
-  cy.nodes('[type="verse"]').remove();
+  cy.nodes('[type="verse"], [id^="vhead_"]').remove();
   cy.elements().removeClass("dimmed focused-surah");
 
   if (window._lastExpandedSurah && window._lastExpandedPos) {
@@ -1079,6 +1460,8 @@ function expandSurahNode(surahId) {
   document.querySelectorAll(".surah-row-btn").forEach((b) => {
     b.classList.toggle("active", Number(b.dataset.surahId) === surahId);
   });
+  const sSel = document.getElementById("surahSelect");
+  if (sSel) sSel.value = String(surahId);
 
   const verseGroups = [];
   const byVerse = new Map();
@@ -1096,76 +1479,64 @@ function expandSurahNode(surahId) {
   const conceptNode = cy.getElementById("concept");
   if (!surahNode.length) return;
 
+  // تبقى الشبكة كلها ظاهرة (باهتة قليلاً)، والسورة المختارة تخرج إلى جانبها مع آياتها
   window._lastExpandedSurah = surahId;
   window._lastExpandedPos = { ...surahNode.position() };
-
   const mainNodes = cy.nodes('[type="concept"], [type="surah"]').not(surahNode);
-  const bb = mainNodes.boundingBox();
+  const bb = mainNodes.union(cy.nodes('[type="bucket"]')).boundingBox();
   const isRtl = currentLang === "ar";
-
-  const sideX = isRtl
-    ? (Number.isFinite(bb.x2) ? bb.x2 + 150 : 260)
-    : (Number.isFinite(bb.x1) ? bb.x1 - 150 : -260);
-  const centerY = Number.isFinite(bb.y1) && Number.isFinite(bb.y2) ? (bb.y1 + bb.y2) / 2 : 0;
-
-  surahNode.position({ x: sideX, y: centerY });
+  const dirSign = isRtl ? 1 : -1;
+  const sideX = isRtl ? bb.x2 + 130 : bb.x1 - 130;
+  // في الشجرة والمربع تبقى السورة في مكانها وتظهر آياتها بجانب الرسم
+  const keepInPlace = graphLayoutMode !== "honeycomb";
+  const centerY = (bb.y1 + bb.y2) / 2;
+  if (!keepInPlace) surahNode.position({ x: sideX, y: centerY });
   surahNode.addClass("focused-surah");
-
   mainNodes.not("#concept").addClass("dimmed");
   cy.edges().not(`#e_c_${surahId}`).addClass("dimmed");
 
-  const cols = verseGroups.length > 20 ? 5 : verseGroups.length > 8 ? 4 : 3;
-  const colSpacing = 62;
-  const rowSpacing = 56;
-  const totalRows = Math.ceil(verseGroups.length / cols);
-  const startY = centerY - ((totalRows - 1) * rowSpacing) / 2;
-  const dirSign = isRtl ? 1 : -1;
-
+  const n = verseGroups.length;
+  const step = keepInPlace ? 84 : 72;
+  const maxRows = Math.max(3, Math.floor((bb.y2 - bb.y1) / step) + (keepInPlace ? 1 : 0));
+  const cols = Math.max(keepInPlace ? 1 : 2, Math.ceil(n / maxRows));
+  const rows = Math.ceil(n / cols);
+  const startY = centerY - ((rows - 1) * step) / 2;
   const newNodes = [];
   verseGroups.forEach((group, idx) => {
     const r = Math.floor(idx / cols);
     const c = idx % cols;
     const vNodeId = `v_${surahId}_${group.v}`;
-    const badgeLabel =
-      group.items.length > 1
-        ? `${dict.verseNode(group.v)}\n(×${group.items.length})`
-        : dict.verseNode(group.v);
-
     newNodes.push({
       data: {
         id: vNodeId,
-        label: badgeLabel,
+        label: group.items.length > 1 ? `${group.v}\n×${group.items.length}` : `${group.v}`,
         type: "verse",
         surahId: surahId,
         verseId: group.v,
         occ: group.items[0],
         allOccs: group.items
       },
-      position: {
-        x: sideX + dirSign * (105 + c * colSpacing),
-        y: startY + r * rowSpacing
-      }
+      position: { x: sideX + dirSign * ((keepInPlace ? 10 : 120) + c * step), y: startY + r * step }
     });
-
     newNodes.push({
-      data: {
-        id: `e_${surahId}_${vNodeId}`,
-        source: `s_${surahId}`,
-        target: vNodeId,
-        edgeType: "hierarchy",
-        label: ""
-      }
+      data: { id: `e_${surahId}_${vNodeId}`, source: `s_${surahId}`, target: vNodeId, edgeType: "hierarchy", label: "" }
     });
   });
-
+  if (keepInPlace) {
+    // في الشجرة والمربع: خطوط رفيعة من السورة إلى آياتها، تمر خلف الدوائر
+    newNodes.forEach((el) => {
+      if (el.data.source) el.classes = "thin-verse-edge";
+    });
+  }
   cy.add(newNodes);
-
-  const focusGroup = conceptNode
-    .union(surahNode)
-    .union(cy.nodes('[type="verse"]'));
-
-  cy.resize();
-  cy.fit({ eles: focusGroup, padding: 75 });
+  openVerseWindow();
+  applyReadableLabels();
+  if (graphLayoutMode === "honeycomb") {
+    cy.animate({ fit: { eles: cy.elements(), padding: 36 } }, { duration: 320, easing: "ease-out-cubic" });
+  } else {
+    // في الشجرة والمربع: الرسم كله بحجم مقروء، ويبدأ من جهة السورة المختارة
+    fitSpacious();
+  }
 
   if (verseGroups.length > 0) {
     showVerseContext(surahId, verseGroups[0].v, verseGroups[0].items[0], verseGroups);
@@ -1191,6 +1562,8 @@ function renderContextExtensionBlocks(blocks = []) {
 }
 
 function showVerseContext(surahId, verseId, occ, verseGroups = null, extraBlocks = []) {
+  const vSelSync = document.getElementById("verseSelect");
+  if (vSelSync && !vSelSync.disabled) vSelSync.value = String(verseId);
   const dict = I18N[currentLang];
   selectedSurahId = surahId;
   selectedVerseOcc = occ;
@@ -1211,6 +1584,7 @@ function showVerseContext(surahId, verseId, occ, verseGroups = null, extraBlocks
 
   const hintEl = document.getElementById("inspectorHint");
   if (hintEl) hintEl.style.display = "none";
+  openVerseWindow();
 
   const container = document.getElementById("inspectorContent");
   const surahName = getSurahName(surahId);
@@ -1258,13 +1632,19 @@ function showVerseContext(surahId, verseId, occ, verseGroups = null, extraBlocks
         </div>`;
       }
       return `
-      <div class="morph-meta">
+      <div class="morph-meta morph-row">
         <div><strong>${dict.wordLabel}:</strong> ${item.w} | <strong>${dict.stemLabel}:</strong> ${item.stem} <span class="tag-pill">${item.tag || "—"}</span></div>
         <div><strong>${dict.roleLabel}:</strong> ${item.role || "—"} | <strong>${dict.posLabel}:</strong> ${item.pos || "—"}</div>
         <div><strong>${dict.pfnLabel}:</strong> ${item.pfn || "—"} | <strong>${dict.cmLabel}:</strong> ${item.cm || "—"}</div>
       </div>`;
     })
     .join("");
+
+  // التفاصيل الصرفية مطوية حتى يبقى التركيز على نص الآية
+  const hasMorphRows = itemsList.some((i) => !(i.isSemantic && i.semanticMeta));
+  const metaBlock = hasMorphRows
+    ? `<details class="morph-details"><summary>${dict.morphDetails}</summary>${metaRowsHtml}</details>`
+    : metaRowsHtml;
 
   let html = pillsHtml;
 
@@ -1283,7 +1663,7 @@ function showVerseContext(surahId, verseId, occ, verseGroups = null, extraBlocks
         <span>${itemsList.length}×</span>
       </div>
       <div class="ayah-text">${highlighted}</div>
-      ${metaRowsHtml}
+      ${metaBlock}
     </div>`;
 
   if (nextText) {
@@ -1297,9 +1677,9 @@ function showVerseContext(surahId, verseId, occ, verseGroups = null, extraBlocks
   container.innerHTML = html;
   renderContextExtensionBlocks(extraBlocks);
 
-  const contextCol = document.getElementById("contextColumn");
-  if (contextCol) {
-    contextCol.scrollTop = 0;
+  const windowBody = document.querySelector("#contextColumn .verse-window-body");
+  if (windowBody) {
+    windowBody.scrollTop = 0;
   }
 
   container.querySelectorAll(".verse-jump-pill").forEach((btn) => {
@@ -1403,6 +1783,7 @@ function updateInspectorCard(it, isLocked = false) {
   const dict = I18N[currentLang];
   const hint = document.getElementById("inspectorHint");
   if (hint) hint.style.display = "none";
+  openVerseWindow(true);
   const badge = isLocked
     ? `<span style="background:#c59b27; color:#102a22; padding:2px 8px; border-radius:6px; font-size:0.75rem; font-weight:700;">${dict.fpLocked}</span>`
     : "";
@@ -1428,7 +1809,7 @@ function drawBarsOnCanvas(items, isWholeQuran = false) {
   if (!canvas) return -1;
   const rect = canvas.getBoundingClientRect();
   const dpr = window.devicePixelRatio || 1;
-  const width = Math.max(600, rect.width || 800);
+  const width = Math.max(240, rect.width || 800);
   const height = Math.max(360, rect.height || 440);
 
   canvas.width = width * dpr;
@@ -1702,8 +2083,27 @@ async function ensureSemanticsData() {
   return semanticsData;
 }
 
-function showSemanticWelcomeBoard() {
+// كلمة البحث في أعلى القائمة الجانبية، لتكون لقطة الشاشة كاملة
+function setPanelQuery(kind, term, sub = "") {
+  const box = document.getElementById("panelQuery");
+  if (!box) return;
+  if (!term) {
+    box.hidden = true;
+    return;
+  }
   const dict = I18N[currentLang];
+  box.hidden = false;
+  document.getElementById("panelQueryKind").textContent = kind === "root" ? dict.pqRoot : dict.pqConcept;
+  document.getElementById("panelQueryTerm").textContent = term;
+  document.getElementById("panelQuerySub").textContent = sub ? `${dict.pqTyped}: ${sub}` : "";
+}
+
+function showSemanticWelcomeBoard(opts = {}) {
+  setPanelQuery();
+  const dict = I18N[currentLang];
+  const boardTitle = opts.title || dict.semWelcomeTitle;
+  const boardSub = opts.sub || dict.semWelcomeSub;
+  const runPick = opts.run || runSemanticSearch;
   if (cy) {
     cy.stop(true, true);
     cy.elements().remove();
@@ -1712,7 +2112,8 @@ function showSemanticWelcomeBoard() {
 
   const statusEl = document.getElementById("statusOverlay");
   if (statusEl) {
-    statusEl.textContent = dict.semStatusPrompt;
+    // لا نكرر التعليمات فوق الرسم: هي مكتوبة في اللوحة وفي شريط البحث
+    statusEl.textContent = "";
   }
 
   const statsEl = document.getElementById("corpusStatsContent");
@@ -1742,16 +2143,16 @@ function showSemanticWelcomeBoard() {
   }
 
   if (board) {
-    const starterCards = dict.starterCards;
+    const starterCards = opts.cards || dict.starterCards;
     const textAlign = dict.dir === "rtl" ? "right" : "left";
 
     // تبدأ اللوحة أسفل شريط الأدوات حتى يبقى شريط الحالة ظاهراً
     board.style.cssText = `
       position: absolute;
-      top: 52px;
-      right: 12px;
-      bottom: 44px;
-      left: 12px;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1768,8 +2169,8 @@ function showSemanticWelcomeBoard() {
 
     board.innerHTML = `
       <div style="text-align:center; max-width:540px;">
-        <div style="font-size:1.15rem; font-weight:700; color:#231b17; margin-bottom:4px;">${dict.semWelcomeTitle}</div>
-        <div style="font-size:0.88rem; color:#6e6259;">${dict.semWelcomeSub}</div>
+        <div style="font-size:1.15rem; font-weight:700; color:#231b17; margin-bottom:4px;">${boardTitle}</div>
+        <div style="font-size:0.88rem; color:#6e6259;">${boardSub}</div>
       </div>
       <div class="starter-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:14px; width:100%; max-width:540px;">
         ${starterCards
@@ -1808,9 +2209,12 @@ function showSemanticWelcomeBoard() {
         const q = card.getAttribute("data-query");
         const input = document.getElementById("searchInput");
         if (input) input.value = q;
-        runSemanticSearch(q);
+        runPick(q);
       });
     });
+
+    // مكتبة المفاهيم الحديثة الجاهزة (في البحث الدلالي فقط)
+    if (!opts.cards) renderConceptLibrary(board);
   }
 }
 
@@ -1851,6 +2255,14 @@ async function switchDashboardView(view) {
     if (fpLegend) fpLegend.style.display = "flex";
     if (vpCanvas) vpCanvas.style.display = "block";
 
+    // عمود الآية ثابت بجانب البصمة طوال العرض، فلا يتغير حجمها عند المرور بالفأرة
+    const fpHint = document.getElementById("inspectorHint");
+    if (fpHint) {
+      fpHint.textContent = I18N[currentLang].fpHoverHint;
+      fpHint.style.display = "block";
+    }
+    openVerseWindow();
+
     await loadFingerprintData();
     if (currentFpSubMode === "surah") {
       renderSurahFingerprint(Number(document.getElementById("fpSurahSelect").value || 1));
@@ -1860,12 +2272,14 @@ async function switchDashboardView(view) {
     return;
   }
 
+  const lexHint = document.getElementById("inspectorHint");
+  if (lexHint) lexHint.innerHTML = I18N[currentLang].inspectorHint;
   if (searchBarContainer) searchBarContainer.style.display = "flex";
-  if (kpiStrip) kpiStrip.style.display = "grid";
+  if (kpiStrip) kpiStrip.style.display = "flex";
   if (explorerControls) {
     explorerControls.style.display = "flex";
     explorerControls.style.flexDirection = "column";
-    explorerControls.style.flex = "1";
+    explorerControls.style.flex = "0 0 auto";
     explorerControls.style.minHeight = "0";
   }
   if (fpSidebar) fpSidebar.style.display = "none";
@@ -1879,15 +2293,131 @@ async function switchDashboardView(view) {
   if (view === "semantic") {
     if (lexicalChips) lexicalChips.style.display = "none";
     if (semanticChips) semanticChips.style.display = "flex";
-    if (morphFiltersBox) morphFiltersBox.style.display = "none";
+    if (morphFiltersBox) (morphFiltersBox.closest("details") || morphFiltersBox).style.display = "none";
     showSemanticWelcomeBoard();
   } else {
     if (lexicalChips) lexicalChips.style.display = "flex";
     if (semanticChips) semanticChips.style.display = "none";
-    if (morphFiltersBox) morphFiltersBox.style.display = "block";
-    runSearch("رحم");
+    if (morphFiltersBox) {
+      morphFiltersBox.style.display = "block";
+      const group = morphFiltersBox.closest("details");
+      if (group) group.style.display = "";
+    }
+    showLexicalHome();
   }
 }
+
+async function renderConceptLibrary(board) {
+  let data;
+  try {
+    data = await loadOfflineSemantics();
+  } catch (_) {
+    return;
+  }
+  const dict = I18N[currentLang];
+  const modern = (data.concepts || []).filter((c) => c.domain);
+  if (!modern.length || board.style.display === "none") return;
+  const titleOf = (c) => (currentLang === "en" ? c.title_en : currentLang === "tr" ? c.title_tr : c.title) || c.title;
+  const groups = {};
+  modern.forEach((c) => (groups[c.domain] = groups[c.domain] || []).push(c));
+  const lib = document.createElement("div");
+  lib.className = "concept-library";
+  lib.innerHTML = `
+    <div class="concept-library-head">${dict.libTitle(modern.length)}</div>
+    ${Object.keys(groups)
+      .map(
+        (d) => `
+      <div class="concept-domain">
+        <div class="concept-domain-title">${(dict.libDomains || {})[d] || d}</div>
+        <div class="concept-chips">
+          ${groups[d]
+            .map((c) => `<button type="button" class="concept-chip" data-q="${c.title}">${titleOf(c)} <small>${c.matches.length}</small></button>`)
+            .join("")}
+        </div>
+      </div>`
+      )
+      .join("")}
+  `;
+  lib.querySelectorAll(".concept-chip").forEach((b) =>
+    b.addEventListener("click", () => {
+      const input = document.getElementById("searchInput");
+      if (input) input.value = b.textContent.replace(/\s*\d+\s*$/, "").trim();
+      runSemanticSearch(b.dataset.q);
+    })
+  );
+  board.style.justifyContent = "flex-start";
+  board.appendChild(lib);
+}
+
+// في الشجرة والمربع: لا نصغّر أكثر من حد القراءة؛ الرسم الكبير يُسحب بالفأرة
+function fitSpacious() {
+  cy.fit(undefined, 44);
+  // النتائج الصغيرة لا تُكبَّر حتى تصير الدوائر ضخمة
+  if (cy.zoom() > 1) {
+    cy.zoom(1);
+    cy.center();
+  }
+  // الرسم كله يظهر دائماً؛ الشكل نفسه موزّع بنسبة المساحة فيبقى مقروءاً
+  if (false) {
+    const bb = cy.elements().boundingBox();
+    cy.zoom(0.62);
+    // نبدأ من جهة القراءة: يميناً بالعربية ويساراً بغيرها
+    const fitsX = bb.w * 0.62 <= cy.width() - 40;
+    const isRtl = document.documentElement.dir === "rtl";
+    const x = fitsX
+      ? cy.width() / 2 - ((bb.x1 + bb.x2) / 2) * 0.62
+      : isRtl
+      ? cy.width() - 30 - bb.x2 * 0.62
+      : 30 - bb.x1 * 0.62;
+    cy.pan({ x, y: 30 - bb.y1 * 0.62 });
+  }
+  applyReadableLabels();
+}
+
+// تبديل شكل الرسم: خلية نحل / شجرة / مربع مرتب
+function applyGraphLayoutMode(mode) {
+  graphLayoutMode = mode;
+  localStorage.setItem("graphLayoutMode", mode);
+  const sel = document.getElementById("layoutModeSelect");
+  if (sel) sel.value = mode;
+  if (!cy || !cy.nodes('[type="surah"]').length) return;
+  const reopen = selectedSurahId;
+  cy.stop(true, true);
+  cy.nodes('[type="verse"], [id^="vhead_"]').remove();
+  cy.elements().removeClass("dimmed focused-surah");
+  window._lastExpandedSurah = null;
+  window._lastExpandedPos = null;
+  const lay = cy.layout(surahRingLayoutOptions());
+  lay.on("layoutstop", () => {
+    fitSpacious();
+    if (reopen && currentMatchesBySurah[reopen]) expandSurahNode(reopen);
+  });
+  lay.run();
+}
+document.getElementById("layoutModeSelect")?.addEventListener("change", (e) => applyGraphLayoutMode(e.target.value));
+if (document.getElementById("layoutModeSelect")) document.getElementById("layoutModeSelect").value = graphLayoutMode;
+
+// الصفحة الرئيسية للبحث الصرفي: بطاقات أمثلة بدل تشغيل بحث تلقائي
+function showLexicalHome() {
+  setPanelQuery();
+  const dict = I18N[currentLang];
+  showSemanticWelcomeBoard({
+    cards: dict.lexStarterCards,
+    title: dict.lexWelcomeTitle,
+    sub: dict.lexWelcomeSub,
+    status: dict.lexStatusPrompt,
+    run: runSearch
+  });
+}
+
+// الرجوع إلى الصفحة الرئيسية من الشعار أو زر البيت
+function goHome() {
+  setPanelQuery();
+  const view = activeDashboardView === "fingerprint" ? "lexical" : activeDashboardView;
+  switchDashboardView(view);
+}
+document.querySelector(".brand-header")?.addEventListener("click", goHome);
+document.getElementById("homeBtn")?.addEventListener("click", goHome);
 
 document.querySelectorAll(".nav-item[data-view]").forEach((btn) => {
   btn.addEventListener("click", () => switchDashboardView(btn.dataset.view));
@@ -1951,7 +2481,7 @@ function setExploreLoading(isLoading) {
 // ==========================================
 async function loadOfflineSemantics() {
   if (offlineSemantics) return offlineSemantics;
-  const res = await fetch("./data/semantic_offline.json");
+  const res = await fetch("./data/semantic_offline.json?v=20261212p");
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   offlineSemantics = await res.json();
   return offlineSemantics;
@@ -1965,6 +2495,18 @@ function normalizeConceptKey(text) {
     .filter(Boolean)
     .map((t) => (t.length > 3 && t.startsWith("ال") ? t.slice(2) : t))
     .join(" ");
+}
+
+// خطأ إملائي بحرف واحد (مثل «ناست» بدل «ناسا») لا يمنع التطابق
+function editDistance(a, b) {
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+  }
+  return dp[a.length][b.length];
 }
 
 function findOfflineConcept(query, concepts) {
@@ -1981,6 +2523,7 @@ function findOfflineConcept(query, concepts) {
       let score = 0;
       if (a === q) score = 3;
       else if (qTokens.has(a) || (a.length >= 4 && q.includes(a))) score = 2;
+      else if (q.length >= 4 && a.length >= 4 && Math.abs(q.length - a.length) <= 1 && editDistance(q, a) <= 1) score = 2;
       else if (q.length >= 4 && a.includes(q)) score = 1;
       const richer = best && score === bestScore && (c.matches || []).length > (best.matches || []).length;
       if (score > bestScore || richer) {
@@ -1989,10 +2532,22 @@ function findOfflineConcept(query, concepts) {
       }
     });
   });
+  if (best) best._matchScore = bestScore;
   return best;
 }
 
 async function fetchSemanticPayload(query) {
+  // المفاهيم الجاهزة (شواهدها مُتحقق منها مسبقاً) تُعرض فوراً عند التطابق الواضح
+  try {
+    const catalog = await loadOfflineSemantics();
+    const ready = findOfflineConcept(query, catalog.concepts || []);
+    if (ready && ready._matchScore >= 2 && (ready.matches || []).length) {
+      return { query, title: ready.title, description: ready.description, matches: ready.matches, ready: true };
+    }
+  } catch (_) {
+    /* نكمل إلى الخادم */
+  }
+  let serverReached = false;
   try {
     const res = await fetch(SEMANTIC_API_URL, {
       method: "POST",
@@ -2000,6 +2555,7 @@ async function fetchSemanticPayload(query) {
       body: JSON.stringify({ query, max_results: 18 })
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    serverReached = true;
     const data = await res.json();
     if (Array.isArray(data.matches) && data.matches.length) return data;
     throw new Error("no matches");
@@ -2017,6 +2573,7 @@ async function fetchSemanticPayload(query) {
       };
     }
     const err = new Error("offline");
+    err.serverReached = serverReached;
     err.offlineList = (offline.concepts || []).map((c) => c.title);
     err.cause = serverErr;
     throw err;
@@ -2047,7 +2604,9 @@ async function runSemanticSearch(rawQuery) {
     console.error("Semantic search error:", err);
     const statusEl = document.getElementById("statusOverlay");
     if (statusEl) {
-      statusEl.textContent = err.offlineList
+      statusEl.textContent = err.serverReached
+        ? dict.semNoVerified
+        : err.offlineList
         ? dict.semNoOffline(err.offlineList.join("، "))
         : dict.semError(err.message);
     }
@@ -2098,12 +2657,13 @@ function renderSemanticResults(data, query, keep = {}) {
 
   const statusEl = document.getElementById("statusOverlay");
   const statusText =
-    dict.semResults(data.title || query, allOccs.length, surahIds.length) + (data.offline ? dict.semOfflineTag : "");
+    data.offline ? dict.semOfflineTag.replace(/^\s*[·•\-–—]?\s*/, "") : "";
   if (statusEl) statusEl.textContent = statusText;
+  setPanelQuery("concept", data.title || query, data.title && normalizeConceptKey(data.title) !== normalizeConceptKey(query) ? query : "");
 
   if (!cy) return;
 
-  const elements = [{ data: { id: "concept", label: data.title || query, type: "concept" } }];
+  const elements = [conceptNodeElement(query)];
   surahIds.forEach((sId) => {
     const count = currentMatchesBySurah[sId].length;
     elements.push({
@@ -2112,7 +2672,7 @@ function renderSemanticResults(data, query, keep = {}) {
         label: `${getSurahName(sId)}\n(${count})`,
         type: "surah",
         surahId: sId,
-        size: Math.min(78, 58 + count * 1.5)
+        size: Math.min(86, 64 + count * 1.5)
       }
     });
     elements.push({
@@ -2130,17 +2690,10 @@ function renderSemanticResults(data, query, keep = {}) {
   cy.elements().remove();
   cy.add(elements);
 
-  const lay = cy.layout({
-    name: "cose",
-    animate: false,
-    fit: false,
-    nodeRepulsion: 16000,
-    idealEdgeLength: 130,
-    nodeOverlap: 18,
-    gravity: 0.45
-  });
+  const lay = cy.layout(surahRingLayoutOptions());
   lay.on("layoutstop", () => {
-    cy.fit(undefined, 28);
+    cy.resize();
+    fitSpacious();
     // فتح السورة التي تحوي أقوى شاهد (أو السورة المختارة سابقاً) لتعبئة قائمة الآيات
     const focusSurah =
       keep.surahId && currentMatchesBySurah[keep.surahId] ? keep.surahId : allOccs[0] && allOccs[0].s;
@@ -2154,5 +2707,325 @@ function renderSemanticResults(data, query, keep = {}) {
   });
   lay.run();
 }
+
+
+// ==========================================
+// نافذة الآية، بطاقة المعلومات، وعدسة التكبير
+// ==========================================
+function openVerseWindow(compact = false) {
+  const win = document.getElementById("contextColumn");
+  if (!win) return;
+  win.classList.add("open");
+  // العمود جانبي ثابت: نحدّث حجم الرسم فوراً حتى لا يتداخل شيء
+  if (cy && activeDashboardView !== "fingerprint") cy.resize();
+}
+
+function closeVerseWindow() {
+  document.getElementById("contextColumn")?.classList.remove("open");
+  if (cy && activeDashboardView !== "fingerprint") cy.resize();
+}
+
+function refitStage() {
+  if (activeDashboardView === "fingerprint") {
+    if (currentCanvasItems && currentCanvasItems.length) drawBarsOnCanvas(currentCanvasItems, currentIsWholeQuran);
+  } else if (cy) {
+    cy.resize();
+    cy.fit(cy.elements(), 44);
+    applyReadableLabels();
+  }
+}
+
+// عمود الآية: ثابت بجانب الرسم، ويمكن سحبه من شريط عنوانه ليصبح نافذة حرة،
+// وزر التثبيت يعيده إلى مكانه بجانب الرسم
+(function enableVerseWindowMove() {
+  const win = document.getElementById("contextColumn");
+  const head = win && win.querySelector(".verse-window-head");
+  const stage = document.getElementById("stageArea");
+  const dockBtn = document.getElementById("verseWindowDock");
+  if (!win || !head || !stage) return;
+  let start = null;
+  head.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button") || !stage.contains(win)) return;
+    const wr = win.getBoundingClientRect();
+    const sr = stage.getBoundingClientRect();
+    start = { x: e.clientX, y: e.clientY, left: wr.left - sr.left, top: wr.top - sr.top, moved: false };
+    head.setPointerCapture(e.pointerId);
+  });
+  head.addEventListener("pointermove", (e) => {
+    if (!start) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    if (!start.moved && Math.hypot(dx, dy) < 6) return;
+    if (!start.moved) {
+      start.moved = true;
+      win.style.height = `${Math.min(win.offsetHeight, stage.clientHeight - 16)}px`;
+      win.classList.add("floating", "dragging");
+      setTimeout(refitStage, 30);
+    }
+    const left = Math.max(0, Math.min(stage.clientWidth - win.offsetWidth, start.left + dx));
+    const top = Math.max(0, Math.min(stage.clientHeight - 120, start.top + dy));
+    win.style.left = `${left}px`;
+    win.style.top = `${top}px`;
+  });
+  const stop = () => {
+    start = null;
+    win.classList.remove("dragging");
+  };
+  head.addEventListener("pointerup", stop);
+  head.addEventListener("pointercancel", stop);
+  dockBtn?.addEventListener("click", () => {
+    win.classList.remove("floating");
+    win.style.left = win.style.top = win.style.height = "";
+    setTimeout(refitStage, 30);
+  });
+})();
+
+// كلما تغيّر حجم مساحة الرسم (فتح عمود الآية أو إغلاقه) نعيد ضبط الرسم والبصمة
+(function watchStageSize() {
+  const main = document.getElementById("stageMain");
+  if (!main || typeof ResizeObserver === "undefined") return;
+  let t = null;
+  new ResizeObserver(() => {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      if (activeDashboardView === "fingerprint") {
+        if (currentCanvasItems) drawBarsOnCanvas(currentCanvasItems, currentIsWholeQuran);
+      } else if (cy) {
+        // مساحة الرسم تغيّرت: نعيد احتواء الشبكة كاملة فيها
+        cy.resize();
+        fitSpacious();
+      }
+    }, 60);
+  }).observe(main);
+})();
+
+document.getElementById("verseWindowClose")?.addEventListener("click", () => {
+  closeVerseWindow();
+});
+
+// احتواء العناصر مع ترك مساحة للنافذة المفتوحة فوق الرسم
+function fitAvoidingVerseWindow(eles, padding = 60) {
+  if (!cy) return;
+  cy.resize();
+  cy.fit(eles, padding);
+  // لا نكبّر أكثر من اللازم عندما تكون الآيات قليلة
+  if (cy.zoom() > 1.1) {
+    const bb = eles.renderedBoundingBox();
+    cy.zoom({ level: 1.1, renderedPosition: { x: (bb.x1 + bb.x2) / 2, y: (bb.y1 + bb.y2) / 2 } });
+    cy.center(eles);
+  }
+}
+
+function showGraphTooltip(node, pos) {
+  const tip = document.getElementById("graphTooltip");
+  if (!tip || lensActive) return;
+  const dict = I18N[currentLang];
+  const type = node.data("type");
+  let html = "";
+  if (type === "surah") {
+    const sId = node.data("surahId");
+    const count = (currentMatchesBySurah[sId] || []).length;
+    html = `<strong>${dict.surahPrefix(sId, getSurahName(sId))}</strong>${dict.ttMatches(count)}`;
+  } else if (type === "verse") {
+    const sId = node.data("surahId");
+    const vId = node.data("verseId");
+    const text = (quranData && quranData.verses[`${sId}:${vId}`]) || "";
+    const short = text.length > 110 ? `${text.slice(0, 110)}…` : text;
+    html = `<strong>${dict.ttVerse(getSurahName(sId), vId)}</strong><div class="tt-verse">${short}</div>`;
+  } else {
+    const title = activeDashboardView === "semantic" && lastSemanticPayload ? lastSemanticPayload.title : "";
+    html = `<strong>${node.data("label")}</strong>${title && title !== node.data("label") ? title : ""}`;
+  }
+  tip.innerHTML = html;
+  tip.style.display = "block";
+  moveGraphTooltip(pos);
+}
+
+function moveGraphTooltip(pos) {
+  const tip = document.getElementById("graphTooltip");
+  const stage = document.getElementById("stageArea");
+  if (!tip || !stage || tip.style.display !== "block" || !pos) return;
+  const maxX = stage.clientWidth - tip.offsetWidth - 8;
+  const maxY = stage.clientHeight - tip.offsetHeight - 8;
+  tip.style.left = `${Math.max(8, Math.min(maxX, pos.x + 16))}px`;
+  tip.style.top = `${Math.max(8, Math.min(maxY, pos.y + 16))}px`;
+}
+
+function hideGraphTooltip() {
+  const tip = document.getElementById("graphTooltip");
+  if (tip) tip.style.display = "none";
+}
+
+let lensActive = false;
+const LENS_SIZE = 190;
+const LENS_ZOOM = 2.2;
+
+function setLensActive(on) {
+  lensActive = on;
+  const btn = document.getElementById("lensToggleBtn");
+  const stage = document.getElementById("stageArea");
+  const lens = document.getElementById("graphLens");
+  btn?.classList.toggle("active", on);
+  btn?.setAttribute("aria-pressed", on ? "true" : "false");
+  stage?.classList.toggle("lens-on", on);
+  if (!on && lens) lens.style.display = "none";
+  hideGraphTooltip();
+}
+
+document.getElementById("lensToggleBtn")?.addEventListener("click", () => setLensActive(!lensActive));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && lensActive) setLensActive(false);
+});
+
+// ترسم العدسة نسخة مكبرة مما تحت المؤشر من طبقات الرسم الظاهرة
+function drawLens(clientX, clientY) {
+  const stage = document.getElementById("stageArea");
+  const lens = document.getElementById("graphLens");
+  if (!stage || !lens) return;
+
+  const sources = [];
+  const vp = document.getElementById("voiceprintCanvas");
+  if (vp && vp.style.display !== "none") {
+    sources.push(vp);
+  } else {
+    document.querySelectorAll("#cy canvas").forEach((c) => sources.push(c));
+  }
+  if (!sources.length) return;
+
+  const stageRect = stage.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  if (lens.width !== LENS_SIZE * dpr) {
+    lens.width = LENS_SIZE * dpr;
+    lens.height = LENS_SIZE * dpr;
+  }
+  const ctx = lens.getContext("2d");
+  ctx.save();
+  ctx.clearRect(0, 0, lens.width, lens.height);
+  ctx.fillStyle = "#fdfbf8";
+  ctx.fillRect(0, 0, lens.width, lens.height);
+
+  const half = LENS_SIZE / (2 * LENS_ZOOM);
+  sources.forEach((src) => {
+    const r = src.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const scaleX = src.width / r.width;
+    const scaleY = src.height / r.height;
+    const sx = (clientX - r.left - half) * scaleX;
+    const sy = (clientY - r.top - half) * scaleY;
+    ctx.drawImage(src, sx, sy, half * 2 * scaleX, half * 2 * scaleY, 0, 0, lens.width, lens.height);
+  });
+  ctx.restore();
+
+  lens.style.display = "block";
+  lens.style.left = `${clientX - stageRect.left - LENS_SIZE / 2}px`;
+  lens.style.top = `${clientY - stageRect.top - LENS_SIZE / 2}px`;
+}
+
+const stageAreaEl = document.getElementById("stageArea");
+if (stageAreaEl) {
+  stageAreaEl.addEventListener("mousemove", (e) => {
+    if (!lensActive) return;
+    if (e.target.closest && e.target.closest(".verse-window, .semantic-welcome-board")) {
+      document.getElementById("graphLens").style.display = "none";
+      return;
+    }
+    requestAnimationFrame(() => drawLens(e.clientX, e.clientY));
+  });
+  stageAreaEl.addEventListener("mouseleave", () => {
+    const lens = document.getElementById("graphLens");
+    if (lens) lens.style.display = "none";
+  });
+}
+
+// إعادة احتواء الشبكة عند تغيير حجم النافذة
+let resizeTimer = null;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    if (cy && activeDashboardView !== "fingerprint") {
+      cy.resize();
+      if (!cy.nodes('[type="verse"]').length) fitSpacious();
+    }
+  }, 150);
+});
+
+Object.assign(I18N.ar, { semNoVerified: "لم أجد شواهد قرآنية مؤكدة لهذا المفهوم. جرّبي صياغة أخرى أو اختاري من المفاهيم الجاهزة." });
+Object.assign(I18N.en, { semNoVerified: "No verified Quranic evidence was found for this concept. Try another wording or pick a ready concept." });
+Object.assign(I18N.tr, { semNoVerified: "Bu kavram için doğrulanmış ayet bulunamadı. Başka bir ifade deneyin veya hazır kavramlardan seçin." });
+Object.assign(I18N.ar, { surahBadge: (s, o) => `${s} سورة، ${o} موضع`, verseBadge: (n) => `${n} آية` });
+Object.assign(I18N.en, { surahBadge: (s, o) => `${s} surahs, ${o} places`, verseBadge: (n) => `${n} verses` });
+Object.assign(I18N.tr, { surahBadge: (s, o) => `${s} sure, ${o} yer`, verseBadge: (n) => `${n} ayet` });
+Object.assign(I18N.ar, {
+  homeTitle: "الصفحة الرئيسية",
+  lexWelcomeTitle: "ابدأ البحث الصرفي والجذري",
+  lexWelcomeSub: "اكتب جذراً أو كلمة في شريط البحث، أو اختر أحد الأمثلة لترى مواضعها في سور القرآن.",
+  lexStatusPrompt: "اختر مثالاً أو اكتب جذراً في شريط البحث",
+  lexStarterCards: [
+    { query: "رحم", title: "رحم", subtitle: "الرحمة ومشتقاتها في القرآن" },
+    { query: "صبر", title: "صبر", subtitle: "الصبر والثبات" },
+    { query: "علم", title: "علم", subtitle: "العلم والمعرفة" },
+    { query: "نور", title: "نور", subtitle: "النور والهداية" },
+    { query: "قلب", title: "قلب", subtitle: "القلب ومعانيه" },
+    { query: "عدل", title: "عدل", subtitle: "العدل والإنصاف" }
+  ]
+});
+Object.assign(I18N.en, {
+  homeTitle: "Home",
+  lexWelcomeTitle: "Start a root and morphology search",
+  lexWelcomeSub: "Type a root or word in the search bar, or pick an example to see where it occurs across the surahs.",
+  lexStatusPrompt: "Pick an example or type a root in the search bar",
+  lexStarterCards: [
+    { query: "رحم", title: "رحم", subtitle: "Mercy and its derivatives" },
+    { query: "صبر", title: "صبر", subtitle: "Patience and steadfastness" },
+    { query: "علم", title: "علم", subtitle: "Knowledge" },
+    { query: "نور", title: "نور", subtitle: "Light and guidance" },
+    { query: "قلب", title: "قلب", subtitle: "The heart" },
+    { query: "عدل", title: "عدل", subtitle: "Justice" }
+  ]
+});
+Object.assign(I18N.tr, {
+  homeTitle: "Ana sayfa",
+  lexWelcomeTitle: "Kök ve morfoloji aramasına başlayın",
+  lexWelcomeSub: "Arama çubuğuna bir kök veya kelime yazın ya da surelerdeki yerlerini görmek için bir örnek seçin.",
+  lexStatusPrompt: "Bir örnek seçin veya arama çubuğuna bir kök yazın",
+  lexStarterCards: [
+    { query: "رحم", title: "رحم", subtitle: "Rahmet" },
+    { query: "صبر", title: "صبر", subtitle: "Sabır" },
+    { query: "علم", title: "علم", subtitle: "İlim" },
+    { query: "نور", title: "نور", subtitle: "Nur ve hidayet" },
+    { query: "قلب", title: "قلب", subtitle: "Kalp" },
+    { query: "عدل", title: "عدل", subtitle: "Adalet" }
+  ]
+});
+Object.assign(I18N.ar, {
+  libTitle: (n) => `مكتبة المفاهيم الحديثة (${n} مفهوماً): اختاري مفهوماً لعرض شواهده`,
+  libDomains: { tech: "التقنية والمعرفة", science: "العلوم", environment: "البيئة", psychology: "النفس", health: "الصحة", society: "المجتمع والأسرة", economy: "الاقتصاد والعمل", governance: "الحكم والقيادة", ethics: "القيم والأخلاق" }
+});
+Object.assign(I18N.en, {
+  libTitle: (n) => `Modern concepts library (${n} concepts): pick one to see its verses`,
+  libDomains: { tech: "Technology", science: "Science", environment: "Environment", psychology: "Psychology", health: "Health", society: "Society and family", economy: "Economy and work", governance: "Governance and leadership", ethics: "Values and ethics" }
+});
+Object.assign(I18N.tr, {
+  libTitle: (n) => `Modern kavramlar kütüphanesi (${n} kavram): ayetlerini görmek için birini seçin`,
+  libDomains: { tech: "Teknoloji", science: "Bilim", environment: "Çevre", psychology: "Psikoloji", health: "Sağlık", society: "Toplum ve aile", economy: "Ekonomi ve iş", governance: "Yönetim ve liderlik", ethics: "Değerler ve ahlak" }
+});
+Object.assign(I18N.ar, { treeBucket: (id, n) => ({ b1: "عشرون موضعاً فأكثر", b2: "من عشرة إلى تسعة عشر", b3: "من خمسة إلى تسعة", b4: "من اثنين إلى أربعة", b5: "موضع واحد" })[id] + `\n(${n})` });
+Object.assign(I18N.en, { treeBucket: (id, n) => ({ b1: "20+ places", b2: "10–19 places", b3: "5–9 places", b4: "2–4 places", b5: "1 place" })[id] + `\n${n} surahs` });
+Object.assign(I18N.tr, { treeBucket: (id, n) => ({ b1: "20+ yer", b2: "10–19 yer", b3: "5–9 yer", b4: "2–4 yer", b5: "1 yer" })[id] + `\n${n} sure` });
+Object.assign(I18N.ar, { pqRoot: "الجذر", pqConcept: "المفهوم", pqTyped: "كُتب" });
+Object.assign(I18N.en, { pqRoot: "Root", pqConcept: "Concept", pqTyped: "typed" });
+Object.assign(I18N.tr, { pqRoot: "Kök", pqConcept: "Kavram", pqTyped: "yazılan" });
+Object.assign(I18N.ar, { layoutHoneycomb: "خلية نحل", layoutTree: "شجرة", layoutGrid: "مربع مرتب", layoutTitle: "شكل الرسم" });
+Object.assign(I18N.en, { layoutHoneycomb: "Honeycomb", layoutTree: "Tree", layoutGrid: "Tidy grid", layoutTitle: "Graph layout" });
+Object.assign(I18N.tr, { layoutHoneycomb: "Petek", layoutTree: "Ağaç", layoutGrid: "Düzenli ızgara", layoutTitle: "Grafik düzeni" });
+Object.assign(I18N.ar, { pickSurah: "اختر سورة…", pickVerse: "اختر سورة أولاً" });
+Object.assign(I18N.en, { pickSurah: "Choose a surah…", pickVerse: "Choose a surah first" });
+Object.assign(I18N.tr, { pickSurah: "Bir sure seçin…", pickVerse: "Önce bir sure seçin" });
+Object.assign(I18N.ar, { dockWindow: "إرجاع العمود إلى جانب الرسم" });
+Object.assign(I18N.en, { dockWindow: "Dock beside the graph" });
+Object.assign(I18N.tr, { dockWindow: "Grafiğin yanına sabitle" });
+Object.assign(I18N.ar, { fpHoverHint: "مرّري الفأرة على أي خط في البصمة لعرض آيته هنا، واضغطي لتثبيتها." });
+Object.assign(I18N.en, { fpHoverHint: "Hover over any line of the fingerprint to see its verse here; click to pin it." });
+Object.assign(I18N.tr, { fpHoverHint: "Ayetini burada görmek için parmak izindeki bir çizginin üzerine gelin; sabitlemek için tıklayın." });
 
 init();
