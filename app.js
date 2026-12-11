@@ -1995,7 +1995,14 @@ function renderWholeQuranFingerprint() {
   for (let s = 1; s <= 114; s++) {
     const prof = fingerprintData.surahs[String(s)];
     const totalChars = prof.verses.reduce((acc, v) => acc + (v.chars || v.words || 1), 0);
-    const cat = prof.verb_ratio > prof.noun_ratio ? "verbal" : "nominal";
+    // لون السورة = الصنف الأكثر بين آياتها (بنفس تصنيف بصمة السورة الواحدة)
+    // وليس مقارنة الأسماء بالأفعال، لأن الأسماء تغلب دائماً في العربية فتصير كل السور خضراء
+    const catCounts = {};
+    prof.verses.forEach((v) => {
+      const c = v.category || "nominal";
+      catCounts[c] = (catCounts[c] || 0) + 1;
+    });
+    const cat = Object.entries(catCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || "nominal";
     items.push({
       title: `${s}. ${getSurahName(s)}`,
       lengthVal: totalChars,
