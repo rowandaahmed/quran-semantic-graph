@@ -1,6 +1,8 @@
 import json
 import math
 import random
+
+import numpy as np
 import re
 from collections import Counter, defaultdict
 
@@ -284,67 +286,57 @@ def build_all_fingerprints():
             "verses": verse_nodes
         }
 
-    # Standardize every feature (z-score) across the 114 Surahs before cosine.
-    # Raw features are all positive and on similar scales, which made almost every
-    # pair look ~99% similar; z-scores make the comparison discriminative.
-    dims = len(next(iter(feature_vectors.values())))
-    means = [sum(vec[i] for vec in feature_vectors.values()) / total_surahs for i in range(dims)]
-    stds = [
-        math.sqrt(sum((vec[i] - means[i]) ** 2 for vec in feature_vectors.values()) / total_surahs) or 1.0
-        for i in range(dims)
-    ]
-    feature_vectors = {
-        s: [(vec[i] - means[i]) / stds[i] for i in range(dims)]
-        for s, vec in feature_vectors.items()
-    }
+    # ---- Surah similarity and ordering, with length controlled ----
+    # Meaning profile (mean share of each category) + vocabulary profile
+    # (TF-IDF with TF as a proportion); no length features. See surah_structure.py.
+    import surah_structure as ss
+    keys = [c["key"] for c in meaning["meta"].get("categories", [])]
+    num_verses_map = {int(k): p["num_verses"] for k, p in surah_profiles.items()}
+    if keys and meaning["verses"]:
+        meaning_m, per_verse = ss.meaning_matrix(meaning["verses"], num_verses_map, keys)
+    else:
+        meaning_m, per_verse = np.zeros((114, 1)), {}
+    vocab_m = ss.vocab_matrix(surah_stem_counts, stem_surah_freq)
+    sim, sim_meaning, sim_vocab = ss.similarity(meaning_m, vocab_m)
 
-    sequential_similarities = []
     macro_edges = []
-
     for s in range(1, total_surahs + 1):
         if s < total_surahs:
-            sim_next = round(cosine_sim(feature_vectors[s], feature_vectors[s + 1]), 3)
-            sequential_similarities.append(sim_next)
             macro_edges.append({
                 "source": f"fp_s_{s}",
                 "target": f"fp_s_{s+1}",
                 "type": "sequence",
-                "weight": sim_next
+                "weight": round(float(sim[s - 1, s]), 3)
             })
-
-        best_match = None
-        best_sim = -1.0
-        for other in range(1, total_surahs + 1):
-            if s == other:
-                continue
-            sim = cosine_sim(feature_vectors[s], feature_vectors[other])
-            if sim > best_sim:
-                best_sim = sim
-                best_match = other
-
+        row = sim[s - 1].copy()
+        row[s - 1] = -1
+        best = int(row.argmax()) + 1
         surah_profiles[str(s)]["closest_surah"] = {
-            "id": best_match,
-            "name": surah_names.get(str(best_match), ""),
-            "similarity": round(best_sim, 3)
+            "id": best,
+            "name": surah_names.get(str(best), ""),
+            "similarity": round(float(sim[s - 1, best - 1]), 3),
+            "meaning_similarity": round(float(sim_meaning[s - 1, best - 1]), 3),
+            "vocab_similarity": round(float(sim_vocab[s - 1, best - 1]), 3),
         }
+        if keys:
+            surah_profiles[str(s)]["meaning_profile"] = {
+                k: round(float(meaning_m[s - 1, i]) * 100, 1) for i, k in enumerate(keys)
+            }
+        # First stylistic shift: the verse where the mix of meaning categories
+        # changes most, kept only if it beats shuffled verse orders (p < .05).
+        if s in per_verse and len(per_verse[s]):
+            v_shift, p_shift = ss.change_point(per_verse[s], seed=s)
+            surah_profiles[str(s)]["shift_verse"] = v_shift if (p_shift is not None and p_shift < 0.05) else None
+            surah_profiles[str(s)]["shift_p"] = p_shift
 
-    real_mean_seq_sim = sum(sequential_similarities) / len(sequential_similarities)
-    surah_ids = list(range(1, total_surahs + 1))
-    random.seed(42)
-    higher_count = 0
-    trials = 1000
-    for _ in range(trials):
-        shuffled = surah_ids[:]
-        random.shuffle(shuffled)
-        rand_sims = [
-            cosine_sim(feature_vectors[shuffled[i]], feature_vectors[shuffled[i + 1]])
-            for i in range(total_surahs - 1)
-        ]
-        if (sum(rand_sims) / len(rand_sims)) >= real_mean_seq_sim:
-            higher_count += 1
-
-    # Add-one estimate so the p-value is never reported as exactly 0.
-    p_value = round((higher_count + 1) / (trials + 1), 4)
+    seq_all = ss.sequential_test(sim, num_verses_map)
+    seq_meaning = ss.sequential_test(sim_meaning, num_verses_map)
+    seq_vocab = ss.sequential_test(sim_vocab, num_verses_map)
+    real_mean_seq_sim = seq_all["observed"]
+    p_value = seq_all["length_controlled"]["p"]
+    trials = seq_all["trials"]
+    makki_madani = ss.group_comparison(meaning_m, keys) if keys else []
+    surah_clusters = ss.clusters(meaning_m, keys) if keys else []
 
     output = {
         "meaning_categories": meaning["meta"].get("categories", []),
@@ -352,7 +344,11 @@ def build_all_fingerprints():
             "total_surahs": total_surahs,
             "mean_sequential_similarity": round(real_mean_seq_sim, 4),
             "permutation_p_value": p_value,
-            "trials": trials
+            "trials": trials,
+            "null": "shuffle within verse-count quintiles (length-controlled)",
+            "sequential": {"combined": seq_all, "meaning": seq_meaning, "vocabulary": seq_vocab},
+            "makki_madani": makki_madani,
+            "clusters": surah_clusters
         },
         "surahs": surah_profiles,
         "macro_edges": macro_edges

@@ -58,9 +58,310 @@
   ],
   "macro_stats": {
     "total_surahs": 114,
-    "mean_sequential_similarity": 0.5302,
-    "permutation_p_value": 0.001,
-    "trials": 1000
+    "mean_sequential_similarity": 0.3301,
+    "permutation_p_value": 0.0037,
+    "trials": 10000,
+    "null": "shuffle within verse-count quintiles (length-controlled)",
+    "sequential": {
+      "combined": {
+        "observed": 0.3301,
+        "trials": 10000,
+        "free_shuffle": {
+          "null_mean": 0.2817,
+          "null_sd": 0.009,
+          "z": 5.4,
+          "p": 0.0001
+        },
+        "length_controlled": {
+          "null_mean": 0.3045,
+          "null_sd": 0.009,
+          "z": 2.85,
+          "p": 0.0037
+        }
+      },
+      "meaning": {
+        "observed": 0.5534,
+        "trials": 10000,
+        "free_shuffle": {
+          "null_mean": 0.4993,
+          "null_sd": 0.0164,
+          "z": 3.31,
+          "p": 0.0016
+        },
+        "length_controlled": {
+          "null_mean": 0.5271,
+          "null_sd": 0.0167,
+          "z": 1.57,
+          "p": 0.06029
+        }
+      },
+      "vocabulary": {
+        "observed": 0.1068,
+        "trials": 10000,
+        "free_shuffle": {
+          "null_mean": 0.0641,
+          "null_sd": 0.0039,
+          "z": 10.88,
+          "p": 0.0001
+        },
+        "length_controlled": {
+          "null_mean": 0.0818,
+          "null_sd": 0.0035,
+          "z": 7.24,
+          "p": 0.0001
+        }
+      }
+    },
+    "makki_madani": [
+      {
+        "key": "aqida",
+        "makki_mean": 17.9,
+        "madani_mean": 13.9,
+        "diff": -4.1,
+        "p": 0.15038,
+        "p_bonferroni": 1.0
+      },
+      {
+        "key": "kawni",
+        "makki_mean": 7.8,
+        "madani_mean": 2.6,
+        "diff": -5.2,
+        "p": 0.0052,
+        "p_bonferroni": 0.05719
+      },
+      {
+        "key": "thana",
+        "makki_mean": 2.3,
+        "madani_mean": 3.0,
+        "diff": 0.7,
+        "p": 0.45125,
+        "p_bonferroni": 1.0
+      },
+      {
+        "key": "qasas",
+        "makki_mean": 14.3,
+        "madani_mean": 7.5,
+        "diff": -6.8,
+        "p": 0.0448,
+        "p_bonferroni": 0.49275
+      },
+      {
+        "key": "ahkam",
+        "makki_mean": 2.4,
+        "madani_mean": 15.0,
+        "diff": 12.5,
+        "p": 0.0001,
+        "p_bonferroni": 0.0011
+      },
+      {
+        "key": "wad",
+        "makki_mean": 6.6,
+        "madani_mean": 11.8,
+        "diff": 5.2,
+        "p": 0.0041,
+        "p_bonferroni": 0.0451
+      },
+      {
+        "key": "waid",
+        "makki_mean": 17.6,
+        "madani_mean": 11.5,
+        "diff": -6.1,
+        "p": 0.0267,
+        "p_bonferroni": 0.29367
+      },
+      {
+        "key": "ahwal",
+        "makki_mean": 13.7,
+        "madani_mean": 17.7,
+        "diff": 4.1,
+        "p": 0.06269,
+        "p_bonferroni": 0.68963
+      },
+      {
+        "key": "jadal",
+        "makki_mean": 7.0,
+        "madani_mean": 4.5,
+        "diff": -2.5,
+        "p": 0.09049,
+        "p_bonferroni": 0.9954
+      },
+      {
+        "key": "mawiza",
+        "makki_mean": 7.4,
+        "madani_mean": 11.5,
+        "diff": 4.1,
+        "p": 0.0054,
+        "p_bonferroni": 0.05939
+      },
+      {
+        "key": "dua",
+        "makki_mean": 2.8,
+        "madani_mean": 1.0,
+        "diff": -1.9,
+        "p": 0.47375,
+        "p_bonferroni": 1.0
+      }
+    ],
+    "clusters": [
+      {
+        "members": [
+          3,
+          6,
+          10,
+          13,
+          14,
+          16,
+          17,
+          22,
+          23,
+          25,
+          29,
+          30,
+          31,
+          32,
+          34,
+          35,
+          36,
+          39,
+          40,
+          41,
+          42,
+          43,
+          45,
+          46,
+          50,
+          52,
+          53,
+          55,
+          56,
+          62,
+          63,
+          67,
+          68,
+          69,
+          70,
+          72,
+          74,
+          75,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          86,
+          88,
+          89,
+          91,
+          92,
+          95,
+          96,
+          98,
+          99,
+          100,
+          101,
+          102,
+          104,
+          106,
+          107,
+          109,
+          111
+        ],
+        "madani": 8,
+        "makki": 55,
+        "signature": [
+          "jadal",
+          "waid",
+          "kawni"
+        ]
+      },
+      {
+        "members": [
+          2,
+          4,
+          5,
+          8,
+          9,
+          24,
+          33,
+          47,
+          49,
+          57,
+          58,
+          59,
+          60,
+          61,
+          64,
+          65,
+          66,
+          73,
+          76,
+          87,
+          90,
+          93,
+          94,
+          103,
+          108
+        ],
+        "madani": 18,
+        "makki": 7,
+        "signature": [
+          "ahkam",
+          "mawiza",
+          "wad"
+        ]
+      },
+      {
+        "members": [
+          7,
+          11,
+          12,
+          15,
+          18,
+          19,
+          20,
+          21,
+          26,
+          27,
+          28,
+          37,
+          38,
+          44,
+          48,
+          51,
+          54,
+          71,
+          85,
+          105,
+          110
+        ],
+        "madani": 2,
+        "makki": 19,
+        "signature": [
+          "qasas",
+          "dua",
+          "thana"
+        ]
+      },
+      {
+        "members": [
+          1,
+          97,
+          112,
+          113,
+          114
+        ],
+        "madani": 0,
+        "makki": 5,
+        "signature": [
+          "dua",
+          "thana",
+          "aqida"
+        ]
+      }
+    ]
   },
   "surahs": {
     "1": {
@@ -80,7 +381,7 @@
       ],
       "noun_ratio": 0.655,
       "verb_ratio": 0.138,
-      "shift_verse": 2,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "ستعين",
@@ -530,10 +831,26 @@
         }
       ],
       "closest_surah": {
-        "id": 114,
-        "name": "الناس",
-        "similarity": 0.995
-      }
+        "id": 85,
+        "name": "البروج",
+        "similarity": 0.434,
+        "meaning_similarity": 0.867,
+        "vocab_similarity": 0.0
+      },
+      "meaning_profile": {
+        "aqida": 34.3,
+        "kawni": 0.0,
+        "thana": 28.6,
+        "qasas": 0.0,
+        "ahkam": 2.1,
+        "wad": 0.0,
+        "waid": 0.0,
+        "ahwal": 3.6,
+        "jadal": 0.0,
+        "mawiza": 2.9,
+        "dua": 28.6
+      },
+      "shift_p": 0.1138
     },
     "2": {
       "id": 2,
@@ -831,7 +1148,7 @@
       ],
       "noun_ratio": 0.388,
       "verb_ratio": 0.253,
-      "shift_verse": 3,
+      "shift_verse": 172,
       "distinctive_stems": [
         {
           "stem": "معروف",
@@ -18924,10 +19241,26 @@
         }
       ],
       "closest_surah": {
-        "id": 3,
-        "name": "آل عمران",
-        "similarity": 0.989
-      }
+        "id": 5,
+        "name": "المائدة",
+        "similarity": 0.732,
+        "meaning_similarity": 0.995,
+        "vocab_similarity": 0.469
+      },
+      "meaning_profile": {
+        "aqida": 9.8,
+        "kawni": 1.2,
+        "thana": 0.7,
+        "qasas": 14.4,
+        "ahkam": 22.4,
+        "wad": 5.6,
+        "waid": 8.3,
+        "ahwal": 15.9,
+        "jadal": 10.3,
+        "mawiza": 9.4,
+        "dua": 2.0
+      },
+      "shift_p": 0.002
     },
     "3": {
       "id": 3,
@@ -19139,7 +19472,7 @@
       ],
       "noun_ratio": 0.403,
       "verb_ratio": 0.249,
-      "shift_verse": 2,
+      "shift_verse": 100,
       "distinctive_stems": [
         {
           "stem": "كتاب",
@@ -31690,8 +32023,24 @@
       "closest_surah": {
         "id": 2,
         "name": "البقرة",
-        "similarity": 0.989
-      }
+        "similarity": 0.612,
+        "meaning_similarity": 0.684,
+        "vocab_similarity": 0.54
+      },
+      "meaning_profile": {
+        "aqida": 15.4,
+        "kawni": 1.2,
+        "thana": 1.4,
+        "qasas": 14.1,
+        "ahkam": 4.4,
+        "wad": 8.8,
+        "waid": 12.5,
+        "ahwal": 16.9,
+        "jadal": 10.6,
+        "mawiza": 10.8,
+        "dua": 4.0
+      },
+      "shift_p": 0.002
     },
     "4": {
       "id": 4,
@@ -31879,7 +32228,7 @@
       ],
       "noun_ratio": 0.408,
       "verb_ratio": 0.249,
-      "shift_verse": 2,
+      "shift_verse": 37,
       "distinctive_stems": [
         {
           "stem": "نساء",
@@ -43062,10 +43411,26 @@
         }
       ],
       "closest_surah": {
-        "id": 9,
-        "name": "التوبة",
-        "similarity": 0.987
-      }
+        "id": 2,
+        "name": "البقرة",
+        "similarity": 0.716,
+        "meaning_similarity": 0.932,
+        "vocab_similarity": 0.499
+      },
+      "meaning_profile": {
+        "aqida": 11.5,
+        "kawni": 0.2,
+        "thana": 0.7,
+        "qasas": 3.1,
+        "ahkam": 27.3,
+        "wad": 10.7,
+        "waid": 12.3,
+        "ahwal": 18.1,
+        "jadal": 5.5,
+        "mawiza": 10.1,
+        "dua": 0.4
+      },
+      "shift_p": 0.002
     },
     "5": {
       "id": 5,
@@ -50925,10 +51290,26 @@
         }
       ],
       "closest_surah": {
-        "id": 9,
-        "name": "التوبة",
-        "similarity": 0.972
-      }
+        "id": 2,
+        "name": "البقرة",
+        "similarity": 0.732,
+        "meaning_similarity": 0.995,
+        "vocab_similarity": 0.469
+      },
+      "meaning_profile": {
+        "aqida": 8.4,
+        "kawni": 0.1,
+        "thana": 1.0,
+        "qasas": 14.5,
+        "ahkam": 22.1,
+        "wad": 6.9,
+        "waid": 8.8,
+        "ahwal": 17.1,
+        "jadal": 9.5,
+        "mawiza": 10.1,
+        "dua": 1.5
+      },
+      "shift_p": 0.002
     },
     "6": {
       "id": 6,
@@ -51105,7 +51486,7 @@
       ],
       "noun_ratio": 0.368,
       "verb_ratio": 0.272,
-      "shift_verse": 2,
+      "shift_verse": 141,
       "distinctive_stems": [
         {
           "stem": "حرم",
@@ -61541,10 +61922,26 @@
         }
       ],
       "closest_surah": {
-        "id": 12,
-        "name": "يوسف",
-        "similarity": 0.977
-      }
+        "id": 10,
+        "name": "يونس",
+        "similarity": 0.694,
+        "meaning_similarity": 0.94,
+        "vocab_similarity": 0.449
+      },
+      "meaning_profile": {
+        "aqida": 21.2,
+        "kawni": 4.2,
+        "thana": 1.7,
+        "qasas": 6.5,
+        "ahkam": 6.3,
+        "wad": 3.0,
+        "waid": 13.5,
+        "ahwal": 16.5,
+        "jadal": 20.0,
+        "mawiza": 6.9,
+        "dua": 0.1
+      },
+      "shift_p": 0.0399
     },
     "7": {
       "id": 7,
@@ -61762,7 +62159,7 @@
       ],
       "noun_ratio": 0.363,
       "verb_ratio": 0.296,
-      "shift_verse": 3,
+      "shift_verse": 172,
       "distinctive_stems": [
         {
           "stem": "قوم",
@@ -74670,10 +75067,26 @@
         }
       ],
       "closest_surah": {
-        "id": 6,
-        "name": "الأنعام",
-        "similarity": 0.968
-      }
+        "id": 11,
+        "name": "هود",
+        "similarity": 0.694,
+        "meaning_similarity": 0.979,
+        "vocab_similarity": 0.409
+      },
+      "meaning_profile": {
+        "aqida": 10.5,
+        "kawni": 2.0,
+        "thana": 0.6,
+        "qasas": 38.7,
+        "ahkam": 3.4,
+        "wad": 3.0,
+        "waid": 11.5,
+        "ahwal": 13.3,
+        "jadal": 7.4,
+        "mawiza": 7.4,
+        "dua": 2.3
+      },
+      "shift_p": 0.002
     },
     "8": {
       "id": 8,
@@ -74760,7 +75173,7 @@
       ],
       "noun_ratio": 0.386,
       "verb_ratio": 0.257,
-      "shift_verse": 2,
+      "shift_verse": 57,
       "distinctive_stems": [
         {
           "stem": "ألف",
@@ -79520,10 +79933,26 @@
         }
       ],
       "closest_surah": {
-        "id": 39,
-        "name": "الزمر",
-        "similarity": 0.993
-      }
+        "id": 33,
+        "name": "الأحزاب",
+        "similarity": 0.611,
+        "meaning_similarity": 0.976,
+        "vocab_similarity": 0.245
+      },
+      "meaning_profile": {
+        "aqida": 7.1,
+        "kawni": 0.5,
+        "thana": 0.9,
+        "qasas": 18.4,
+        "ahkam": 19.1,
+        "wad": 7.7,
+        "waid": 13.4,
+        "ahwal": 19.3,
+        "jadal": 1.9,
+        "mawiza": 11.5,
+        "dua": 0.3
+      },
+      "shift_p": 0.006
     },
     "9": {
       "id": 9,
@@ -79664,7 +80093,7 @@
       ],
       "noun_ratio": 0.405,
       "verb_ratio": 0.245,
-      "shift_verse": 3,
+      "shift_verse": 42,
       "distinctive_stems": [
         {
           "stem": "رسول",
@@ -87897,8 +88326,24 @@
       "closest_surah": {
         "id": 4,
         "name": "النساء",
-        "similarity": 0.987
-      }
+        "similarity": 0.607,
+        "meaning_similarity": 0.84,
+        "vocab_similarity": 0.374
+      },
+      "meaning_profile": {
+        "aqida": 5.8,
+        "kawni": 0.1,
+        "thana": 0.5,
+        "qasas": 6.2,
+        "ahkam": 17.9,
+        "wad": 9.1,
+        "waid": 12.9,
+        "ahwal": 37.2,
+        "jadal": 3.7,
+        "mawiza": 6.4,
+        "dua": 0.2
+      },
+      "shift_p": 0.002
     },
     "10": {
       "id": 10,
@@ -88019,7 +88464,7 @@
       ],
       "noun_ratio": 0.353,
       "verb_ratio": 0.258,
-      "shift_verse": 2,
+      "shift_verse": 71,
       "distinctive_stems": [
         {
           "stem": "حق",
@@ -94886,10 +95331,26 @@
         }
       ],
       "closest_surah": {
-        "id": 12,
-        "name": "يوسف",
-        "similarity": 0.987
-      }
+        "id": 6,
+        "name": "الأنعام",
+        "similarity": 0.694,
+        "meaning_similarity": 0.94,
+        "vocab_similarity": 0.449
+      },
+      "meaning_profile": {
+        "aqida": 17.5,
+        "kawni": 3.3,
+        "thana": 1.2,
+        "qasas": 14.5,
+        "ahkam": 1.1,
+        "wad": 5.1,
+        "waid": 15.4,
+        "ahwal": 15.9,
+        "jadal": 15.9,
+        "mawiza": 8.0,
+        "dua": 2.2
+      },
+      "shift_p": 0.002
     },
     "11": {
       "id": 11,
@@ -95024,7 +95485,7 @@
       ],
       "noun_ratio": 0.376,
       "verb_ratio": 0.238,
-      "shift_verse": 3,
+      "shift_verse": 25,
       "distinctive_stems": [
         {
           "stem": "قوم",
@@ -102736,10 +103197,26 @@
         }
       ],
       "closest_surah": {
-        "id": 16,
-        "name": "النحل",
-        "similarity": 0.984
-      }
+        "id": 7,
+        "name": "الأعراف",
+        "similarity": 0.694,
+        "meaning_similarity": 0.979,
+        "vocab_similarity": 0.409
+      },
+      "meaning_profile": {
+        "aqida": 11.6,
+        "kawni": 0.5,
+        "thana": 0.8,
+        "qasas": 36.0,
+        "ahkam": 2.4,
+        "wad": 4.0,
+        "waid": 16.9,
+        "ahwal": 11.2,
+        "jadal": 8.2,
+        "mawiza": 7.6,
+        "dua": 1.0
+      },
+      "shift_p": 0.002
     },
     "12": {
       "id": 12,
@@ -102862,7 +103339,7 @@
       ],
       "noun_ratio": 0.378,
       "verb_ratio": 0.265,
-      "shift_verse": 3,
+      "shift_verse": 101,
       "distinctive_stems": [
         {
           "stem": "يوسف",
@@ -109804,10 +110281,26 @@
         }
       ],
       "closest_surah": {
-        "id": 10,
-        "name": "يونس",
-        "similarity": 0.987
-      }
+        "id": 7,
+        "name": "الأعراف",
+        "similarity": 0.575,
+        "meaning_similarity": 0.967,
+        "vocab_similarity": 0.182
+      },
+      "meaning_profile": {
+        "aqida": 7.8,
+        "kawni": 0.5,
+        "thana": 0.8,
+        "qasas": 70.9,
+        "ahkam": 0.8,
+        "wad": 2.4,
+        "waid": 1.1,
+        "ahwal": 5.5,
+        "jadal": 2.2,
+        "mawiza": 5.5,
+        "dua": 2.5
+      },
+      "shift_p": 0.002
     },
     "13": {
       "id": 13,
@@ -109862,7 +110355,7 @@
       ],
       "noun_ratio": 0.429,
       "verb_ratio": 0.225,
-      "shift_verse": 2,
+      "shift_verse": 18,
       "distinctive_stems": [
         {
           "stem": "عقبى",
@@ -112616,10 +113109,26 @@
         }
       ],
       "closest_surah": {
-        "id": 35,
-        "name": "فاطر",
-        "similarity": 0.943
-      }
+        "id": 16,
+        "name": "النحل",
+        "similarity": 0.567,
+        "meaning_similarity": 0.861,
+        "vocab_similarity": 0.273
+      },
+      "meaning_profile": {
+        "aqida": 24.0,
+        "kawni": 9.3,
+        "thana": 2.2,
+        "qasas": 2.2,
+        "ahkam": 0.8,
+        "wad": 9.3,
+        "waid": 12.7,
+        "ahwal": 17.1,
+        "jadal": 15.3,
+        "mawiza": 6.5,
+        "dua": 0.5
+      },
+      "shift_p": 0.004
     },
     "14": {
       "id": 14,
@@ -112683,7 +113192,7 @@
       ],
       "noun_ratio": 0.442,
       "verb_ratio": 0.242,
-      "shift_verse": 2,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "مكر",
@@ -115983,10 +116492,26 @@
         }
       ],
       "closest_surah": {
-        "id": 33,
-        "name": "الأحزاب",
-        "similarity": 0.941
-      }
+        "id": 40,
+        "name": "غافر",
+        "similarity": 0.482,
+        "meaning_similarity": 0.702,
+        "vocab_similarity": 0.262
+      },
+      "meaning_profile": {
+        "aqida": 15.1,
+        "kawni": 5.7,
+        "thana": 2.6,
+        "qasas": 11.5,
+        "ahkam": 1.3,
+        "wad": 4.6,
+        "waid": 24.5,
+        "ahwal": 11.3,
+        "jadal": 2.8,
+        "mawiza": 11.1,
+        "dua": 9.6
+      },
+      "shift_p": 0.0519
     },
     "15": {
       "id": 15,
@@ -116097,7 +116622,7 @@
       ],
       "noun_ratio": 0.38,
       "verb_ratio": 0.256,
-      "shift_verse": 2,
+      "shift_verse": 28,
       "distinctive_stems": [
         {
           "stem": "حمإ",
@@ -121874,10 +122399,26 @@
         }
       ],
       "closest_surah": {
-        "id": 23,
-        "name": "المؤمنون",
-        "similarity": 0.903
-      }
+        "id": 26,
+        "name": "الشعراء",
+        "similarity": 0.578,
+        "meaning_similarity": 0.919,
+        "vocab_similarity": 0.237
+      },
+      "meaning_profile": {
+        "aqida": 10.5,
+        "kawni": 7.4,
+        "thana": 1.2,
+        "qasas": 39.8,
+        "ahkam": 1.7,
+        "wad": 4.8,
+        "waid": 13.5,
+        "ahwal": 10.6,
+        "jadal": 3.3,
+        "mawiza": 6.7,
+        "dua": 0.5
+      },
+      "shift_p": 0.002
     },
     "16": {
       "id": 16,
@@ -122017,7 +122558,7 @@
       ],
       "noun_ratio": 0.395,
       "verb_ratio": 0.246,
-      "shift_verse": 2,
+      "shift_verse": 17,
       "distinctive_stems": [
         {
           "stem": "رزق",
@@ -129977,10 +130518,26 @@
         }
       ],
       "closest_surah": {
-        "id": 11,
-        "name": "هود",
-        "similarity": 0.984
-      }
+        "id": 30,
+        "name": "الروم",
+        "similarity": 0.612,
+        "meaning_similarity": 0.927,
+        "vocab_similarity": 0.297
+      },
+      "meaning_profile": {
+        "aqida": 17.5,
+        "kawni": 16.1,
+        "thana": 1.6,
+        "qasas": 3.6,
+        "ahkam": 5.8,
+        "wad": 6.2,
+        "waid": 14.5,
+        "ahwal": 15.2,
+        "jadal": 12.4,
+        "mawiza": 7.0,
+        "dua": 0.0
+      },
+      "shift_p": 0.002
     },
     "17": {
       "id": 17,
@@ -130103,7 +130660,7 @@
       ],
       "noun_ratio": 0.405,
       "verb_ratio": 0.272,
-      "shift_verse": 2,
+      "shift_verse": 40,
       "distinctive_stems": [
         {
           "stem": "قرآن",
@@ -137097,10 +137654,26 @@
         }
       ],
       "closest_surah": {
-        "id": 18,
-        "name": "الكهف",
-        "similarity": 0.984
-      }
+        "id": 6,
+        "name": "الأنعام",
+        "similarity": 0.586,
+        "meaning_similarity": 0.897,
+        "vocab_similarity": 0.275
+      },
+      "meaning_profile": {
+        "aqida": 16.5,
+        "kawni": 3.5,
+        "thana": 2.8,
+        "qasas": 11.1,
+        "ahkam": 9.4,
+        "wad": 3.1,
+        "waid": 12.5,
+        "ahwal": 15.5,
+        "jadal": 13.0,
+        "mawiza": 11.5,
+        "dua": 1.3
+      },
+      "shift_p": 0.002
     },
     "18": {
       "id": 18,
@@ -137222,7 +137795,7 @@
       ],
       "noun_ratio": 0.386,
       "verb_ratio": 0.283,
-      "shift_verse": 2,
+      "shift_verse": 59,
       "distinctive_stems": [
         {
           "stem": "كهف",
@@ -144077,10 +144650,26 @@
         }
       ],
       "closest_surah": {
-        "id": 17,
-        "name": "الإسراء",
-        "similarity": 0.984
-      }
+        "id": 7,
+        "name": "الأعراف",
+        "similarity": 0.619,
+        "meaning_similarity": 0.966,
+        "vocab_similarity": 0.271
+      },
+      "meaning_profile": {
+        "aqida": 10.8,
+        "kawni": 1.8,
+        "thana": 1.4,
+        "qasas": 46.6,
+        "ahkam": 1.2,
+        "wad": 6.0,
+        "waid": 9.5,
+        "ahwal": 9.5,
+        "jadal": 4.3,
+        "mawiza": 8.3,
+        "dua": 0.7
+      },
+      "shift_p": 0.002
     },
     "19": {
       "id": 19,
@@ -144190,7 +144779,7 @@
       ],
       "noun_ratio": 0.421,
       "verb_ratio": 0.268,
-      "shift_verse": 2,
+      "shift_verse": 59,
       "distinctive_stems": [
         {
           "stem": "رحمن",
@@ -150209,10 +150798,26 @@
         }
       ],
       "closest_surah": {
-        "id": 17,
-        "name": "الإسراء",
-        "similarity": 0.913
-      }
+        "id": 21,
+        "name": "الأنبياء",
+        "similarity": 0.585,
+        "meaning_similarity": 0.933,
+        "vocab_similarity": 0.237
+      },
+      "meaning_profile": {
+        "aqida": 15.5,
+        "kawni": 0.3,
+        "thana": 1.1,
+        "qasas": 36.5,
+        "ahkam": 1.0,
+        "wad": 7.9,
+        "waid": 13.2,
+        "ahwal": 8.8,
+        "jadal": 9.3,
+        "mawiza": 3.0,
+        "dua": 3.5
+      },
+      "shift_p": 0.002
     },
     "20": {
       "id": 20,
@@ -150359,7 +150964,7 @@
       ],
       "noun_ratio": 0.351,
       "verb_ratio": 0.295,
-      "shift_verse": 4,
+      "shift_verse": 98,
       "distinctive_stems": [
         {
           "stem": "موسى",
@@ -158491,10 +159096,26 @@
         }
       ],
       "closest_surah": {
-        "id": 21,
-        "name": "الأنبياء",
-        "similarity": 0.942
-      }
+        "id": 7,
+        "name": "الأعراف",
+        "similarity": 0.639,
+        "meaning_similarity": 0.934,
+        "vocab_similarity": 0.343
+      },
+      "meaning_profile": {
+        "aqida": 13.6,
+        "kawni": 2.4,
+        "thana": 2.0,
+        "qasas": 47.1,
+        "ahkam": 1.4,
+        "wad": 3.8,
+        "waid": 8.6,
+        "ahwal": 5.6,
+        "jadal": 2.4,
+        "mawiza": 6.1,
+        "dua": 7.1
+      },
+      "shift_p": 0.002
     },
     "21": {
       "id": 21,
@@ -158618,7 +159239,7 @@
       ],
       "noun_ratio": 0.376,
       "verb_ratio": 0.26,
-      "shift_verse": 2,
+      "shift_verse": 51,
       "distinctive_stems": [
         {
           "stem": "استجب",
@@ -165482,10 +166103,26 @@
         }
       ],
       "closest_surah": {
-        "id": 43,
-        "name": "الزخرف",
-        "similarity": 0.966
-      }
+        "id": 19,
+        "name": "مريم",
+        "similarity": 0.585,
+        "meaning_similarity": 0.933,
+        "vocab_similarity": 0.237
+      },
+      "meaning_profile": {
+        "aqida": 16.9,
+        "kawni": 3.4,
+        "thana": 1.3,
+        "qasas": 30.1,
+        "ahkam": 0.4,
+        "wad": 4.7,
+        "waid": 12.0,
+        "ahwal": 11.7,
+        "jadal": 14.5,
+        "mawiza": 3.1,
+        "dua": 1.9
+      },
+      "shift_p": 0.002
     },
     "22": {
       "id": 22,
@@ -165575,7 +166212,7 @@
       ],
       "noun_ratio": 0.435,
       "verb_ratio": 0.222,
-      "shift_verse": 3,
+      "shift_verse": 61,
       "distinctive_stems": [
         {
           "stem": "ناس",
@@ -170476,10 +171113,26 @@
         }
       ],
       "closest_surah": {
-        "id": 33,
-        "name": "الأحزاب",
-        "similarity": 0.941
-      }
+        "id": 2,
+        "name": "البقرة",
+        "similarity": 0.562,
+        "meaning_similarity": 0.788,
+        "vocab_similarity": 0.337
+      },
+      "meaning_profile": {
+        "aqida": 18.7,
+        "kawni": 4.5,
+        "thana": 2.4,
+        "qasas": 4.9,
+        "ahkam": 13.6,
+        "wad": 9.3,
+        "waid": 17.9,
+        "ahwal": 15.9,
+        "jadal": 7.7,
+        "mawiza": 5.1,
+        "dua": 0.0
+      },
+      "shift_p": 0.012
     },
     "23": {
       "id": 23,
@@ -170609,7 +171262,7 @@
       ],
       "noun_ratio": 0.371,
       "verb_ratio": 0.246,
-      "shift_verse": 6,
+      "shift_verse": 52,
       "distinctive_stems": [
         {
           "stem": "أنشأ",
@@ -177607,10 +178260,26 @@
         }
       ],
       "closest_surah": {
-        "id": 43,
-        "name": "الزخرف",
-        "similarity": 0.969
-      }
+        "id": 10,
+        "name": "يونس",
+        "similarity": 0.526,
+        "meaning_similarity": 0.792,
+        "vocab_similarity": 0.26
+      },
+      "meaning_profile": {
+        "aqida": 12.5,
+        "kawni": 8.2,
+        "thana": 1.7,
+        "qasas": 13.1,
+        "ahkam": 2.8,
+        "wad": 3.1,
+        "waid": 12.5,
+        "ahwal": 22.8,
+        "jadal": 11.1,
+        "mawiza": 5.1,
+        "dua": 7.0
+      },
+      "shift_p": 0.002
     },
     "24": {
       "id": 24,
@@ -181744,10 +182413,26 @@
         }
       ],
       "closest_surah": {
-        "id": 13,
-        "name": "الرعد",
-        "similarity": 0.908
-      }
+        "id": 4,
+        "name": "النساء",
+        "similarity": 0.623,
+        "meaning_similarity": 0.952,
+        "vocab_similarity": 0.293
+      },
+      "meaning_profile": {
+        "aqida": 9.5,
+        "kawni": 4.2,
+        "thana": 2.8,
+        "qasas": 2.2,
+        "ahkam": 35.6,
+        "wad": 5.9,
+        "waid": 9.0,
+        "ahwal": 14.1,
+        "jadal": 1.1,
+        "mawiza": 15.5,
+        "dua": 0.0
+      },
+      "shift_p": 0.002
     },
     "25": {
       "id": 25,
@@ -181836,7 +182521,7 @@
       ],
       "noun_ratio": 0.406,
       "verb_ratio": 0.273,
-      "shift_verse": 2,
+      "shift_verse": 43,
       "distinctive_stems": [
         {
           "stem": "ثبور",
@@ -186649,10 +187334,26 @@
         }
       ],
       "closest_surah": {
-        "id": 18,
-        "name": "الكهف",
-        "similarity": 0.939
-      }
+        "id": 43,
+        "name": "الزخرف",
+        "similarity": 0.529,
+        "meaning_similarity": 0.821,
+        "vocab_similarity": 0.238
+      },
+      "meaning_profile": {
+        "aqida": 11.4,
+        "kawni": 10.2,
+        "thana": 3.0,
+        "qasas": 6.3,
+        "ahkam": 1.8,
+        "wad": 8.1,
+        "waid": 18.3,
+        "ahwal": 20.7,
+        "jadal": 12.7,
+        "mawiza": 5.6,
+        "dua": 1.9
+      },
+      "shift_p": 0.002
     },
     "26": {
       "id": 26,
@@ -186891,7 +187592,7 @@
       ],
       "noun_ratio": 0.387,
       "verb_ratio": 0.263,
-      "shift_verse": 3,
+      "shift_verse": 191,
       "distinctive_stems": [
         {
           "stem": "أطيع",
@@ -199849,10 +200550,26 @@
         }
       ],
       "closest_surah": {
-        "id": 37,
-        "name": "الصافات",
-        "similarity": 0.95
-      }
+        "id": 7,
+        "name": "الأعراف",
+        "similarity": 0.674,
+        "meaning_similarity": 0.984,
+        "vocab_similarity": 0.364
+      },
+      "meaning_profile": {
+        "aqida": 11.9,
+        "kawni": 1.9,
+        "thana": 1.6,
+        "qasas": 42.1,
+        "ahkam": 1.5,
+        "wad": 0.9,
+        "waid": 8.3,
+        "ahwal": 11.1,
+        "jadal": 8.7,
+        "mawiza": 8.2,
+        "dua": 3.8
+      },
+      "shift_p": 0.002
     },
     "27": {
       "id": 27,
@@ -199957,7 +200674,7 @@
       ],
       "noun_ratio": 0.375,
       "verb_ratio": 0.274,
-      "shift_verse": 2,
+      "shift_verse": 59,
       "distinctive_stems": [
         {
           "stem": "سليمان",
@@ -205742,10 +206459,26 @@
         }
       ],
       "closest_surah": {
-        "id": 18,
-        "name": "الكهف",
-        "similarity": 0.972
-      }
+        "id": 7,
+        "name": "الأعراف",
+        "similarity": 0.663,
+        "meaning_similarity": 0.956,
+        "vocab_similarity": 0.37
+      },
+      "meaning_profile": {
+        "aqida": 14.9,
+        "kawni": 2.6,
+        "thana": 3.1,
+        "qasas": 41.7,
+        "ahkam": 0.6,
+        "wad": 2.8,
+        "waid": 9.5,
+        "ahwal": 12.2,
+        "jadal": 6.3,
+        "mawiza": 5.2,
+        "dua": 1.1
+      },
+      "shift_p": 0.002
     },
     "28": {
       "id": 28,
@@ -205845,7 +206578,7 @@
       ],
       "noun_ratio": 0.364,
       "verb_ratio": 0.282,
-      "shift_verse": 3,
+      "shift_verse": 41,
       "distinctive_stems": [
         {
           "stem": "موسى",
@@ -211389,10 +212122,26 @@
         }
       ],
       "closest_surah": {
-        "id": 29,
-        "name": "العنكبوت",
-        "similarity": 0.979
-      }
+        "id": 7,
+        "name": "الأعراف",
+        "similarity": 0.679,
+        "meaning_similarity": 0.979,
+        "vocab_similarity": 0.38
+      },
+      "meaning_profile": {
+        "aqida": 12.7,
+        "kawni": 1.8,
+        "thana": 1.2,
+        "qasas": 40.8,
+        "ahkam": 1.2,
+        "wad": 5.3,
+        "waid": 8.0,
+        "ahwal": 10.4,
+        "jadal": 8.6,
+        "mawiza": 6.9,
+        "dua": 3.1
+      },
+      "shift_p": 0.002
     },
     "29": {
       "id": 29,
@@ -211473,7 +212222,7 @@
       ],
       "noun_ratio": 0.383,
       "verb_ratio": 0.268,
-      "shift_verse": 4,
+      "shift_verse": 41,
       "distinctive_stems": [
         {
           "stem": "أثقال",
@@ -215802,10 +216551,26 @@
         }
       ],
       "closest_surah": {
-        "id": 28,
-        "name": "القصص",
-        "similarity": 0.979
-      }
+        "id": 10,
+        "name": "يونس",
+        "similarity": 0.616,
+        "meaning_similarity": 0.911,
+        "vocab_similarity": 0.321
+      },
+      "meaning_profile": {
+        "aqida": 13.7,
+        "kawni": 3.1,
+        "thana": 0.7,
+        "qasas": 20.7,
+        "ahkam": 3.3,
+        "wad": 7.3,
+        "waid": 13.6,
+        "ahwal": 12.8,
+        "jadal": 13.3,
+        "mawiza": 10.8,
+        "dua": 0.9
+      },
+      "shift_p": 0.002
     },
     "30": {
       "id": 30,
@@ -215877,7 +216642,7 @@
       ],
       "noun_ratio": 0.39,
       "verb_ratio": 0.247,
-      "shift_verse": 2,
+      "shift_verse": 6,
       "distinctive_stems": [
         {
           "stem": "آي",
@@ -219584,10 +220349,26 @@
         }
       ],
       "closest_surah": {
-        "id": 8,
-        "name": "الأنفال",
-        "similarity": 0.962
-      }
+        "id": 16,
+        "name": "النحل",
+        "similarity": 0.612,
+        "meaning_similarity": 0.927,
+        "vocab_similarity": 0.297
+      },
+      "meaning_profile": {
+        "aqida": 19.2,
+        "kawni": 16.1,
+        "thana": 3.5,
+        "qasas": 5.8,
+        "ahkam": 4.2,
+        "wad": 5.7,
+        "waid": 11.8,
+        "ahwal": 17.9,
+        "jadal": 8.7,
+        "mawiza": 7.2,
+        "dua": 0.0
+      },
+      "shift_p": 0.0279
     },
     "31": {
       "id": 31,
@@ -219633,7 +220414,7 @@
       ],
       "noun_ratio": 0.446,
       "verb_ratio": 0.195,
-      "shift_verse": 3,
+      "shift_verse": 10,
       "distinctive_stems": [
         {
           "stem": "والد",
@@ -221770,10 +222551,26 @@
         }
       ],
       "closest_surah": {
-        "id": 59,
-        "name": "الحشر",
-        "similarity": 0.958
-      }
+        "id": 35,
+        "name": "فاطر",
+        "similarity": 0.564,
+        "meaning_similarity": 0.917,
+        "vocab_similarity": 0.212
+      },
+      "meaning_profile": {
+        "aqida": 24.6,
+        "kawni": 9.0,
+        "thana": 4.3,
+        "qasas": 1.5,
+        "ahkam": 4.7,
+        "wad": 8.5,
+        "waid": 8.5,
+        "ahwal": 14.6,
+        "jadal": 7.8,
+        "mawiza": 16.6,
+        "dua": 0.0
+      },
+      "shift_p": 0.0359
     },
     "32": {
       "id": 32,
@@ -221815,7 +222612,7 @@
       ],
       "noun_ratio": 0.366,
       "verb_ratio": 0.268,
-      "shift_verse": 3,
+      "shift_verse": 12,
       "distinctive_stems": [
         {
           "stem": "لقاء",
@@ -223705,10 +224502,26 @@
         }
       ],
       "closest_surah": {
-        "id": 67,
-        "name": "الملك",
-        "similarity": 0.958
-      }
+        "id": 45,
+        "name": "الجاثية",
+        "similarity": 0.553,
+        "meaning_similarity": 0.887,
+        "vocab_similarity": 0.219
+      },
+      "meaning_profile": {
+        "aqida": 23.1,
+        "kawni": 11.3,
+        "thana": 2.7,
+        "qasas": 4.8,
+        "ahkam": 0.2,
+        "wad": 7.2,
+        "waid": 20.8,
+        "ahwal": 15.1,
+        "jadal": 9.8,
+        "mawiza": 4.0,
+        "dua": 1.0
+      },
+      "shift_p": 0.004
     },
     "33": {
       "id": 33,
@@ -223793,7 +224606,7 @@
       ],
       "noun_ratio": 0.44,
       "verb_ratio": 0.24,
-      "shift_verse": 4,
+      "shift_verse": 28,
       "distinctive_stems": [
         {
           "stem": "نبي",
@@ -228426,10 +229239,26 @@
         }
       ],
       "closest_surah": {
-        "id": 22,
-        "name": "الحج",
-        "similarity": 0.941
-      }
+        "id": 4,
+        "name": "النساء",
+        "similarity": 0.662,
+        "meaning_similarity": 0.956,
+        "vocab_similarity": 0.369
+      },
+      "meaning_profile": {
+        "aqida": 9.9,
+        "kawni": 0.1,
+        "thana": 1.2,
+        "qasas": 10.8,
+        "ahkam": 22.6,
+        "wad": 9.5,
+        "waid": 12.6,
+        "ahwal": 18.5,
+        "jadal": 0.9,
+        "mawiza": 13.5,
+        "dua": 0.3
+      },
+      "shift_p": 0.012
     },
     "34": {
       "id": 34,
@@ -228495,7 +229324,7 @@
       ],
       "noun_ratio": 0.367,
       "verb_ratio": 0.244,
-      "shift_verse": 2,
+      "shift_verse": 21,
       "distinctive_stems": [
         {
           "stem": "استضعف",
@@ -231933,10 +232762,26 @@
         }
       ],
       "closest_surah": {
-        "id": 41,
-        "name": "فصلت",
-        "similarity": 0.999
-      }
+        "id": 10,
+        "name": "يونس",
+        "similarity": 0.614,
+        "meaning_similarity": 0.967,
+        "vocab_similarity": 0.261
+      },
+      "meaning_profile": {
+        "aqida": 18.2,
+        "kawni": 2.0,
+        "thana": 3.0,
+        "qasas": 14.9,
+        "ahkam": 0.2,
+        "wad": 3.0,
+        "waid": 16.8,
+        "ahwal": 18.1,
+        "jadal": 19.1,
+        "mawiza": 4.7,
+        "dua": 0.0
+      },
+      "shift_p": 0.004
     },
     "35": {
       "id": 35,
@@ -231993,7 +232838,7 @@
       ],
       "noun_ratio": 0.437,
       "verb_ratio": 0.208,
-      "shift_verse": 2,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "ألوان",
@@ -234806,8 +235651,24 @@
       "closest_surah": {
         "id": 31,
         "name": "لقمان",
-        "similarity": 0.95
-      }
+        "similarity": 0.564,
+        "meaning_similarity": 0.917,
+        "vocab_similarity": 0.212
+      },
+      "meaning_profile": {
+        "aqida": 22.1,
+        "kawni": 10.6,
+        "thana": 5.1,
+        "qasas": 3.4,
+        "ahkam": 0.2,
+        "wad": 8.3,
+        "waid": 14.9,
+        "ahwal": 15.0,
+        "jadal": 7.2,
+        "mawiza": 12.9,
+        "dua": 0.2
+      },
+      "shift_p": 0.1377
     },
     "36": {
       "id": 36,
@@ -234902,7 +235763,7 @@
       ],
       "noun_ratio": 0.332,
       "verb_ratio": 0.257,
-      "shift_verse": 7,
+      "shift_verse": 32,
       "distinctive_stems": [
         {
           "stem": "مرسل",
@@ -239854,10 +240715,26 @@
         }
       ],
       "closest_surah": {
-        "id": 43,
-        "name": "الزخرف",
-        "similarity": 0.904
-      }
+        "id": 16,
+        "name": "النحل",
+        "similarity": 0.56,
+        "meaning_similarity": 0.899,
+        "vocab_similarity": 0.222
+      },
+      "meaning_profile": {
+        "aqida": 21.6,
+        "kawni": 14.6,
+        "thana": 2.0,
+        "qasas": 11.9,
+        "ahkam": 0.4,
+        "wad": 5.4,
+        "waid": 14.5,
+        "ahwal": 14.0,
+        "jadal": 10.3,
+        "mawiza": 5.3,
+        "dua": 0.0
+      },
+      "shift_p": 0.002
     },
     "37": {
       "id": 37,
@@ -240051,7 +240928,7 @@
       ],
       "noun_ratio": 0.407,
       "verb_ratio": 0.226,
-      "shift_verse": 6,
+      "shift_verse": 71,
       "distinctive_stems": [
         {
           "stem": "مرسل",
@@ -250086,10 +250963,26 @@
         }
       ],
       "closest_surah": {
-        "id": 26,
-        "name": "الشعراء",
-        "similarity": 0.95
-      }
+        "id": 21,
+        "name": "الأنبياء",
+        "similarity": 0.547,
+        "meaning_similarity": 0.89,
+        "vocab_similarity": 0.203
+      },
+      "meaning_profile": {
+        "aqida": 8.6,
+        "kawni": 1.7,
+        "thana": 3.7,
+        "qasas": 33.5,
+        "ahkam": 0.2,
+        "wad": 10.2,
+        "waid": 15.0,
+        "ahwal": 14.4,
+        "jadal": 10.3,
+        "mawiza": 1.6,
+        "dua": 0.7
+      },
+      "shift_p": 0.002
     },
     "38": {
       "id": 38,
@@ -250189,7 +251082,7 @@
       ],
       "noun_ratio": 0.444,
       "verb_ratio": 0.218,
-      "shift_verse": 2,
+      "shift_verse": 11,
       "distinctive_stems": [
         {
           "stem": "مآب",
@@ -255464,10 +256357,26 @@
         }
       ],
       "closest_surah": {
-        "id": 56,
-        "name": "الواقعة",
-        "similarity": 0.88
-      }
+        "id": 7,
+        "name": "الأعراف",
+        "similarity": 0.569,
+        "meaning_similarity": 0.954,
+        "vocab_similarity": 0.184
+      },
+      "meaning_profile": {
+        "aqida": 9.0,
+        "kawni": 0.7,
+        "thana": 1.4,
+        "qasas": 39.9,
+        "ahkam": 1.0,
+        "wad": 7.4,
+        "waid": 15.4,
+        "ahwal": 12.0,
+        "jadal": 7.4,
+        "mawiza": 3.8,
+        "dua": 2.0
+      },
+      "shift_p": 0.002
     },
     "39": {
       "id": 39,
@@ -255554,7 +256463,7 @@
       ],
       "noun_ratio": 0.399,
       "verb_ratio": 0.252,
-      "shift_verse": 2,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "قيام",
@@ -260282,10 +261191,26 @@
         }
       ],
       "closest_surah": {
-        "id": 8,
-        "name": "الأنفال",
-        "similarity": 0.993
-      }
+        "id": 6,
+        "name": "الأنعام",
+        "similarity": 0.529,
+        "meaning_similarity": 0.721,
+        "vocab_similarity": 0.336
+      },
+      "meaning_profile": {
+        "aqida": 22.6,
+        "kawni": 3.7,
+        "thana": 2.8,
+        "qasas": 1.9,
+        "ahkam": 3.1,
+        "wad": 9.5,
+        "waid": 21.5,
+        "ahwal": 15.1,
+        "jadal": 9.3,
+        "mawiza": 9.7,
+        "dua": 0.8
+      },
+      "shift_p": 0.2056
     },
     "40": {
       "id": 40,
@@ -260382,7 +261307,7 @@
       ],
       "noun_ratio": 0.411,
       "verb_ratio": 0.241,
-      "shift_verse": 4,
+      "shift_verse": 21,
       "distinctive_stems": [
         {
           "stem": "فرعون",
@@ -265685,10 +266610,26 @@
         }
       ],
       "closest_surah": {
-        "id": 39,
-        "name": "الزمر",
-        "similarity": 0.96
-      }
+        "id": 7,
+        "name": "الأعراف",
+        "similarity": 0.542,
+        "meaning_similarity": 0.722,
+        "vocab_similarity": 0.363
+      },
+      "meaning_profile": {
+        "aqida": 17.6,
+        "kawni": 6.0,
+        "thana": 2.5,
+        "qasas": 17.9,
+        "ahkam": 1.2,
+        "wad": 2.7,
+        "waid": 22.4,
+        "ahwal": 12.3,
+        "jadal": 8.1,
+        "mawiza": 5.9,
+        "dua": 3.4
+      },
+      "shift_p": 0.01
     },
     "41": {
       "id": 41,
@@ -269150,10 +270091,26 @@
         }
       ],
       "closest_surah": {
-        "id": 34,
-        "name": "سبأ",
-        "similarity": 0.999
-      }
+        "id": 25,
+        "name": "الفرقان",
+        "similarity": 0.515,
+        "meaning_similarity": 0.858,
+        "vocab_similarity": 0.173
+      },
+      "meaning_profile": {
+        "aqida": 17.6,
+        "kawni": 6.4,
+        "thana": 2.1,
+        "qasas": 8.0,
+        "ahkam": 1.3,
+        "wad": 7.6,
+        "waid": 19.4,
+        "ahwal": 21.4,
+        "jadal": 8.3,
+        "mawiza": 7.7,
+        "dua": 0.2
+      },
+      "shift_p": 0.002
     },
     "42": {
       "id": 42,
@@ -269218,7 +270175,7 @@
       ],
       "noun_ratio": 0.393,
       "verb_ratio": 0.216,
-      "shift_verse": 5,
+      "shift_verse": 14,
       "distinctive_stems": [
         {
           "stem": "حرث",
@@ -272522,10 +273479,26 @@
         }
       ],
       "closest_surah": {
-        "id": 24,
-        "name": "النور",
-        "similarity": 0.907
-      }
+        "id": 35,
+        "name": "فاطر",
+        "similarity": 0.54,
+        "meaning_similarity": 0.868,
+        "vocab_similarity": 0.212
+      },
+      "meaning_profile": {
+        "aqida": 29.8,
+        "kawni": 9.1,
+        "thana": 4.5,
+        "qasas": 0.4,
+        "ahkam": 5.4,
+        "wad": 6.0,
+        "waid": 14.2,
+        "ahwal": 14.3,
+        "jadal": 6.1,
+        "mawiza": 9.9,
+        "dua": 0.4
+      },
+      "shift_p": 0.0399
     },
     "43": {
       "id": 43,
@@ -272626,7 +273599,7 @@
       ],
       "noun_ratio": 0.376,
       "verb_ratio": 0.248,
-      "shift_verse": 5,
+      "shift_verse": 65,
       "distinctive_stems": [
         {
           "stem": "رحمن",
@@ -277981,10 +278954,26 @@
         }
       ],
       "closest_surah": {
-        "id": 23,
-        "name": "المؤمنون",
-        "similarity": 0.969
-      }
+        "id": 10,
+        "name": "يونس",
+        "similarity": 0.63,
+        "meaning_similarity": 0.987,
+        "vocab_similarity": 0.272
+      },
+      "meaning_profile": {
+        "aqida": 15.8,
+        "kawni": 3.7,
+        "thana": 2.3,
+        "qasas": 14.5,
+        "ahkam": 0.7,
+        "wad": 6.3,
+        "waid": 15.0,
+        "ahwal": 15.9,
+        "jadal": 17.2,
+        "mawiza": 7.8,
+        "dua": 1.0
+      },
+      "shift_p": 0.002
     },
     "44": {
       "id": 44,
@@ -281481,10 +282470,26 @@
         }
       ],
       "closest_surah": {
-        "id": 56,
-        "name": "الواقعة",
-        "similarity": 0.875
-      }
+        "id": 37,
+        "name": "الصافات",
+        "similarity": 0.507,
+        "meaning_similarity": 0.839,
+        "vocab_similarity": 0.175
+      },
+      "meaning_profile": {
+        "aqida": 16.3,
+        "kawni": 2.0,
+        "thana": 1.0,
+        "qasas": 23.6,
+        "ahkam": 0.0,
+        "wad": 11.3,
+        "waid": 25.1,
+        "ahwal": 11.2,
+        "jadal": 5.4,
+        "mawiza": 2.4,
+        "dua": 1.8
+      },
+      "shift_p": 0.002
     },
     "45": {
       "id": 45,
@@ -281533,7 +282538,7 @@
       ],
       "noun_ratio": 0.405,
       "verb_ratio": 0.243,
-      "shift_verse": 3,
+      "shift_verse": 6,
       "distinctive_stems": [
         {
           "stem": "آي",
@@ -283857,8 +284862,24 @@
       "closest_surah": {
         "id": 30,
         "name": "الروم",
-        "similarity": 0.911
-      }
+        "similarity": 0.571,
+        "meaning_similarity": 0.82,
+        "vocab_similarity": 0.321
+      },
+      "meaning_profile": {
+        "aqida": 20.6,
+        "kawni": 11.5,
+        "thana": 5.0,
+        "qasas": 3.4,
+        "ahkam": 2.4,
+        "wad": 3.5,
+        "waid": 23.3,
+        "ahwal": 14.4,
+        "jadal": 8.9,
+        "mawiza": 7.0,
+        "dua": 0.0
+      },
+      "shift_p": 0.014
     },
     "46": {
       "id": 46,
@@ -283905,7 +284926,7 @@
       ],
       "noun_ratio": 0.364,
       "verb_ratio": 0.268,
-      "shift_verse": 4,
+      "shift_verse": 13,
       "distinctive_stems": [
         {
           "stem": "عارض",
@@ -286158,10 +287179,26 @@
         }
       ],
       "closest_surah": {
-        "id": 60,
-        "name": "الممتحنة",
-        "similarity": 0.972
-      }
+        "id": 10,
+        "name": "يونس",
+        "similarity": 0.622,
+        "meaning_similarity": 0.965,
+        "vocab_similarity": 0.279
+      },
+      "meaning_profile": {
+        "aqida": 15.3,
+        "kawni": 1.1,
+        "thana": 0.6,
+        "qasas": 16.3,
+        "ahkam": 0.9,
+        "wad": 8.3,
+        "waid": 15.6,
+        "ahwal": 16.7,
+        "jadal": 20.4,
+        "mawiza": 3.6,
+        "dua": 1.3
+      },
+      "shift_p": 0.002
     },
     "47": {
       "id": 47,
@@ -286211,7 +287248,7 @@
       ],
       "noun_ratio": 0.357,
       "verb_ratio": 0.28,
-      "shift_verse": 2,
+      "shift_verse": 8,
       "distinctive_stems": [
         {
           "stem": "أعمال",
@@ -288614,10 +289651,26 @@
         }
       ],
       "closest_surah": {
-        "id": 32,
-        "name": "السجدة",
-        "similarity": 0.922
-      }
+        "id": 9,
+        "name": "التوبة",
+        "similarity": 0.553,
+        "meaning_similarity": 0.912,
+        "vocab_similarity": 0.193
+      },
+      "meaning_profile": {
+        "aqida": 5.3,
+        "kawni": 0.0,
+        "thana": 0.0,
+        "qasas": 1.3,
+        "ahkam": 7.4,
+        "wad": 13.4,
+        "waid": 20.8,
+        "ahwal": 36.8,
+        "jadal": 2.0,
+        "mawiza": 12.8,
+        "dua": 0.3
+      },
+      "shift_p": 0.0459
     },
     "48": {
       "id": 48,
@@ -288658,7 +289711,7 @@
       ],
       "noun_ratio": 0.462,
       "verb_ratio": 0.263,
-      "shift_verse": 2,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "مغانم",
@@ -290539,10 +291592,26 @@
         }
       ],
       "closest_surah": {
-        "id": 57,
-        "name": "الحديد",
-        "similarity": 0.887
-      }
+        "id": 9,
+        "name": "التوبة",
+        "similarity": 0.486,
+        "meaning_similarity": 0.621,
+        "vocab_similarity": 0.351
+      },
+      "meaning_profile": {
+        "aqida": 17.4,
+        "kawni": 0.0,
+        "thana": 2.6,
+        "qasas": 17.5,
+        "ahkam": 3.4,
+        "wad": 26.8,
+        "waid": 10.9,
+        "ahwal": 18.6,
+        "jadal": 1.2,
+        "mawiza": 1.4,
+        "dua": 0.2
+      },
+      "shift_p": 0.1018
     },
     "49": {
       "id": 49,
@@ -290572,7 +291641,7 @@
       ],
       "noun_ratio": 0.403,
       "verb_ratio": 0.241,
-      "shift_verse": 3,
+      "shift_verse": 14,
       "distinctive_stems": [
         {
           "stem": "فسوق",
@@ -291763,10 +292832,26 @@
         }
       ],
       "closest_surah": {
-        "id": 58,
-        "name": "المجادلة",
-        "similarity": 0.963
-      }
+        "id": 33,
+        "name": "الأحزاب",
+        "similarity": 0.52,
+        "meaning_similarity": 0.866,
+        "vocab_similarity": 0.174
+      },
+      "meaning_profile": {
+        "aqida": 11.2,
+        "kawni": 1.4,
+        "thana": 3.1,
+        "qasas": 0.3,
+        "ahkam": 21.7,
+        "wad": 6.0,
+        "waid": 1.5,
+        "ahwal": 20.4,
+        "jadal": 4.4,
+        "mawiza": 29.9,
+        "dua": 0.0
+      },
+      "shift_p": 0.024
     },
     "50": {
       "id": 50,
@@ -291823,7 +292908,7 @@
       ],
       "noun_ratio": 0.44,
       "verb_ratio": 0.198,
-      "shift_verse": 2,
+      "shift_verse": 12,
       "distinctive_stems": [
         {
           "stem": "وعيد",
@@ -294559,10 +295644,26 @@
         }
       ],
       "closest_surah": {
-        "id": 85,
-        "name": "البروج",
-        "similarity": 0.89
-      }
+        "id": 32,
+        "name": "السجدة",
+        "similarity": 0.48,
+        "meaning_similarity": 0.884,
+        "vocab_similarity": 0.076
+      },
+      "meaning_profile": {
+        "aqida": 25.6,
+        "kawni": 11.9,
+        "thana": 1.8,
+        "qasas": 6.9,
+        "ahkam": 2.8,
+        "wad": 8.7,
+        "waid": 19.4,
+        "ahwal": 10.2,
+        "jadal": 6.4,
+        "mawiza": 6.3,
+        "dua": 0.0
+      },
+      "shift_p": 0.002
     },
     "51": {
       "id": 51,
@@ -294634,7 +295735,7 @@
       ],
       "noun_ratio": 0.413,
       "verb_ratio": 0.233,
-      "shift_verse": 4,
+      "shift_verse": 24,
       "distinctive_stems": [
         {
           "stem": "عقيم",
@@ -298132,10 +299233,26 @@
         }
       ],
       "closest_surah": {
-        "id": 52,
-        "name": "الطور",
-        "similarity": 0.903
-      }
+        "id": 15,
+        "name": "الحجر",
+        "similarity": 0.544,
+        "meaning_similarity": 0.961,
+        "vocab_similarity": 0.126
+      },
+      "meaning_profile": {
+        "aqida": 14.2,
+        "kawni": 11.1,
+        "thana": 1.3,
+        "qasas": 33.1,
+        "ahkam": 1.0,
+        "wad": 3.0,
+        "waid": 14.7,
+        "ahwal": 13.3,
+        "jadal": 2.9,
+        "mawiza": 5.3,
+        "dua": 0.1
+      },
+      "shift_p": 0.002
     },
     "52": {
       "id": 52,
@@ -298196,7 +299313,7 @@
       ],
       "noun_ratio": 0.395,
       "verb_ratio": 0.229,
-      "shift_verse": 5,
+      "shift_verse": 29,
       "distinctive_stems": [
         {
           "stem": "مور",
@@ -301057,10 +302174,26 @@
         }
       ],
       "closest_surah": {
-        "id": 51,
-        "name": "الذاريات",
-        "similarity": 0.903
-      }
+        "id": 46,
+        "name": "الأحقاف",
+        "similarity": 0.488,
+        "meaning_similarity": 0.905,
+        "vocab_similarity": 0.071
+      },
+      "meaning_profile": {
+        "aqida": 12.9,
+        "kawni": 4.8,
+        "thana": 2.7,
+        "qasas": 1.0,
+        "ahkam": 1.6,
+        "wad": 16.1,
+        "waid": 23.8,
+        "ahwal": 12.3,
+        "jadal": 22.7,
+        "mawiza": 1.5,
+        "dua": 0.6
+      },
+      "shift_p": 0.002
     },
     "53": {
       "id": 53,
@@ -301134,7 +302267,7 @@
       ],
       "noun_ratio": 0.357,
       "verb_ratio": 0.244,
-      "shift_verse": 7,
+      "shift_verse": 19,
       "distinctive_stems": [
         {
           "stem": "أخرى",
@@ -304610,10 +305743,26 @@
         }
       ],
       "closest_surah": {
-        "id": 83,
-        "name": "المطففين",
-        "similarity": 0.907
-      }
+        "id": 6,
+        "name": "الأنعام",
+        "similarity": 0.526,
+        "meaning_similarity": 0.906,
+        "vocab_similarity": 0.146
+      },
+      "meaning_profile": {
+        "aqida": 35.3,
+        "kawni": 5.0,
+        "thana": 1.3,
+        "qasas": 16.3,
+        "ahkam": 1.4,
+        "wad": 1.5,
+        "waid": 5.6,
+        "ahwal": 9.0,
+        "jadal": 20.5,
+        "mawiza": 4.1,
+        "dua": 0.0
+      },
+      "shift_p": 0.006
     },
     "54": {
       "id": 54,
@@ -304680,7 +305829,7 @@
       ],
       "noun_ratio": 0.506,
       "verb_ratio": 0.218,
-      "shift_verse": 2,
+      "shift_verse": 43,
       "distinctive_stems": [
         {
           "stem": "مدكر",
@@ -307992,10 +309141,26 @@
         }
       ],
       "closest_surah": {
-        "id": 77,
-        "name": "المرسلات",
-        "similarity": 0.965
-      }
+        "id": 11,
+        "name": "هود",
+        "similarity": 0.526,
+        "meaning_similarity": 0.942,
+        "vocab_similarity": 0.11
+      },
+      "meaning_profile": {
+        "aqida": 8.8,
+        "kawni": 0.7,
+        "thana": 0.4,
+        "qasas": 37.0,
+        "ahkam": 0.5,
+        "wad": 3.8,
+        "waid": 25.3,
+        "ahwal": 9.2,
+        "jadal": 3.6,
+        "mawiza": 9.8,
+        "dua": 1.0
+      },
+      "shift_p": 0.004
     },
     "55": {
       "id": 55,
@@ -308085,7 +309250,7 @@
       ],
       "noun_ratio": 0.547,
       "verb_ratio": 0.192,
-      "shift_verse": 3,
+      "shift_verse": 46,
       "distinctive_stems": [
         {
           "stem": "آلاء",
@@ -312580,10 +313745,26 @@
         }
       ],
       "closest_surah": {
-        "id": 54,
-        "name": "القمر",
-        "similarity": 0.887
-      }
+        "id": 95,
+        "name": "التين",
+        "similarity": 0.465,
+        "meaning_similarity": 0.92,
+        "vocab_similarity": 0.01
+      },
+      "meaning_profile": {
+        "aqida": 7.6,
+        "kawni": 31.1,
+        "thana": 4.3,
+        "qasas": 0.2,
+        "ahkam": 1.5,
+        "wad": 21.9,
+        "waid": 8.3,
+        "ahwal": 1.3,
+        "jadal": 12.7,
+        "mawiza": 11.1,
+        "dua": 0.0
+      },
+      "shift_p": 0.002
     },
     "56": {
       "id": 56,
@@ -312691,7 +313872,7 @@
       ],
       "noun_ratio": 0.476,
       "verb_ratio": 0.18,
-      "shift_verse": 4,
+      "shift_verse": 41,
       "distinctive_stems": [
         {
           "stem": "أصحاب",
@@ -317905,10 +319086,26 @@
         }
       ],
       "closest_surah": {
-        "id": 38,
-        "name": "ص",
-        "similarity": 0.88
-      }
+        "id": 76,
+        "name": "الإنسان",
+        "similarity": 0.501,
+        "meaning_similarity": 0.906,
+        "vocab_similarity": 0.096
+      },
+      "meaning_profile": {
+        "aqida": 17.7,
+        "kawni": 8.4,
+        "thana": 2.4,
+        "qasas": 0.0,
+        "ahkam": 0.6,
+        "wad": 29.4,
+        "waid": 15.9,
+        "ahwal": 15.4,
+        "jadal": 9.3,
+        "mawiza": 1.0,
+        "dua": 0.0
+      },
+      "shift_p": 0.002
     },
     "57": {
       "id": 57,
@@ -317949,7 +319146,7 @@
       ],
       "noun_ratio": 0.463,
       "verb_ratio": 0.224,
-      "shift_verse": 2,
+      "shift_verse": 7,
       "distinctive_stems": [
         {
           "stem": "نور",
@@ -319823,10 +321020,26 @@
         }
       ],
       "closest_surah": {
-        "id": 13,
-        "name": "الرعد",
-        "similarity": 0.939
-      }
+        "id": 64,
+        "name": "التغابن",
+        "similarity": 0.626,
+        "meaning_similarity": 0.949,
+        "vocab_similarity": 0.302
+      },
+      "meaning_profile": {
+        "aqida": 25.6,
+        "kawni": 4.2,
+        "thana": 7.0,
+        "qasas": 4.7,
+        "ahkam": 4.3,
+        "wad": 15.9,
+        "waid": 7.7,
+        "ahwal": 11.7,
+        "jadal": 2.9,
+        "mawiza": 16.1,
+        "dua": 0.0
+      },
+      "shift_p": 0.002
     },
     "58": {
       "id": 58,
@@ -319860,7 +321073,7 @@
       ],
       "noun_ratio": 0.383,
       "verb_ratio": 0.23,
-      "shift_verse": 2,
+      "shift_verse": 14,
       "distinctive_stems": [
         {
           "stem": "حاد",
@@ -321314,10 +322527,26 @@
         }
       ],
       "closest_surah": {
-        "id": 49,
-        "name": "الحجرات",
-        "similarity": 0.963
-      }
+        "id": 4,
+        "name": "النساء",
+        "similarity": 0.566,
+        "meaning_similarity": 0.922,
+        "vocab_similarity": 0.211
+      },
+      "meaning_profile": {
+        "aqida": 11.0,
+        "kawni": 0.0,
+        "thana": 0.2,
+        "qasas": 3.9,
+        "ahkam": 22.3,
+        "wad": 5.2,
+        "waid": 23.2,
+        "ahwal": 23.2,
+        "jadal": 0.7,
+        "mawiza": 10.1,
+        "dua": 0.2
+      },
+      "shift_p": 0.01
     },
     "59": {
       "id": 59,
@@ -321353,7 +322582,7 @@
       ],
       "noun_ratio": 0.431,
       "verb_ratio": 0.202,
-      "shift_verse": 2,
+      "shift_verse": 22,
       "distinctive_stems": [
         {
           "stem": "قوتل",
@@ -322905,10 +324134,26 @@
         }
       ],
       "closest_surah": {
-        "id": 31,
-        "name": "لقمان",
-        "similarity": 0.958
-      }
+        "id": 9,
+        "name": "التوبة",
+        "similarity": 0.466,
+        "meaning_similarity": 0.718,
+        "vocab_similarity": 0.214
+      },
+      "meaning_profile": {
+        "aqida": 11.3,
+        "kawni": 0.0,
+        "thana": 7.8,
+        "qasas": 12.6,
+        "ahkam": 8.4,
+        "wad": 1.9,
+        "waid": 15.0,
+        "ahwal": 25.2,
+        "jadal": 0.8,
+        "mawiza": 13.8,
+        "dua": 3.1
+      },
+      "shift_p": 0.004
     },
     "60": {
       "id": 60,
@@ -322933,7 +324178,7 @@
       ],
       "noun_ratio": 0.322,
       "verb_ratio": 0.27,
-      "shift_verse": 2,
+      "shift_verse": 8,
       "distinctive_stems": [
         {
           "stem": "أنفق",
@@ -323817,10 +325062,26 @@
         }
       ],
       "closest_surah": {
-        "id": 46,
-        "name": "الأحقاف",
-        "similarity": 0.972
-      }
+        "id": 4,
+        "name": "النساء",
+        "similarity": 0.583,
+        "meaning_similarity": 0.955,
+        "vocab_similarity": 0.211
+      },
+      "meaning_profile": {
+        "aqida": 6.1,
+        "kawni": 0.0,
+        "thana": 1.2,
+        "qasas": 4.2,
+        "ahkam": 42.7,
+        "wad": 7.5,
+        "waid": 5.0,
+        "ahwal": 10.0,
+        "jadal": 0.0,
+        "mawiza": 15.2,
+        "dua": 8.1
+      },
+      "shift_p": 0.004
     },
     "61": {
       "id": 61,
@@ -323846,7 +325107,7 @@
       ],
       "noun_ratio": 0.46,
       "verb_ratio": 0.223,
-      "shift_verse": 2,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "أنصار",
@@ -324767,8 +326028,24 @@
       "closest_surah": {
         "id": 57,
         "name": "الحديد",
-        "similarity": 0.898
-      }
+        "similarity": 0.529,
+        "meaning_similarity": 0.893,
+        "vocab_similarity": 0.165
+      },
+      "meaning_profile": {
+        "aqida": 10.1,
+        "kawni": 0.0,
+        "thana": 5.3,
+        "qasas": 11.8,
+        "ahkam": 7.1,
+        "wad": 24.3,
+        "waid": 5.4,
+        "ahwal": 10.7,
+        "jadal": 4.6,
+        "mawiza": 20.7,
+        "dua": 0.0
+      },
+      "shift_p": 0.0719
     },
     "62": {
       "id": 62,
@@ -324791,7 +326068,7 @@
       ],
       "noun_ratio": 0.42,
       "verb_ratio": 0.244,
-      "shift_verse": 2,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "تمن",
@@ -325541,10 +326818,26 @@
         }
       ],
       "closest_surah": {
-        "id": 66,
-        "name": "التحريم",
-        "similarity": 0.931
-      }
+        "id": 17,
+        "name": "الإسراء",
+        "similarity": 0.451,
+        "meaning_similarity": 0.815,
+        "vocab_similarity": 0.088
+      },
+      "meaning_profile": {
+        "aqida": 20.3,
+        "kawni": 0.0,
+        "thana": 14.7,
+        "qasas": 3.6,
+        "ahkam": 15.5,
+        "wad": 0.9,
+        "waid": 5.9,
+        "ahwal": 11.0,
+        "jadal": 17.9,
+        "mawiza": 10.0,
+        "dua": 0.0
+      },
+      "shift_p": 0.0619
     },
     "63": {
       "id": 63,
@@ -326315,10 +327608,26 @@
         }
       ],
       "closest_surah": {
-        "id": 112,
-        "name": "الإخلاص",
-        "similarity": 0.673
-      }
+        "id": 9,
+        "name": "التوبة",
+        "similarity": 0.595,
+        "meaning_similarity": 0.913,
+        "vocab_similarity": 0.276
+      },
+      "meaning_profile": {
+        "aqida": 9.1,
+        "kawni": 0.0,
+        "thana": 0.0,
+        "qasas": 1.8,
+        "ahkam": 6.8,
+        "wad": 0.0,
+        "waid": 10.9,
+        "ahwal": 56.4,
+        "jadal": 4.1,
+        "mawiza": 10.9,
+        "dua": 0.0
+      },
+      "shift_p": 0.022
     },
     "64": {
       "id": 64,
@@ -326348,7 +327657,7 @@
       ],
       "noun_ratio": 0.462,
       "verb_ratio": 0.254,
-      "shift_verse": 2,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "أطيع",
@@ -327523,10 +328832,26 @@
         }
       ],
       "closest_surah": {
-        "id": 61,
-        "name": "الصف",
-        "similarity": 0.785
-      }
+        "id": 57,
+        "name": "الحديد",
+        "similarity": 0.626,
+        "meaning_similarity": 0.949,
+        "vocab_similarity": 0.302
+      },
+      "meaning_profile": {
+        "aqida": 31.1,
+        "kawni": 3.6,
+        "thana": 6.9,
+        "qasas": 4.2,
+        "ahkam": 8.1,
+        "wad": 10.3,
+        "waid": 9.7,
+        "ahwal": 6.4,
+        "jadal": 1.9,
+        "mawiza": 17.8,
+        "dua": 0.0
+      },
+      "shift_p": 0.2435
     },
     "65": {
       "id": 65,
@@ -327550,7 +328875,7 @@
       ],
       "noun_ratio": 0.422,
       "verb_ratio": 0.266,
-      "shift_verse": 3,
+      "shift_verse": 8,
       "distinctive_stems": [
         {
           "stem": "معروف",
@@ -328377,10 +329702,26 @@
         }
       ],
       "closest_surah": {
-        "id": 66,
-        "name": "التحريم",
-        "similarity": 0.962
-      }
+        "id": 2,
+        "name": "البقرة",
+        "similarity": 0.555,
+        "meaning_similarity": 0.843,
+        "vocab_similarity": 0.268
+      },
+      "meaning_profile": {
+        "aqida": 9.0,
+        "kawni": 3.8,
+        "thana": 0.4,
+        "qasas": 4.6,
+        "ahkam": 38.3,
+        "wad": 16.9,
+        "waid": 14.4,
+        "ahwal": 2.3,
+        "jadal": 0.0,
+        "mawiza": 10.4,
+        "dua": 0.0
+      },
+      "shift_p": 0.022
     },
     "66": {
       "id": 66,
@@ -328404,7 +329745,7 @@
       ],
       "noun_ratio": 0.439,
       "verb_ratio": 0.252,
-      "shift_verse": 3,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "نبي",
@@ -329218,10 +330559,26 @@
         }
       ],
       "closest_surah": {
-        "id": 65,
-        "name": "الطلاق",
-        "similarity": 0.962
-      }
+        "id": 33,
+        "name": "الأحزاب",
+        "similarity": 0.578,
+        "meaning_similarity": 0.93,
+        "vocab_similarity": 0.226
+      },
+      "meaning_profile": {
+        "aqida": 3.6,
+        "kawni": 0.0,
+        "thana": 0.6,
+        "qasas": 18.1,
+        "ahkam": 22.6,
+        "wad": 3.8,
+        "waid": 16.2,
+        "ahwal": 11.2,
+        "jadal": 0.0,
+        "mawiza": 19.7,
+        "dua": 4.2
+      },
+      "shift_p": 0.0978
     },
     "67": {
       "id": 67,
@@ -329263,7 +330620,7 @@
       ],
       "noun_ratio": 0.359,
       "verb_ratio": 0.261,
-      "shift_verse": 2,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "رحمن",
@@ -331163,10 +332520,26 @@
         }
       ],
       "closest_surah": {
-        "id": 72,
-        "name": "الجن",
-        "similarity": 0.983
-      }
+        "id": 25,
+        "name": "الفرقان",
+        "similarity": 0.529,
+        "meaning_similarity": 0.831,
+        "vocab_similarity": 0.226
+      },
+      "meaning_profile": {
+        "aqida": 19.3,
+        "kawni": 15.2,
+        "thana": 2.7,
+        "qasas": 2.5,
+        "ahkam": 0.2,
+        "wad": 2.8,
+        "waid": 26.7,
+        "ahwal": 11.2,
+        "jadal": 14.5,
+        "mawiza": 5.0,
+        "dua": 0.0
+      },
+      "shift_p": 0.0858
     },
     "68": {
       "id": 68,
@@ -331230,7 +332603,7 @@
       ],
       "noun_ratio": 0.379,
       "verb_ratio": 0.249,
-      "shift_verse": 3,
+      "shift_verse": 35,
       "distinctive_stems": [
         {
           "stem": "دهن",
@@ -334196,10 +335569,26 @@
         }
       ],
       "closest_surah": {
-        "id": 83,
-        "name": "المطففين",
-        "similarity": 0.911
-      }
+        "id": 10,
+        "name": "يونس",
+        "similarity": 0.522,
+        "meaning_similarity": 0.941,
+        "vocab_similarity": 0.103
+      },
+      "meaning_profile": {
+        "aqida": 4.7,
+        "kawni": 0.6,
+        "thana": 1.2,
+        "qasas": 26.6,
+        "ahkam": 0.3,
+        "wad": 3.7,
+        "waid": 12.0,
+        "ahwal": 19.7,
+        "jadal": 21.2,
+        "mawiza": 9.1,
+        "dua": 0.9
+      },
+      "shift_p": 0.006
     },
     "69": {
       "id": 69,
@@ -334263,7 +335652,7 @@
       ],
       "noun_ratio": 0.45,
       "verb_ratio": 0.213,
-      "shift_verse": 4,
+      "shift_verse": 13,
       "distinctive_stems": [
         {
           "stem": "حاق",
@@ -337200,10 +338589,26 @@
         }
       ],
       "closest_surah": {
-        "id": 70,
-        "name": "المعارج",
-        "similarity": 0.962
-      }
+        "id": 101,
+        "name": "القارعة",
+        "similarity": 0.505,
+        "meaning_similarity": 0.888,
+        "vocab_similarity": 0.122
+      },
+      "meaning_profile": {
+        "aqida": 24.9,
+        "kawni": 0.7,
+        "thana": 1.3,
+        "qasas": 11.3,
+        "ahkam": 0.4,
+        "wad": 7.7,
+        "waid": 27.8,
+        "ahwal": 14.2,
+        "jadal": 9.0,
+        "mawiza": 2.7,
+        "dua": 0.0
+      },
+      "shift_p": 0.002
     },
     "70": {
       "id": 70,
@@ -337259,7 +338664,7 @@
       ],
       "noun_ratio": 0.442,
       "verb_ratio": 0.2,
-      "shift_verse": 3,
+      "shift_verse": 18,
       "distinctive_stems": [
         {
           "stem": "سائل",
@@ -339765,10 +341170,26 @@
         }
       ],
       "closest_surah": {
-        "id": 88,
-        "name": "الغاشية",
-        "similarity": 0.972
-      }
+        "id": 74,
+        "name": "المدثر",
+        "similarity": 0.525,
+        "meaning_similarity": 0.95,
+        "vocab_similarity": 0.099
+      },
+      "meaning_profile": {
+        "aqida": 13.2,
+        "kawni": 0.3,
+        "thana": 0.8,
+        "qasas": 0.2,
+        "ahkam": 6.4,
+        "wad": 1.8,
+        "waid": 32.0,
+        "ahwal": 35.9,
+        "jadal": 3.5,
+        "mawiza": 5.8,
+        "dua": 0.0
+      },
+      "shift_p": 0.002
     },
     "71": {
       "id": 71,
@@ -339808,7 +341229,7 @@
       ],
       "noun_ratio": 0.425,
       "verb_ratio": 0.283,
-      "shift_verse": 4,
+      "shift_verse": 11,
       "distinctive_stems": [
         {
           "stem": "زد",
@@ -341531,10 +342952,26 @@
         }
       ],
       "closest_surah": {
-        "id": 87,
-        "name": "الأعلى",
-        "similarity": 0.896
-      }
+        "id": 51,
+        "name": "الذاريات",
+        "similarity": 0.472,
+        "meaning_similarity": 0.876,
+        "vocab_similarity": 0.067
+      },
+      "meaning_profile": {
+        "aqida": 7.5,
+        "kawni": 20.0,
+        "thana": 0.0,
+        "qasas": 33.6,
+        "ahkam": 0.7,
+        "wad": 5.4,
+        "waid": 3.8,
+        "ahwal": 9.8,
+        "jadal": 2.1,
+        "mawiza": 7.0,
+        "dua": 10.2
+      },
+      "shift_p": 0.0319
     },
     "72": {
       "id": 72,
@@ -341574,7 +343011,7 @@
       ],
       "noun_ratio": 0.366,
       "verb_ratio": 0.265,
-      "shift_verse": 2,
+      "shift_verse": 20,
       "distinctive_stems": [
         {
           "stem": "رشد",
@@ -343345,10 +344782,26 @@
         }
       ],
       "closest_surah": {
-        "id": 67,
-        "name": "الملك",
-        "similarity": 0.983
-      }
+        "id": 112,
+        "name": "الإخلاص",
+        "similarity": 0.496,
+        "meaning_similarity": 0.896,
+        "vocab_similarity": 0.096
+      },
+      "meaning_profile": {
+        "aqida": 37.8,
+        "kawni": 1.4,
+        "thana": 2.0,
+        "qasas": 13.9,
+        "ahkam": 1.4,
+        "wad": 4.3,
+        "waid": 12.3,
+        "ahwal": 19.6,
+        "jadal": 5.0,
+        "mawiza": 2.1,
+        "dua": 0.0
+      },
+      "shift_p": 0.006
     },
     "73": {
       "id": 73,
@@ -343380,7 +344833,7 @@
       ],
       "noun_ratio": 0.485,
       "verb_ratio": 0.227,
-      "shift_verse": 5,
+      "shift_verse": 11,
       "distinctive_stems": [
         {
           "stem": "تيسر",
@@ -344613,10 +346066,26 @@
         }
       ],
       "closest_surah": {
-        "id": 111,
-        "name": "المسد",
-        "similarity": 0.936
-      }
+        "id": 4,
+        "name": "النساء",
+        "similarity": 0.514,
+        "meaning_similarity": 0.863,
+        "vocab_similarity": 0.165
+      },
+      "meaning_profile": {
+        "aqida": 10.1,
+        "kawni": 0.1,
+        "thana": 0.2,
+        "qasas": 4.0,
+        "ahkam": 33.6,
+        "wad": 1.2,
+        "waid": 27.5,
+        "ahwal": 1.8,
+        "jadal": 1.0,
+        "mawiza": 20.3,
+        "dua": 0.0
+      },
+      "shift_p": 0.004
     },
     "74": {
       "id": 74,
@@ -344684,7 +346153,7 @@
       ],
       "noun_ratio": 0.353,
       "verb_ratio": 0.29,
-      "shift_verse": 2,
+      "shift_verse": 8,
       "distinctive_stems": [
         {
           "stem": "سقر",
@@ -347712,10 +349181,26 @@
         }
       ],
       "closest_surah": {
-        "id": 68,
-        "name": "القلم",
-        "similarity": 0.883
-      }
+        "id": 70,
+        "name": "المعارج",
+        "similarity": 0.525,
+        "meaning_similarity": 0.95,
+        "vocab_similarity": 0.099
+      },
+      "meaning_profile": {
+        "aqida": 8.2,
+        "kawni": 4.5,
+        "thana": 0.7,
+        "qasas": 6.2,
+        "ahkam": 4.8,
+        "wad": 2.1,
+        "waid": 30.0,
+        "ahwal": 27.8,
+        "jadal": 5.2,
+        "mawiza": 10.6,
+        "dua": 0.0
+      },
+      "shift_p": 0.002
     },
     "75": {
       "id": 75,
@@ -347767,7 +349252,7 @@
       ],
       "noun_ratio": 0.411,
       "verb_ratio": 0.272,
-      "shift_verse": 5,
+      "shift_verse": 36,
       "distinctive_stems": [
         {
           "stem": "أولى",
@@ -350036,10 +351521,26 @@
         }
       ],
       "closest_surah": {
-        "id": 80,
-        "name": "عبس",
-        "similarity": 0.87
-      }
+        "id": 82,
+        "name": "الانفطار",
+        "similarity": 0.468,
+        "meaning_similarity": 0.87,
+        "vocab_similarity": 0.067
+      },
+      "meaning_profile": {
+        "aqida": 34.0,
+        "kawni": 3.4,
+        "thana": 0.0,
+        "qasas": 1.8,
+        "ahkam": 0.9,
+        "wad": 2.8,
+        "waid": 21.4,
+        "ahwal": 20.5,
+        "jadal": 8.6,
+        "mawiza": 6.7,
+        "dua": 0.0
+      },
+      "shift_p": 0.0379
     },
     "76": {
       "id": 76,
@@ -350082,7 +351583,7 @@
       ],
       "noun_ratio": 0.46,
       "verb_ratio": 0.243,
-      "shift_verse": 3,
+      "shift_verse": 23,
       "distinctive_stems": [
         {
           "stem": "فض",
@@ -351996,10 +353497,26 @@
         }
       ],
       "closest_surah": {
-        "id": 78,
-        "name": "النبأ",
-        "similarity": 0.935
-      }
+        "id": 56,
+        "name": "الواقعة",
+        "similarity": 0.501,
+        "meaning_similarity": 0.906,
+        "vocab_similarity": 0.096
+      },
+      "meaning_profile": {
+        "aqida": 9.7,
+        "kawni": 6.5,
+        "thana": 1.0,
+        "qasas": 0.0,
+        "ahkam": 6.3,
+        "wad": 42.3,
+        "waid": 7.3,
+        "ahwal": 17.1,
+        "jadal": 0.5,
+        "mawiza": 9.5,
+        "dua": 0.0
+      },
+      "shift_p": 0.006
     },
     "77": {
       "id": 77,
@@ -352061,7 +353578,7 @@
       ],
       "noun_ratio": 0.525,
       "verb_ratio": 0.229,
-      "shift_verse": 3,
+      "shift_verse": 15,
       "distinctive_stems": [
         {
           "stem": "مكذب",
@@ -354879,10 +356396,26 @@
         }
       ],
       "closest_surah": {
-        "id": 54,
-        "name": "القمر",
-        "similarity": 0.965
-      }
+        "id": 101,
+        "name": "القارعة",
+        "similarity": 0.47,
+        "meaning_similarity": 0.922,
+        "vocab_similarity": 0.018
+      },
+      "meaning_profile": {
+        "aqida": 20.9,
+        "kawni": 12.7,
+        "thana": 0.3,
+        "qasas": 1.9,
+        "ahkam": 0.1,
+        "wad": 6.9,
+        "waid": 48.8,
+        "ahwal": 4.3,
+        "jadal": 3.9,
+        "mawiza": 0.2,
+        "dua": 0.0
+      },
+      "shift_p": 0.002
     },
     "78": {
       "id": 78,
@@ -354934,7 +356467,7 @@
       ],
       "noun_ratio": 0.465,
       "verb_ratio": 0.233,
-      "shift_verse": 2,
+      "shift_verse": 17,
       "distinctive_stems": [
         {
           "stem": "كذاب",
@@ -357170,10 +358703,26 @@
         }
       ],
       "closest_surah": {
-        "id": 76,
-        "name": "الإنسان",
-        "similarity": 0.935
-      }
+        "id": 50,
+        "name": "ق",
+        "similarity": 0.471,
+        "meaning_similarity": 0.893,
+        "vocab_similarity": 0.049
+      },
+      "meaning_profile": {
+        "aqida": 18.4,
+        "kawni": 26.5,
+        "thana": 0.2,
+        "qasas": 0.0,
+        "ahkam": 0.0,
+        "wad": 13.9,
+        "waid": 28.2,
+        "ahwal": 8.8,
+        "jadal": 2.1,
+        "mawiza": 1.9,
+        "dua": 0.0
+      },
+      "shift_p": 0.002
     },
     "79": {
       "id": 79,
@@ -359762,10 +361311,26 @@
         }
       ],
       "closest_surah": {
-        "id": 81,
-        "name": "التكوير",
-        "similarity": 0.926
-      }
+        "id": 36,
+        "name": "يس",
+        "similarity": 0.446,
+        "meaning_similarity": 0.84,
+        "vocab_similarity": 0.052
+      },
+      "meaning_profile": {
+        "aqida": 27.7,
+        "kawni": 11.1,
+        "thana": 0.0,
+        "qasas": 20.5,
+        "ahkam": 0.0,
+        "wad": 3.0,
+        "waid": 16.4,
+        "ahwal": 13.0,
+        "jadal": 5.2,
+        "mawiza": 3.0,
+        "dua": 0.0
+      },
+      "shift_p": 0.008
     },
     "80": {
       "id": 80,
@@ -359819,7 +361384,7 @@
       ],
       "noun_ratio": 0.42,
       "verb_ratio": 0.267,
-      "shift_verse": 3,
+      "shift_verse": 13,
       "distinctive_stems": [
         {
           "stem": "زكي",
@@ -362073,10 +363638,26 @@
         }
       ],
       "closest_surah": {
-        "id": 79,
-        "name": "النازعات",
-        "similarity": 0.915
-      }
+        "id": 106,
+        "name": "قريش",
+        "similarity": 0.469,
+        "meaning_similarity": 0.939,
+        "vocab_similarity": 0.0
+      },
+      "meaning_profile": {
+        "aqida": 17.0,
+        "kawni": 25.5,
+        "thana": 1.8,
+        "qasas": 6.9,
+        "ahkam": 0.0,
+        "wad": 2.3,
+        "waid": 12.5,
+        "ahwal": 13.7,
+        "jadal": 2.6,
+        "mawiza": 17.7,
+        "dua": 0.0
+      },
+      "shift_p": 0.002
     },
     "81": {
       "id": 81,
@@ -362117,7 +363698,7 @@
       ],
       "noun_ratio": 0.404,
       "verb_ratio": 0.231,
-      "shift_verse": 8,
+      "shift_verse": 15,
       "distinctive_stems": [
         {
           "stem": "انكدر",
@@ -363713,10 +365294,26 @@
         }
       ],
       "closest_surah": {
-        "id": 79,
-        "name": "النازعات",
-        "similarity": 0.926
-      }
+        "id": 82,
+        "name": "الانفطار",
+        "similarity": 0.506,
+        "meaning_similarity": 0.943,
+        "vocab_similarity": 0.068
+      },
+      "meaning_profile": {
+        "aqida": 54.1,
+        "kawni": 10.4,
+        "thana": 0.7,
+        "qasas": 0.2,
+        "ahkam": 0.0,
+        "wad": 1.4,
+        "waid": 15.7,
+        "ahwal": 1.2,
+        "jadal": 10.6,
+        "mawiza": 5.7,
+        "dua": 0.0
+      },
+      "shift_p": 0.006
     },
     "82": {
       "id": 82,
@@ -363747,7 +365344,7 @@
       ],
       "noun_ratio": 0.358,
       "verb_ratio": 0.247,
-      "shift_verse": 6,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "أدرا",
@@ -364827,10 +366424,26 @@
         }
       ],
       "closest_surah": {
-        "id": 102,
-        "name": "التكاثر",
-        "similarity": 0.93
-      }
+        "id": 81,
+        "name": "التكوير",
+        "similarity": 0.506,
+        "meaning_similarity": 0.943,
+        "vocab_similarity": 0.068
+      },
+      "meaning_profile": {
+        "aqida": 43.9,
+        "kawni": 6.3,
+        "thana": 0.3,
+        "qasas": 0.0,
+        "ahkam": 0.0,
+        "wad": 3.7,
+        "waid": 30.0,
+        "ahwal": 5.0,
+        "jadal": 6.1,
+        "mawiza": 4.7,
+        "dua": 0.0
+      },
+      "shift_p": 0.0898
     },
     "83": {
       "id": 83,
@@ -364878,7 +366491,7 @@
       ],
       "noun_ratio": 0.355,
       "verb_ratio": 0.253,
-      "shift_verse": 2,
+      "shift_verse": 18,
       "distinctive_stems": [
         {
           "stem": "سجين",
@@ -366921,10 +368534,26 @@
         }
       ],
       "closest_surah": {
-        "id": 68,
-        "name": "القلم",
-        "similarity": 0.911
-      }
+        "id": 76,
+        "name": "الإنسان",
+        "similarity": 0.47,
+        "meaning_similarity": 0.822,
+        "vocab_similarity": 0.117
+      },
+      "meaning_profile": {
+        "aqida": 8.2,
+        "kawni": 0.0,
+        "thana": 0.0,
+        "qasas": 0.0,
+        "ahkam": 1.1,
+        "wad": 24.3,
+        "waid": 27.5,
+        "ahwal": 33.7,
+        "jadal": 2.6,
+        "mawiza": 2.6,
+        "dua": 0.0
+      },
+      "shift_p": 0.002
     },
     "84": {
       "id": 84,
@@ -366961,7 +368590,7 @@
       ],
       "noun_ratio": 0.346,
       "verb_ratio": 0.29,
-      "shift_verse": 6,
+      "shift_verse": 7,
       "distinctive_stems": [
         {
           "stem": "مسرور",
@@ -368392,10 +370021,26 @@
         }
       ],
       "closest_surah": {
-        "id": 92,
-        "name": "الليل",
-        "similarity": 0.951
-      }
+        "id": 32,
+        "name": "السجدة",
+        "similarity": 0.446,
+        "meaning_similarity": 0.867,
+        "vocab_similarity": 0.025
+      },
+      "meaning_profile": {
+        "aqida": 26.2,
+        "kawni": 10.4,
+        "thana": 0.0,
+        "qasas": 0.0,
+        "ahkam": 0.2,
+        "wad": 11.8,
+        "waid": 21.4,
+        "ahwal": 20.0,
+        "jadal": 5.8,
+        "mawiza": 4.2,
+        "dua": 0.0
+      },
+      "shift_p": 0.008
     },
     "85": {
       "id": 85,
@@ -368429,7 +370074,7 @@
       ],
       "noun_ratio": 0.523,
       "verb_ratio": 0.131,
-      "shift_verse": 2,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "مجيد",
@@ -369694,10 +371339,26 @@
         }
       ],
       "closest_surah": {
-        "id": 100,
-        "name": "العاديات",
-        "similarity": 0.978
-      }
+        "id": 1,
+        "name": "الفاتحة",
+        "similarity": 0.434,
+        "meaning_similarity": 0.867,
+        "vocab_similarity": 0.0
+      },
+      "meaning_profile": {
+        "aqida": 29.1,
+        "kawni": 5.0,
+        "thana": 9.8,
+        "qasas": 22.5,
+        "ahkam": 0.2,
+        "wad": 4.3,
+        "waid": 17.3,
+        "ahwal": 8.0,
+        "jadal": 2.0,
+        "mawiza": 1.8,
+        "dua": 0.0
+      },
+      "shift_p": 0.3214
     },
     "86": {
       "id": 86,
@@ -369726,7 +371387,7 @@
       ],
       "noun_ratio": 0.533,
       "verb_ratio": 0.167,
-      "shift_verse": 4,
+      "shift_verse": 15,
       "distinctive_stems": [
         {
           "stem": "طارق",
@@ -370701,10 +372362,26 @@
         }
       ],
       "closest_surah": {
-        "id": 1,
-        "name": "الفاتحة",
-        "similarity": 0.968
-      }
+        "id": 95,
+        "name": "التين",
+        "similarity": 0.478,
+        "meaning_similarity": 0.949,
+        "vocab_similarity": 0.006
+      },
+      "meaning_profile": {
+        "aqida": 30.1,
+        "kawni": 33.8,
+        "thana": 1.5,
+        "qasas": 0.0,
+        "ahkam": 0.0,
+        "wad": 0.0,
+        "waid": 17.8,
+        "ahwal": 6.3,
+        "jadal": 6.2,
+        "mawiza": 4.4,
+        "dua": 0.0
+      },
+      "shift_p": 0.016
     },
     "87": {
       "id": 87,
@@ -370735,7 +372412,7 @@
       ],
       "noun_ratio": 0.347,
       "verb_ratio": 0.361,
-      "shift_verse": 2,
+      "shift_verse": 6,
       "distinctive_stems": [
         {
           "stem": "صحف",
@@ -371834,10 +373511,26 @@
         }
       ],
       "closest_surah": {
-        "id": 92,
-        "name": "الليل",
-        "similarity": 0.969
-      }
+        "id": 57,
+        "name": "الحديد",
+        "similarity": 0.47,
+        "meaning_similarity": 0.915,
+        "vocab_similarity": 0.024
+      },
+      "meaning_profile": {
+        "aqida": 19.4,
+        "kawni": 12.9,
+        "thana": 8.2,
+        "qasas": 2.1,
+        "ahkam": 3.7,
+        "wad": 12.7,
+        "waid": 11.8,
+        "ahwal": 13.4,
+        "jadal": 0.0,
+        "mawiza": 15.8,
+        "dua": 0.0
+      },
+      "shift_p": 0.008
     },
     "88": {
       "id": 88,
@@ -371875,7 +373568,7 @@
       ],
       "noun_ratio": 0.467,
       "verb_ratio": 0.185,
-      "shift_verse": 2,
+      "shift_verse": 8,
       "distinctive_stems": [
         {
           "stem": "ناصب",
@@ -373331,10 +375024,26 @@
         }
       ],
       "closest_surah": {
-        "id": 70,
-        "name": "المعارج",
-        "similarity": 0.972
-      }
+        "id": 76,
+        "name": "الإنسان",
+        "similarity": 0.491,
+        "meaning_similarity": 0.91,
+        "vocab_similarity": 0.073
+      },
+      "meaning_profile": {
+        "aqida": 9.8,
+        "kawni": 10.8,
+        "thana": 0.0,
+        "qasas": 0.0,
+        "ahkam": 0.0,
+        "wad": 28.7,
+        "waid": 29.4,
+        "ahwal": 11.9,
+        "jadal": 1.9,
+        "mawiza": 7.5,
+        "dua": 0.0
+      },
+      "shift_p": 0.006
     },
     "89": {
       "id": 89,
@@ -373376,7 +375085,7 @@
       ],
       "noun_ratio": 0.489,
       "verb_ratio": 0.226,
-      "shift_verse": 5,
+      "shift_verse": 27,
       "distinctive_stems": [
         {
           "stem": "دك",
@@ -375120,10 +376829,26 @@
         }
       ],
       "closest_surah": {
-        "id": 104,
-        "name": "الهمزة",
-        "similarity": 0.912
-      }
+        "id": 92,
+        "name": "الليل",
+        "similarity": 0.434,
+        "meaning_similarity": 0.842,
+        "vocab_similarity": 0.026
+      },
+      "meaning_profile": {
+        "aqida": 9.2,
+        "kawni": 10.7,
+        "thana": 1.3,
+        "qasas": 18.0,
+        "ahkam": 0.3,
+        "wad": 11.3,
+        "waid": 20.2,
+        "ahwal": 19.0,
+        "jadal": 1.5,
+        "mawiza": 8.5,
+        "dua": 0.0
+      },
+      "shift_p": 0.002
     },
     "90": {
       "id": 90,
@@ -375155,7 +376880,7 @@
       ],
       "noun_ratio": 0.438,
       "verb_ratio": 0.212,
-      "shift_verse": 2,
+      "shift_verse": 11,
       "distinctive_stems": [
         {
           "stem": "تواص",
@@ -376298,10 +378023,26 @@
         }
       ],
       "closest_surah": {
-        "id": 88,
-        "name": "الغاشية",
-        "similarity": 0.96
-      }
+        "id": 103,
+        "name": "العصر",
+        "similarity": 0.628,
+        "meaning_similarity": 0.947,
+        "vocab_similarity": 0.309
+      },
+      "meaning_profile": {
+        "aqida": 6.5,
+        "kawni": 20.0,
+        "thana": 1.2,
+        "qasas": 1.2,
+        "ahkam": 6.0,
+        "wad": 2.8,
+        "waid": 10.5,
+        "ahwal": 15.2,
+        "jadal": 3.8,
+        "mawiza": 32.8,
+        "dua": 0.0
+      },
+      "shift_p": 0.016
     },
     "91": {
       "id": 91,
@@ -376328,7 +378069,7 @@
       ],
       "noun_ratio": 0.37,
       "verb_ratio": 0.37,
-      "shift_verse": 8,
+      "shift_verse": 9,
       "distinctive_stems": [
         {
           "stem": "سوا",
@@ -377198,10 +378939,26 @@
         }
       ],
       "closest_surah": {
-        "id": 93,
-        "name": "الضحى",
-        "similarity": 0.948
-      }
+        "id": 106,
+        "name": "قريش",
+        "similarity": 0.464,
+        "meaning_similarity": 0.927,
+        "vocab_similarity": 0.0
+      },
+      "meaning_profile": {
+        "aqida": 7.3,
+        "kawni": 41.7,
+        "thana": 2.3,
+        "qasas": 24.7,
+        "ahkam": 0.3,
+        "wad": 2.0,
+        "waid": 8.3,
+        "ahwal": 6.3,
+        "jadal": 0.0,
+        "mawiza": 7.0,
+        "dua": 0.0
+      },
+      "shift_p": 0.002
     },
     "92": {
       "id": 92,
@@ -378414,10 +380171,26 @@
         }
       ],
       "closest_surah": {
-        "id": 93,
-        "name": "الضحى",
-        "similarity": 0.978
-      }
+        "id": 47,
+        "name": "محمد",
+        "similarity": 0.46,
+        "meaning_similarity": 0.862,
+        "vocab_similarity": 0.058
+      },
+      "meaning_profile": {
+        "aqida": 9.3,
+        "kawni": 12.6,
+        "thana": 1.9,
+        "qasas": 0.0,
+        "ahkam": 0.0,
+        "wad": 15.5,
+        "waid": 19.8,
+        "ahwal": 36.2,
+        "jadal": 0.0,
+        "mawiza": 4.8,
+        "dua": 0.0
+      },
+      "shift_p": 0.002
     },
     "93": {
       "id": 93,
@@ -378440,7 +380213,7 @@
       ],
       "noun_ratio": 0.359,
       "verb_ratio": 0.359,
-      "shift_verse": 3,
+      "shift_verse": 9,
       "distinctive_stems": [
         {
           "stem": "يتيم",
@@ -379105,10 +380878,26 @@
         }
       ],
       "closest_surah": {
-        "id": 92,
-        "name": "الليل",
-        "similarity": 0.978
-      }
+        "id": 94,
+        "name": "الشرح",
+        "similarity": 0.498,
+        "meaning_similarity": 0.996,
+        "vocab_similarity": 0.001
+      },
+      "meaning_profile": {
+        "aqida": 7.0,
+        "kawni": 17.3,
+        "thana": 2.3,
+        "qasas": 18.9,
+        "ahkam": 7.3,
+        "wad": 21.8,
+        "waid": 0.0,
+        "ahwal": 0.0,
+        "jadal": 0.0,
+        "mawiza": 25.5,
+        "dua": 0.0
+      },
+      "shift_p": 0.024
     },
     "94": {
       "id": 94,
@@ -379128,7 +380917,7 @@
       ],
       "noun_ratio": 0.36,
       "verb_ratio": 0.28,
-      "shift_verse": 3,
+      "shift_verse": 5,
       "distinctive_stems": [
         {
           "stem": "عسر",
@@ -379604,10 +381393,26 @@
         }
       ],
       "closest_surah": {
-        "id": 84,
-        "name": "الانشقاق",
-        "similarity": 0.925
-      }
+        "id": 93,
+        "name": "الضحى",
+        "similarity": 0.498,
+        "meaning_similarity": 0.996,
+        "vocab_similarity": 0.001
+      },
+      "meaning_profile": {
+        "aqida": 2.5,
+        "kawni": 15.0,
+        "thana": 1.9,
+        "qasas": 19.1,
+        "ahkam": 8.1,
+        "wad": 24.6,
+        "waid": 0.0,
+        "ahwal": 0.0,
+        "jadal": 0.0,
+        "mawiza": 27.5,
+        "dua": 1.2
+      },
+      "shift_p": 0.024
     },
     "95": {
       "id": 95,
@@ -380127,10 +381932,26 @@
         }
       ],
       "closest_surah": {
-        "id": 106,
-        "name": "قريش",
-        "similarity": 0.996
-      }
+        "id": 86,
+        "name": "الطارق",
+        "similarity": 0.478,
+        "meaning_similarity": 0.949,
+        "vocab_similarity": 0.006
+      },
+      "meaning_profile": {
+        "aqida": 20.5,
+        "kawni": 32.4,
+        "thana": 2.8,
+        "qasas": 3.1,
+        "ahkam": 0.0,
+        "wad": 10.0,
+        "waid": 10.0,
+        "ahwal": 6.9,
+        "jadal": 8.8,
+        "mawiza": 5.6,
+        "dua": 0.0
+      },
+      "shift_p": 0.004
     },
     "96": {
       "id": 96,
@@ -380161,7 +381982,7 @@
       ],
       "noun_ratio": 0.319,
       "verb_ratio": 0.361,
-      "shift_verse": 2,
+      "shift_verse": 6,
       "distinctive_stems": [
         {
           "stem": "ناصي",
@@ -381244,10 +383065,26 @@
         }
       ],
       "closest_surah": {
-        "id": 87,
-        "name": "الأعلى",
-        "similarity": 0.948
-      }
+        "id": 45,
+        "name": "الجاثية",
+        "similarity": 0.446,
+        "meaning_similarity": 0.875,
+        "vocab_similarity": 0.016
+      },
+      "meaning_profile": {
+        "aqida": 10.0,
+        "kawni": 9.5,
+        "thana": 5.8,
+        "qasas": 2.4,
+        "ahkam": 6.3,
+        "wad": 0.0,
+        "waid": 25.8,
+        "ahwal": 21.3,
+        "jadal": 12.4,
+        "mawiza": 6.6,
+        "dua": 0.0
+      },
+      "shift_p": 0.002
     },
     "97": {
       "id": 97,
@@ -381264,7 +383101,7 @@
       ],
       "noun_ratio": 0.6,
       "verb_ratio": 0.1,
-      "shift_verse": 2,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "مطلع",
@@ -381609,10 +383446,26 @@
         }
       ],
       "closest_surah": {
-        "id": 1,
-        "name": "الفاتحة",
-        "similarity": 0.953
-      }
+        "id": 57,
+        "name": "الحديد",
+        "similarity": 0.469,
+        "meaning_similarity": 0.896,
+        "vocab_similarity": 0.043
+      },
+      "meaning_profile": {
+        "aqida": 36.2,
+        "kawni": 0.0,
+        "thana": 21.4,
+        "qasas": 3.4,
+        "ahkam": 0.0,
+        "wad": 32.0,
+        "waid": 0.0,
+        "ahwal": 0.0,
+        "jadal": 0.0,
+        "mawiza": 7.0,
+        "dua": 0.0
+      },
+      "shift_p": 0.4591
     },
     "98": {
       "id": 98,
@@ -381632,7 +383485,7 @@
       ],
       "noun_ratio": 0.441,
       "verb_ratio": 0.194,
-      "shift_verse": 2,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "قيم",
@@ -382170,10 +384023,26 @@
         }
       ],
       "closest_surah": {
-        "id": 97,
-        "name": "القدر",
-        "similarity": 0.793
-      }
+        "id": 9,
+        "name": "التوبة",
+        "similarity": 0.499,
+        "meaning_similarity": 0.807,
+        "vocab_similarity": 0.191
+      },
+      "meaning_profile": {
+        "aqida": 25.0,
+        "kawni": 0.0,
+        "thana": 0.6,
+        "qasas": 3.1,
+        "ahkam": 7.5,
+        "wad": 16.2,
+        "waid": 10.0,
+        "ahwal": 27.5,
+        "jadal": 6.9,
+        "mawiza": 3.1,
+        "dua": 0.0
+      },
+      "shift_p": 0.2275
     },
     "99": {
       "id": 99,
@@ -382193,7 +384062,7 @@
       ],
       "noun_ratio": 0.545,
       "verb_ratio": 0.242,
-      "shift_verse": 7,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "مثقال",
@@ -382701,10 +384570,26 @@
         }
       ],
       "closest_surah": {
-        "id": 106,
-        "name": "قريش",
-        "similarity": 0.923
-      }
+        "id": 82,
+        "name": "الانفطار",
+        "similarity": 0.488,
+        "meaning_similarity": 0.958,
+        "vocab_similarity": 0.017
+      },
+      "meaning_profile": {
+        "aqida": 53.8,
+        "kawni": 0.0,
+        "thana": 0.0,
+        "qasas": 0.0,
+        "ahkam": 0.0,
+        "wad": 5.6,
+        "waid": 29.4,
+        "ahwal": 2.5,
+        "jadal": 0.0,
+        "mawiza": 8.8,
+        "dua": 0.0
+      },
+      "shift_p": 0.0659
     },
     "100": {
       "id": 100,
@@ -382727,7 +384612,7 @@
       ],
       "noun_ratio": 0.5,
       "verb_ratio": 0.132,
-      "shift_verse": 2,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "ضبح",
@@ -383367,10 +385252,26 @@
         }
       ],
       "closest_surah": {
-        "id": 85,
-        "name": "البروج",
-        "similarity": 0.978
-      }
+        "id": 107,
+        "name": "الماعون",
+        "similarity": 0.426,
+        "meaning_similarity": 0.853,
+        "vocab_similarity": 0.0
+      },
+      "meaning_profile": {
+        "aqida": 11.8,
+        "kawni": 13.6,
+        "thana": 0.0,
+        "qasas": 20.9,
+        "ahkam": 0.0,
+        "wad": 0.0,
+        "waid": 12.7,
+        "ahwal": 30.9,
+        "jadal": 0.0,
+        "mawiza": 10.0,
+        "dua": 0.0
+      },
+      "shift_p": 0.1138
     },
     "101": {
       "id": 101,
@@ -383393,7 +385294,7 @@
       ],
       "noun_ratio": 0.472,
       "verb_ratio": 0.167,
-      "shift_verse": 6,
+      "shift_verse": 8,
       "distinctive_stems": [
         {
           "stem": "قارع",
@@ -384022,10 +385923,26 @@
         }
       ],
       "closest_surah": {
-        "id": 113,
-        "name": "الفلق",
-        "similarity": 0.927
-      }
+        "id": 69,
+        "name": "الحاقة",
+        "similarity": 0.505,
+        "meaning_similarity": 0.888,
+        "vocab_similarity": 0.122
+      },
+      "meaning_profile": {
+        "aqida": 31.4,
+        "kawni": 0.0,
+        "thana": 0.0,
+        "qasas": 0.0,
+        "ahkam": 0.0,
+        "wad": 12.7,
+        "waid": 48.6,
+        "ahwal": 7.3,
+        "jadal": 0.0,
+        "mawiza": 0.0,
+        "dua": 0.0
+      },
+      "shift_p": 0.0499
     },
     "102": {
       "id": 102,
@@ -384045,7 +385962,7 @@
       ],
       "noun_ratio": 0.346,
       "verb_ratio": 0.231,
-      "shift_verse": 2,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "يقين",
@@ -384514,10 +386431,26 @@
         }
       ],
       "closest_surah": {
-        "id": 82,
-        "name": "الانفطار",
-        "similarity": 0.93
-      }
+        "id": 104,
+        "name": "الهمزة",
+        "similarity": 0.464,
+        "meaning_similarity": 0.928,
+        "vocab_similarity": 0.0
+      },
+      "meaning_profile": {
+        "aqida": 10.6,
+        "kawni": 0.0,
+        "thana": 0.0,
+        "qasas": 0.0,
+        "ahkam": 0.0,
+        "wad": 0.0,
+        "waid": 63.1,
+        "ahwal": 8.1,
+        "jadal": 0.0,
+        "mawiza": 18.1,
+        "dua": 0.0
+      },
+      "shift_p": 0.0539
     },
     "103": {
       "id": 103,
@@ -384532,7 +386465,7 @@
       ],
       "noun_ratio": 0.429,
       "verb_ratio": 0.286,
-      "shift_verse": 2,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "تواص",
@@ -384748,10 +386681,26 @@
         }
       ],
       "closest_surah": {
-        "id": 108,
-        "name": "الكوثر",
-        "similarity": 0.987
-      }
+        "id": 90,
+        "name": "البلد",
+        "similarity": 0.628,
+        "meaning_similarity": 0.947,
+        "vocab_similarity": 0.309
+      },
+      "meaning_profile": {
+        "aqida": 1.7,
+        "kawni": 10.0,
+        "thana": 0.0,
+        "qasas": 0.0,
+        "ahkam": 3.3,
+        "wad": 6.7,
+        "waid": 18.3,
+        "ahwal": 26.7,
+        "jadal": 0.0,
+        "mawiza": 33.3,
+        "dua": 0.0
+      },
+      "shift_p": null
     },
     "104": {
       "id": 104,
@@ -384772,7 +386721,7 @@
       ],
       "noun_ratio": 0.455,
       "verb_ratio": 0.212,
-      "shift_verse": 2,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "حطم",
@@ -385313,10 +387262,26 @@
         }
       ],
       "closest_surah": {
-        "id": 90,
-        "name": "البلد",
-        "similarity": 0.929
-      }
+        "id": 111,
+        "name": "المسد",
+        "similarity": 0.513,
+        "meaning_similarity": 0.993,
+        "vocab_similarity": 0.033
+      },
+      "meaning_profile": {
+        "aqida": 0.0,
+        "kawni": 0.0,
+        "thana": 0.0,
+        "qasas": 0.0,
+        "ahkam": 0.0,
+        "wad": 0.0,
+        "waid": 76.7,
+        "ahwal": 19.4,
+        "jadal": 0.0,
+        "mawiza": 3.9,
+        "dua": 0.0
+      },
+      "shift_p": 0.0898
     },
     "105": {
       "id": 105,
@@ -385665,10 +387630,26 @@
         }
       ],
       "closest_surah": {
-        "id": 113,
-        "name": "الفلق",
-        "similarity": 0.932
-      }
+        "id": 12,
+        "name": "يوسف",
+        "similarity": 0.51,
+        "meaning_similarity": 0.99,
+        "vocab_similarity": 0.03
+      },
+      "meaning_profile": {
+        "aqida": 2.0,
+        "kawni": 0.0,
+        "thana": 0.0,
+        "qasas": 88.0,
+        "ahkam": 0.0,
+        "wad": 0.0,
+        "waid": 8.0,
+        "ahwal": 0.0,
+        "jadal": 0.0,
+        "mawiza": 2.0,
+        "dua": 0.0
+      },
+      "shift_p": 0.509
     },
     "106": {
       "id": 106,
@@ -385684,7 +387665,7 @@
       ],
       "noun_ratio": 0.588,
       "verb_ratio": 0.176,
-      "shift_verse": 3,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "إيلاف",
@@ -385965,10 +387946,26 @@
         }
       ],
       "closest_surah": {
-        "id": 95,
-        "name": "التين",
-        "similarity": 0.996
-      }
+        "id": 80,
+        "name": "عبس",
+        "similarity": 0.469,
+        "meaning_similarity": 0.939,
+        "vocab_similarity": 0.0
+      },
+      "meaning_profile": {
+        "aqida": 12.5,
+        "kawni": 35.0,
+        "thana": 0.0,
+        "qasas": 12.5,
+        "ahkam": 10.0,
+        "wad": 0.0,
+        "waid": 0.0,
+        "ahwal": 10.0,
+        "jadal": 3.8,
+        "mawiza": 16.2,
+        "dua": 0.0
+      },
+      "shift_p": null
     },
     "107": {
       "id": 107,
@@ -385987,7 +387984,7 @@
       ],
       "noun_ratio": 0.36,
       "verb_ratio": 0.24,
-      "shift_verse": 4,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "ماعون",
@@ -386411,10 +388408,26 @@
         }
       ],
       "closest_surah": {
-        "id": 82,
-        "name": "الانفطار",
-        "similarity": 0.901
-      }
+        "id": 70,
+        "name": "المعارج",
+        "similarity": 0.498,
+        "meaning_similarity": 0.937,
+        "vocab_similarity": 0.059
+      },
+      "meaning_profile": {
+        "aqida": 3.6,
+        "kawni": 0.0,
+        "thana": 0.0,
+        "qasas": 0.0,
+        "ahkam": 2.9,
+        "wad": 0.0,
+        "waid": 20.0,
+        "ahwal": 64.3,
+        "jadal": 0.0,
+        "mawiza": 9.3,
+        "dua": 0.0
+      },
+      "shift_p": 0.5848
     },
     "108": {
       "id": 108,
@@ -386429,7 +388442,7 @@
       ],
       "noun_ratio": 0.4,
       "verb_ratio": 0.3,
-      "shift_verse": 2,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "كوثر",
@@ -386640,10 +388653,26 @@
         }
       ],
       "closest_surah": {
-        "id": 103,
-        "name": "العصر",
-        "similarity": 0.987
-      }
+        "id": 65,
+        "name": "الطلاق",
+        "similarity": 0.45,
+        "meaning_similarity": 0.9,
+        "vocab_similarity": 0.0
+      },
+      "meaning_profile": {
+        "aqida": 3.3,
+        "kawni": 8.3,
+        "thana": 0.0,
+        "qasas": 0.0,
+        "ahkam": 28.3,
+        "wad": 26.7,
+        "waid": 13.3,
+        "ahwal": 13.3,
+        "jadal": 5.0,
+        "mawiza": 1.7,
+        "dua": 0.0
+      },
+      "shift_p": null
     },
     "109": {
       "id": 109,
@@ -386661,7 +388690,7 @@
       ],
       "noun_ratio": 0.24,
       "verb_ratio": 0.24,
-      "shift_verse": 2,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "عابد",
@@ -387003,10 +389032,26 @@
         }
       ],
       "closest_surah": {
-        "id": 102,
-        "name": "التكاثر",
-        "similarity": 0.741
-      }
+        "id": 43,
+        "name": "الزخرف",
+        "similarity": 0.506,
+        "meaning_similarity": 0.924,
+        "vocab_similarity": 0.088
+      },
+      "meaning_profile": {
+        "aqida": 45.0,
+        "kawni": 0.0,
+        "thana": 0.0,
+        "qasas": 0.0,
+        "ahkam": 0.0,
+        "wad": 0.0,
+        "waid": 0.0,
+        "ahwal": 10.8,
+        "jadal": 44.2,
+        "mawiza": 0.0,
+        "dua": 0.0
+      },
+      "shift_p": 0.9002
     },
     "110": {
       "id": 110,
@@ -387021,7 +389066,7 @@
       ],
       "noun_ratio": 0.526,
       "verb_ratio": 0.316,
-      "shift_verse": 2,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "أفواج",
@@ -387253,10 +389298,26 @@
         }
       ],
       "closest_surah": {
-        "id": 103,
-        "name": "العصر",
-        "similarity": 0.898
-      }
+        "id": 48,
+        "name": "الفتح",
+        "similarity": 0.459,
+        "meaning_similarity": 0.827,
+        "vocab_similarity": 0.092
+      },
+      "meaning_profile": {
+        "aqida": 1.7,
+        "kawni": 0.0,
+        "thana": 15.0,
+        "qasas": 28.3,
+        "ahkam": 10.0,
+        "wad": 28.3,
+        "waid": 0.0,
+        "ahwal": 13.3,
+        "jadal": 0.0,
+        "mawiza": 1.7,
+        "dua": 1.7
+      },
+      "shift_p": null
     },
     "111": {
       "id": 111,
@@ -387619,10 +389680,26 @@
         }
       ],
       "closest_surah": {
-        "id": 95,
-        "name": "التين",
-        "similarity": 0.966
-      }
+        "id": 104,
+        "name": "الهمزة",
+        "similarity": 0.513,
+        "meaning_similarity": 0.993,
+        "vocab_similarity": 0.033
+      },
+      "meaning_profile": {
+        "aqida": 0.0,
+        "kawni": 0.0,
+        "thana": 0.0,
+        "qasas": 10.0,
+        "ahkam": 0.0,
+        "wad": 0.0,
+        "waid": 74.0,
+        "ahwal": 14.0,
+        "jadal": 0.0,
+        "mawiza": 2.0,
+        "dua": 0.0
+      },
+      "shift_p": 0.2575
     },
     "112": {
       "id": 112,
@@ -387878,10 +389955,26 @@
         }
       ],
       "closest_surah": {
-        "id": 110,
-        "name": "النصر",
-        "similarity": 0.756
-      }
+        "id": 72,
+        "name": "الجن",
+        "similarity": 0.496,
+        "meaning_similarity": 0.896,
+        "vocab_similarity": 0.096
+      },
+      "meaning_profile": {
+        "aqida": 92.5,
+        "kawni": 0.0,
+        "thana": 7.5,
+        "qasas": 0.0,
+        "ahkam": 0.0,
+        "wad": 0.0,
+        "waid": 0.0,
+        "ahwal": 0.0,
+        "jadal": 0.0,
+        "mawiza": 0.0,
+        "dua": 0.0
+      },
+      "shift_p": null
     },
     "113": {
       "id": 113,
@@ -388238,10 +390331,26 @@
         }
       ],
       "closest_surah": {
-        "id": 105,
-        "name": "الفيل",
-        "similarity": 0.932
-      }
+        "id": 114,
+        "name": "الناس",
+        "similarity": 0.552,
+        "meaning_similarity": 0.93,
+        "vocab_similarity": 0.174
+      },
+      "meaning_profile": {
+        "aqida": 4.0,
+        "kawni": 0.0,
+        "thana": 0.0,
+        "qasas": 0.0,
+        "ahkam": 0.0,
+        "wad": 0.0,
+        "waid": 0.0,
+        "ahwal": 2.0,
+        "jadal": 0.0,
+        "mawiza": 0.0,
+        "dua": 94.0
+      },
+      "shift_p": 0.4511
     },
     "114": {
       "id": 114,
@@ -388259,7 +390368,7 @@
       ],
       "noun_ratio": 0.65,
       "verb_ratio": 0.15,
-      "shift_verse": 2,
+      "shift_verse": null,
       "distinctive_stems": [
         {
           "stem": "وسواس",
@@ -388644,10 +390753,26 @@
         }
       ],
       "closest_surah": {
-        "id": 1,
-        "name": "الفاتحة",
-        "similarity": 0.995
-      }
+        "id": 113,
+        "name": "الفلق",
+        "similarity": 0.552,
+        "meaning_similarity": 0.93,
+        "vocab_similarity": 0.174
+      },
+      "meaning_profile": {
+        "aqida": 39.2,
+        "kawni": 0.0,
+        "thana": 5.0,
+        "qasas": 0.0,
+        "ahkam": 0.0,
+        "wad": 0.0,
+        "waid": 0.0,
+        "ahwal": 6.7,
+        "jadal": 0.0,
+        "mawiza": 4.2,
+        "dua": 45.0
+      },
+      "shift_p": 0.6387
     }
   },
   "macro_edges": [
@@ -388655,679 +390780,679 @@
       "source": "fp_s_1",
       "target": "fp_s_2",
       "type": "sequence",
-      "weight": -0.453
+      "weight": 0.213
     },
     {
       "source": "fp_s_2",
       "target": "fp_s_3",
       "type": "sequence",
-      "weight": 0.989
+      "weight": 0.612
     },
     {
       "source": "fp_s_3",
       "target": "fp_s_4",
       "type": "sequence",
-      "weight": 0.976
+      "weight": 0.505
     },
     {
       "source": "fp_s_4",
       "target": "fp_s_5",
       "type": "sequence",
-      "weight": 0.943
+      "weight": 0.672
     },
     {
       "source": "fp_s_5",
       "target": "fp_s_6",
       "type": "sequence",
-      "weight": 0.917
+      "weight": 0.461
     },
     {
       "source": "fp_s_6",
       "target": "fp_s_7",
       "type": "sequence",
-      "weight": 0.968
+      "weight": 0.472
     },
     {
       "source": "fp_s_7",
       "target": "fp_s_8",
       "type": "sequence",
-      "weight": 0.748
+      "weight": 0.418
     },
     {
       "source": "fp_s_8",
       "target": "fp_s_9",
       "type": "sequence",
-      "weight": 0.907
+      "weight": 0.57
     },
     {
       "source": "fp_s_9",
       "target": "fp_s_10",
       "type": "sequence",
-      "weight": 0.925
+      "weight": 0.328
     },
     {
       "source": "fp_s_10",
       "target": "fp_s_11",
       "type": "sequence",
-      "weight": 0.962
+      "weight": 0.512
     },
     {
       "source": "fp_s_11",
       "target": "fp_s_12",
       "type": "sequence",
-      "weight": 0.957
+      "weight": 0.532
     },
     {
       "source": "fp_s_12",
       "target": "fp_s_13",
       "type": "sequence",
-      "weight": 0.534
+      "weight": 0.179
     },
     {
       "source": "fp_s_13",
       "target": "fp_s_14",
       "type": "sequence",
-      "weight": 0.934
+      "weight": 0.249
     },
     {
       "source": "fp_s_14",
       "target": "fp_s_15",
       "type": "sequence",
-      "weight": -0.059
+      "weight": 0.313
     },
     {
       "source": "fp_s_15",
       "target": "fp_s_16",
       "type": "sequence",
-      "weight": 0.636
+      "weight": 0.246
     },
     {
       "source": "fp_s_16",
       "target": "fp_s_17",
       "type": "sequence",
-      "weight": 0.938
+      "weight": 0.43
     },
     {
       "source": "fp_s_17",
       "target": "fp_s_18",
       "type": "sequence",
-      "weight": 0.984
+      "weight": 0.347
     },
     {
       "source": "fp_s_18",
       "target": "fp_s_19",
       "type": "sequence",
-      "weight": 0.881
+      "weight": 0.548
     },
     {
       "source": "fp_s_19",
       "target": "fp_s_20",
       "type": "sequence",
-      "weight": 0.853
+      "weight": 0.559
     },
     {
       "source": "fp_s_20",
       "target": "fp_s_21",
       "type": "sequence",
-      "weight": 0.942
+      "weight": 0.486
     },
     {
       "source": "fp_s_21",
       "target": "fp_s_22",
       "type": "sequence",
-      "weight": 0.46
+      "weight": 0.29
     },
     {
       "source": "fp_s_22",
       "target": "fp_s_23",
       "type": "sequence",
-      "weight": 0.384
+      "weight": 0.317
     },
     {
       "source": "fp_s_23",
       "target": "fp_s_24",
       "type": "sequence",
-      "weight": 0.17
+      "weight": 0.233
     },
     {
       "source": "fp_s_24",
       "target": "fp_s_25",
       "type": "sequence",
-      "weight": 0.205
+      "weight": 0.197
     },
     {
       "source": "fp_s_25",
       "target": "fp_s_26",
       "type": "sequence",
-      "weight": 0.614
+      "weight": 0.29
     },
     {
       "source": "fp_s_26",
       "target": "fp_s_27",
       "type": "sequence",
-      "weight": 0.694
+      "weight": 0.603
     },
     {
       "source": "fp_s_27",
       "target": "fp_s_28",
       "type": "sequence",
-      "weight": 0.952
+      "weight": 0.63
     },
     {
       "source": "fp_s_28",
       "target": "fp_s_29",
       "type": "sequence",
-      "weight": 0.979
+      "weight": 0.529
     },
     {
       "source": "fp_s_29",
       "target": "fp_s_30",
       "type": "sequence",
-      "weight": 0.937
+      "weight": 0.316
     },
     {
       "source": "fp_s_30",
       "target": "fp_s_31",
       "type": "sequence",
-      "weight": 0.317
+      "weight": 0.427
     },
     {
       "source": "fp_s_31",
       "target": "fp_s_32",
       "type": "sequence",
-      "weight": -0.144
+      "weight": 0.291
     },
     {
       "source": "fp_s_32",
       "target": "fp_s_33",
       "type": "sequence",
-      "weight": 0.092
+      "weight": 0.094
     },
     {
       "source": "fp_s_33",
       "target": "fp_s_34",
       "type": "sequence",
-      "weight": 0.751
+      "weight": 0.18
     },
     {
       "source": "fp_s_34",
       "target": "fp_s_35",
       "type": "sequence",
-      "weight": 0.62
+      "weight": 0.343
     },
     {
       "source": "fp_s_35",
       "target": "fp_s_36",
       "type": "sequence",
-      "weight": -0.177
+      "weight": 0.396
     },
     {
       "source": "fp_s_36",
       "target": "fp_s_37",
       "type": "sequence",
-      "weight": 0.501
+      "weight": 0.367
     },
     {
       "source": "fp_s_37",
       "target": "fp_s_38",
       "type": "sequence",
-      "weight": 0.75
+      "weight": 0.535
     },
     {
       "source": "fp_s_38",
       "target": "fp_s_39",
       "type": "sequence",
-      "weight": 0.221
+      "weight": 0.207
     },
     {
       "source": "fp_s_39",
       "target": "fp_s_40",
       "type": "sequence",
-      "weight": 0.96
+      "weight": 0.399
     },
     {
       "source": "fp_s_40",
       "target": "fp_s_41",
       "type": "sequence",
-      "weight": 0.808
+      "weight": 0.392
     },
     {
       "source": "fp_s_41",
       "target": "fp_s_42",
       "type": "sequence",
-      "weight": 0.858
+      "weight": 0.367
     },
     {
       "source": "fp_s_42",
       "target": "fp_s_43",
       "type": "sequence",
-      "weight": 0.415
+      "weight": 0.295
     },
     {
       "source": "fp_s_43",
       "target": "fp_s_44",
       "type": "sequence",
-      "weight": -0.08
+      "weight": 0.346
     },
     {
       "source": "fp_s_44",
       "target": "fp_s_45",
       "type": "sequence",
-      "weight": -0.242
+      "weight": 0.269
     },
     {
       "source": "fp_s_45",
       "target": "fp_s_46",
       "type": "sequence",
-      "weight": 0.742
+      "weight": 0.373
     },
     {
       "source": "fp_s_46",
       "target": "fp_s_47",
       "type": "sequence",
-      "weight": 0.893
+      "weight": 0.276
     },
     {
       "source": "fp_s_47",
       "target": "fp_s_48",
       "type": "sequence",
-      "weight": 0.44
+      "weight": 0.382
     },
     {
       "source": "fp_s_48",
       "target": "fp_s_49",
       "type": "sequence",
-      "weight": 0.783
+      "weight": 0.257
     },
     {
       "source": "fp_s_49",
       "target": "fp_s_50",
       "type": "sequence",
-      "weight": -0.214
+      "weight": 0.14
     },
     {
       "source": "fp_s_50",
       "target": "fp_s_51",
       "type": "sequence",
-      "weight": 0.639
+      "weight": 0.289
     },
     {
       "source": "fp_s_51",
       "target": "fp_s_52",
       "type": "sequence",
-      "weight": 0.903
+      "weight": 0.195
     },
     {
       "source": "fp_s_52",
       "target": "fp_s_53",
       "type": "sequence",
-      "weight": 0.762
+      "weight": 0.379
     },
     {
       "source": "fp_s_53",
       "target": "fp_s_54",
       "type": "sequence",
-      "weight": -0.27
+      "weight": 0.238
     },
     {
       "source": "fp_s_54",
       "target": "fp_s_55",
       "type": "sequence",
-      "weight": 0.887
+      "weight": 0.164
     },
     {
       "source": "fp_s_55",
       "target": "fp_s_56",
       "type": "sequence",
-      "weight": 0.856
+      "weight": 0.386
     },
     {
       "source": "fp_s_56",
       "target": "fp_s_57",
       "type": "sequence",
-      "weight": -0.123
+      "weight": 0.334
     },
     {
       "source": "fp_s_57",
       "target": "fp_s_58",
       "type": "sequence",
-      "weight": 0.805
+      "weight": 0.263
     },
     {
       "source": "fp_s_58",
       "target": "fp_s_59",
       "type": "sequence",
-      "weight": 0.841
+      "weight": 0.413
     },
     {
       "source": "fp_s_59",
       "target": "fp_s_60",
       "type": "sequence",
-      "weight": 0.57
+      "weight": 0.382
     },
     {
       "source": "fp_s_60",
       "target": "fp_s_61",
       "type": "sequence",
-      "weight": 0.402
+      "weight": 0.36
     },
     {
       "source": "fp_s_61",
       "target": "fp_s_62",
       "type": "sequence",
-      "weight": 0.827
+      "weight": 0.333
     },
     {
       "source": "fp_s_62",
       "target": "fp_s_63",
       "type": "sequence",
-      "weight": 0.382
+      "weight": 0.244
     },
     {
       "source": "fp_s_63",
       "target": "fp_s_64",
       "type": "sequence",
-      "weight": -0.093
+      "weight": 0.239
     },
     {
       "source": "fp_s_64",
       "target": "fp_s_65",
       "type": "sequence",
-      "weight": 0.566
+      "weight": 0.37
     },
     {
       "source": "fp_s_65",
       "target": "fp_s_66",
       "type": "sequence",
-      "weight": 0.962
+      "weight": 0.457
     },
     {
       "source": "fp_s_66",
       "target": "fp_s_67",
       "type": "sequence",
-      "weight": 0.075
+      "weight": 0.122
     },
     {
       "source": "fp_s_67",
       "target": "fp_s_68",
       "type": "sequence",
-      "weight": 0.543
+      "weight": 0.332
     },
     {
       "source": "fp_s_68",
       "target": "fp_s_69",
       "type": "sequence",
-      "weight": 0.422
+      "weight": 0.303
     },
     {
       "source": "fp_s_69",
       "target": "fp_s_70",
       "type": "sequence",
-      "weight": 0.962
+      "weight": 0.366
     },
     {
       "source": "fp_s_70",
       "target": "fp_s_71",
       "type": "sequence",
-      "weight": -0.037
+      "weight": 0.157
     },
     {
       "source": "fp_s_71",
       "target": "fp_s_72",
       "type": "sequence",
-      "weight": 0.44
+      "weight": 0.218
     },
     {
       "source": "fp_s_72",
       "target": "fp_s_73",
       "type": "sequence",
-      "weight": -0.562
+      "weight": 0.16
     },
     {
       "source": "fp_s_73",
       "target": "fp_s_74",
       "type": "sequence",
-      "weight": -0.449
+      "weight": 0.318
     },
     {
       "source": "fp_s_74",
       "target": "fp_s_75",
       "type": "sequence",
-      "weight": 0.825
+      "weight": 0.347
     },
     {
       "source": "fp_s_75",
       "target": "fp_s_76",
       "type": "sequence",
-      "weight": 0.52
+      "weight": 0.194
     },
     {
       "source": "fp_s_76",
       "target": "fp_s_77",
       "type": "sequence",
-      "weight": 0.784
+      "weight": 0.229
     },
     {
       "source": "fp_s_77",
       "target": "fp_s_78",
       "type": "sequence",
-      "weight": 0.849
+      "weight": 0.434
     },
     {
       "source": "fp_s_78",
       "target": "fp_s_79",
       "type": "sequence",
-      "weight": 0.78
+      "weight": 0.359
     },
     {
       "source": "fp_s_79",
       "target": "fp_s_80",
       "type": "sequence",
-      "weight": 0.915
+      "weight": 0.316
     },
     {
       "source": "fp_s_80",
       "target": "fp_s_81",
       "type": "sequence",
-      "weight": 0.724
+      "weight": 0.303
     },
     {
       "source": "fp_s_81",
       "target": "fp_s_82",
       "type": "sequence",
-      "weight": 0.793
+      "weight": 0.506
     },
     {
       "source": "fp_s_82",
       "target": "fp_s_83",
       "type": "sequence",
-      "weight": 0.596
+      "weight": 0.303
     },
     {
       "source": "fp_s_83",
       "target": "fp_s_84",
       "type": "sequence",
-      "weight": 0.685
+      "weight": 0.398
     },
     {
       "source": "fp_s_84",
       "target": "fp_s_85",
       "type": "sequence",
-      "weight": -0.364
+      "weight": 0.231
     },
     {
       "source": "fp_s_85",
       "target": "fp_s_86",
       "type": "sequence",
-      "weight": 0.942
+      "weight": 0.303
     },
     {
       "source": "fp_s_86",
       "target": "fp_s_87",
       "type": "sequence",
-      "weight": -0.389
+      "weight": 0.301
     },
     {
       "source": "fp_s_87",
       "target": "fp_s_88",
       "type": "sequence",
-      "weight": -0.093
+      "weight": 0.326
     },
     {
       "source": "fp_s_88",
       "target": "fp_s_89",
       "type": "sequence",
-      "weight": 0.88
+      "weight": 0.409
     },
     {
       "source": "fp_s_89",
       "target": "fp_s_90",
       "type": "sequence",
-      "weight": 0.862
+      "weight": 0.328
     },
     {
       "source": "fp_s_90",
       "target": "fp_s_91",
       "type": "sequence",
-      "weight": 0.062
+      "weight": 0.339
     },
     {
       "source": "fp_s_91",
       "target": "fp_s_92",
       "type": "sequence",
-      "weight": 0.884
+      "weight": 0.286
     },
     {
       "source": "fp_s_92",
       "target": "fp_s_93",
       "type": "sequence",
-      "weight": 0.978
+      "weight": 0.243
     },
     {
       "source": "fp_s_93",
       "target": "fp_s_94",
       "type": "sequence",
-      "weight": 0.853
+      "weight": 0.498
     },
     {
       "source": "fp_s_94",
       "target": "fp_s_95",
       "type": "sequence",
-      "weight": 0.347
+      "weight": 0.301
     },
     {
       "source": "fp_s_95",
       "target": "fp_s_96",
       "type": "sequence",
-      "weight": -0.414
+      "weight": 0.283
     },
     {
       "source": "fp_s_96",
       "target": "fp_s_97",
       "type": "sequence",
-      "weight": -0.748
+      "weight": 0.206
     },
     {
       "source": "fp_s_97",
       "target": "fp_s_98",
       "type": "sequence",
-      "weight": 0.793
+      "weight": 0.281
     },
     {
       "source": "fp_s_98",
       "target": "fp_s_99",
       "type": "sequence",
-      "weight": 0.398
+      "weight": 0.281
     },
     {
       "source": "fp_s_99",
       "target": "fp_s_100",
       "type": "sequence",
-      "weight": 0.418
+      "weight": 0.194
     },
     {
       "source": "fp_s_100",
       "target": "fp_s_101",
       "type": "sequence",
-      "weight": 0.768
+      "weight": 0.182
     },
     {
       "source": "fp_s_101",
       "target": "fp_s_102",
       "type": "sequence",
-      "weight": 0.418
+      "weight": 0.399
     },
     {
       "source": "fp_s_102",
       "target": "fp_s_103",
       "type": "sequence",
-      "weight": 0.398
+      "weight": 0.351
     },
     {
       "source": "fp_s_103",
       "target": "fp_s_104",
       "type": "sequence",
-      "weight": 0.547
+      "weight": 0.275
     },
     {
       "source": "fp_s_104",
       "target": "fp_s_105",
       "type": "sequence",
-      "weight": 0.821
+      "weight": 0.232
     },
     {
       "source": "fp_s_105",
       "target": "fp_s_106",
       "type": "sequence",
-      "weight": 0.911
+      "weight": 0.245
     },
     {
       "source": "fp_s_106",
       "target": "fp_s_107",
       "type": "sequence",
-      "weight": 0.599
+      "weight": 0.215
     },
     {
       "source": "fp_s_107",
       "target": "fp_s_108",
       "type": "sequence",
-      "weight": 0.888
+      "weight": 0.231
     },
     {
       "source": "fp_s_108",
       "target": "fp_s_109",
       "type": "sequence",
-      "weight": 0.022
+      "weight": 0.203
     },
     {
       "source": "fp_s_109",
       "target": "fp_s_110",
       "type": "sequence",
-      "weight": -0.225
+      "weight": 0.19
     },
     {
       "source": "fp_s_110",
       "target": "fp_s_111",
       "type": "sequence",
-      "weight": 0.763
+      "weight": 0.184
     },
     {
       "source": "fp_s_111",
       "target": "fp_s_112",
       "type": "sequence",
-      "weight": 0.368
+      "weight": 0.179
     },
     {
       "source": "fp_s_112",
       "target": "fp_s_113",
       "type": "sequence",
-      "weight": 0.71
+      "weight": 0.249
     },
     {
       "source": "fp_s_113",
       "target": "fp_s_114",
       "type": "sequence",
-      "weight": 0.568
+      "weight": 0.552
     }
   ]
 }
