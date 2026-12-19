@@ -5,3 +5,5 @@ __pycache__/
 .vscode/
 data/modern_concepts_cache/
 data/modern_concepts_deep/
+data/verse_meaning_cache/
+data/verse_meaning_batch.json

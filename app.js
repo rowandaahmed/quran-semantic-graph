@@ -205,11 +205,36 @@ Object.assign(I18N.ar, {
   catNominal: "ثناء وتقرير",
   catVerbal: "حركة وسرد",
   catDirective: "دعاء / أمر / تشريع",
-  catWarning: "نفي / شرط / إنذار",
+  catWarning: "إنذار ووعيد",
   legendThickness: "سماكة الخط = كثافة المصطلحات المعجمية",
   fpLocked: "مُثبّت بالنقر",
   fpLength: "الطول",
   fpContent: "المحتوى",
+  meaningTitle: "التصنيف حسب المعنى",
+  meaningNote: "حسب الآية وسياقها والتفسير الميسر",
+  grammarTitle: "التركيب اللغوي",
+  tafsirTitle: "التفسير الميسر",
+  tafsirSource: "مجمع الملك فهد لطباعة المصحف الشريف، عن Tanzil.net",
+  whyTitle: "لماذا هذا اللون؟",
+  whyRule: {
+    directive: "أعلى نسبة في الآية لأفعال الأمر والدعاء",
+    warning: "أعلى نسبة في الآية لكلمات الإنذار والوعيد",
+    verbal: "أعلى نسبة في الآية للأفعال الماضية والمضارعة",
+    nominal: "أعلى نسبة في الآية للأسماء والصفات",
+    empty: "ليس فيها كلمات مصنّفة (مثل الحروف المقطّعة)، فأخذت اللون الأخضر تلقائياً"
+  },
+  whyPriority: "اللون = الصنف الأعلى نسبة. وزن الكلمة: اسم 1، فعل 2، أمر أو إنذار 3",
+  evImperatives: "أمر/دعاء",
+  evWarn: "إنذار ووعيد",
+  evVerbs: "أفعال",
+  evNouns: "أسماء وصفات",
+  mixTitle: "تركيبة الآية",
+  mixNote: "حصة كل صنف من كلمات الآية بعد الوزن",
+  mixEmpty: "لا توجد كلمات مصنّفة",
+  thickTitle: "السماكة",
+  thickVal: (p) => `${p}% من أكثف آية في السورة`,
+  thickWhy: "تقيس ندرة كلمات الآية في باقي القرآن. أبرز الكلمات:",
+  thickEmpty: "لا توجد كلمات معجمية، فالخط بأقل سماكة",
   fpVerseTitle: (name, v) => `${name} — الآية ${v}`,
   fpVerseLen: (c, w) => `${c} حرفاً (${w} كلمات)`,
   fpSurahLen: (n, c) => `${n} آية | ${c} حرفاً`,
@@ -287,11 +312,36 @@ Object.assign(I18N.en, {
   catNominal: "Praise & assertion",
   catVerbal: "Action & narrative",
   catDirective: "Prayer / command / law",
-  catWarning: "Negation / condition / warning",
+  catWarning: "Warning & threat",
   legendThickness: "Line thickness = lexical term density",
   fpLocked: "Pinned",
   fpLength: "Length",
   fpContent: "Content",
+  meaningTitle: "Meaning-based classification",
+  meaningNote: "From the verse, its context and al-Tafsir al-Muyassar",
+  grammarTitle: "Grammatical make-up",
+  tafsirTitle: "al-Tafsir al-Muyassar (Arabic)",
+  tafsirSource: "King Fahd Glorious Quran Printing Complex, via Tanzil.net",
+  whyTitle: "Why this colour?",
+  whyRule: {
+    directive: "Commands and prayers have the largest share",
+    warning: "Words of warning and threat have the largest share",
+    verbal: "Past and present verbs have the largest share",
+    nominal: "Nouns and adjectives have the largest share",
+    empty: "It has no tagged words (e.g. the opening letters), so it is green by default"
+  },
+  whyPriority: "Colour = largest share. Word weights: noun 1, verb 2, command or warning 3",
+  evImperatives: "Command/prayer",
+  evWarn: "Warning & threat",
+  evVerbs: "Verbs",
+  evNouns: "Nouns & adjectives",
+  mixTitle: "Verse make-up",
+  mixNote: "Weighted share of the verse's words per category",
+  mixEmpty: "No tagged words",
+  thickTitle: "Thickness",
+  thickVal: (p) => `${p}% of the densest verse in the Surah`,
+  thickWhy: "Measures how rare the verse's words are in the rest of the Quran. Top words:",
+  thickEmpty: "No lexical words, so the line is thinnest",
   fpVerseTitle: (name, v) => `${name} — Verse ${v}`,
   fpVerseLen: (c, w) => `${c} letters (${w} words)`,
   fpSurahLen: (n, c) => `${n} verses | ${c} letters`,
@@ -369,11 +419,36 @@ Object.assign(I18N.tr, {
   catNominal: "Övgü ve tespit",
   catVerbal: "Eylem ve anlatı",
   catDirective: "Dua / emir / hüküm",
-  catWarning: "Olumsuzluk / şart / uyarı",
+  catWarning: "Uyarı ve tehdit",
   legendThickness: "Çizgi kalınlığı = sözcüksel terim yoğunluğu",
   fpLocked: "Sabitlendi",
   fpLength: "Uzunluk",
   fpContent: "İçerik",
+  meaningTitle: "Anlama göre sınıflandırma",
+  meaningNote: "Ayet, bağlamı ve et-Tefsîru’l-Müyesser’e göre",
+  grammarTitle: "Dilbilgisel yapı",
+  tafsirTitle: "et-Tefsîru’l-Müyesser (Arapça)",
+  tafsirSource: "Kral Fahd Mushaf Basım Kompleksi, Tanzil.net üzerinden",
+  whyTitle: "Bu renk neden?",
+  whyRule: {
+    directive: "En büyük pay emir ve dua fiillerinde",
+    warning: "En büyük pay uyarı ve tehdit kelimelerinde",
+    verbal: "En büyük pay geçmiş ve şimdiki zaman fiillerinde",
+    nominal: "En büyük pay isim ve sıfatlarda",
+    empty: "Etiketli kelime yok (ör. mukattaa harfleri), varsayılan olarak yeşil"
+  },
+  whyPriority: "Renk = en büyük pay. Kelime ağırlığı: isim 1, fiil 2, emir veya uyarı 3",
+  evImperatives: "Emir/dua",
+  evWarn: "Uyarı ve tehdit",
+  evVerbs: "Fiiller",
+  evNouns: "İsim ve sıfatlar",
+  mixTitle: "Ayetin yapısı",
+  mixNote: "Her kategorinin ağırlıklı payı",
+  mixEmpty: "Etiketli kelime yok",
+  thickTitle: "Kalınlık",
+  thickVal: (p) => `Suredeki en yoğun ayetin %${p}'i`,
+  thickWhy: "Ayetteki kelimelerin Kur'an'ın geri kalanında ne kadar nadir olduğunu ölçer. Öne çıkanlar:",
+  thickEmpty: "Sözcüksel kelime yok, çizgi en ince",
   fpVerseTitle: (name, v) => `${name} — Ayet ${v}`,
   fpVerseLen: (c, w) => `${c} harf (${w} kelime)`,
   fpSurahLen: (n, c) => `${n} ayet | ${c} harf`,
@@ -462,6 +537,7 @@ function setLanguage(lang) {
     const key = el.getAttribute("data-i18n-title");
     if (dict[key]) el.title = dict[key];
   });
+  renderFingerprintLegend();
 
   applyViewChrome();
   if (!quranData) return;
@@ -1739,7 +1815,38 @@ const CATEGORY_COLORS = {
   nominal: "#1b4d3e",
   verbal: "#2563eb",
   directive: "#d97706",
-  warning: "#dc2626"
+  warning: "#dc2626",
+  // Meaning-based categories (build_verse_meaning.py): eleven clearly
+  // different hues, so no two categories read as the same colour.
+  aqida: "#1f7a4d",
+  kawni: "#17becf",
+  thana: "#e6b800",
+  qasas: "#1f4fbf",
+  ahkam: "#8e44ad",
+  wad: "#f28e2b",
+  waid: "#d62728",
+  ahwal: "#8c6d4f",
+  jadal: "#c2185b",
+  mawiza: "#64748b",
+  dua: "#0b1f3a"
+};
+
+const MEANING_LABELS = {
+  ar: {
+    aqida: "عقيدة وتوحيد", kawni: "آيات كونية ونعم", thana: "ثناء وتمجيد", qasas: "قصص وأخبار",
+    ahkam: "أحكام وتشريع", wad: "وعد وبشارة", waid: "وعيد وإنذار", ahwal: "أحوال الناس وأصنافهم",
+    jadal: "جدل وحجاج", mawiza: "موعظة وأمثال", dua: "دعاء ومناجاة"
+  },
+  en: {
+    aqida: "Creed & oneness of God", kawni: "Signs in creation & blessings", thana: "Praise & glorification",
+    qasas: "Stories & reports", ahkam: "Rulings & law", wad: "Promise & glad tidings", waid: "Threat & warning",
+    ahwal: "Kinds of people", jadal: "Argument & refutation", mawiza: "Exhortation & parables", dua: "Prayer & supplication"
+  },
+  tr: {
+    aqida: "İnanç ve tevhid", kawni: "Kâinattaki ayetler ve nimetler", thana: "Övgü ve yüceltme",
+    qasas: "Kıssalar ve haberler", ahkam: "Hükümler", wad: "Vaat ve müjde", waid: "Tehdit ve uyarı",
+    ahwal: "İnsanların halleri", jadal: "Tartışma ve delil", mawiza: "Öğüt ve meseller", dua: "Dua ve münacat"
+  }
 };
 
 function getCategoryLabel(category) {
@@ -1750,7 +1857,24 @@ function getCategoryLabel(category) {
     directive: dict.catDirective,
     warning: dict.catWarning
   };
-  return map[category] || category;
+  return map[category] || (MEANING_LABELS[currentLang] || MEANING_LABELS.ar)[category] || category;
+}
+
+// Legend: the meaning categories when the data has them, else the four grammatical ones.
+function renderFingerprintLegend() {
+  const box = document.getElementById("fingerprintLegend");
+  if (!box || !fingerprintData) return;
+  const cats = (fingerprintData.meaning_categories || []).map((c) => c.key);
+  if (!cats.length) return;
+  box.querySelectorAll(".fp-cat-legend").forEach((el) => el.remove());
+  box.querySelectorAll("[data-i18n^='cat']").forEach((el) => el.parentElement.style.display = "none");
+  const note = box.querySelector(".legend-thickness-note");
+  cats.forEach((k) => {
+    const span = document.createElement("span");
+    span.className = "fp-cat-legend";
+    span.innerHTML = `<i class="bar-sample" style="background:${CATEGORY_COLORS[k]};"></i> <span>${getCategoryLabel(k)}</span>`;
+    box.insertBefore(span, note);
+  });
 }
 
 async function loadFingerprintData() {
@@ -1759,6 +1883,7 @@ async function loadFingerprintData() {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   fingerprintData = await res.json();
   populateFingerprintSelect();
+  renderFingerprintLegend();
   return fingerprintData;
 }
 
@@ -1797,6 +1922,92 @@ function updateInspectorCard(it, isLocked = false) {
         <strong>${dict.fpLength}:</strong> ${it.lengthLabel} | <strong>${dict.fpContent}:</strong> ${getCategoryLabel(it.category)}
       </div>
       <div class="verse-text" style="margin-top:8px; font-size:1.08rem;">${it.text}</div>
+      ${renderVerseExplanation(it)}
+      ${it.ref ? `<div class="fp-explain"><div class="fp-ex-title">${dict.tafsirTitle}</div><div class="fp-tafsir" data-ref="${it.ref}">…</div><div class="fp-ex-note">${dict.tafsirSource}</div></div>` : ""}
+    </div>
+  `;
+  fillTafsir();
+}
+
+// Explains a verse line: why it got its colour (rule + the words that triggered
+// it), the mix of signals across all four colours, and what its thickness means.
+// al-Tafsir al-Muyassar, loaded once on first use and shown under the verse.
+let tafsirData = null;
+let tafsirLoading = null;
+function fillTafsir() {
+  const el = document.querySelector(".fp-tafsir");
+  if (!el) return;
+  const show = () => {
+    const cur = document.querySelector(".fp-tafsir");
+    if (cur) cur.textContent = (tafsirData && tafsirData.verses[cur.dataset.ref]) || "—";
+  };
+  if (tafsirData) return show();
+  if (!tafsirLoading) {
+    tafsirLoading = fetch("./data/tafsir_muyassar.json")
+      .then((r) => r.json())
+      .then((d) => { tafsirData = d; })
+      .catch(() => { tafsirLoading = null; });
+  }
+  tafsirLoading.then(show);
+}
+
+function renderVerseExplanation(it) {
+  if (!it.why) return "";
+  const dict = I18N[currentLang];
+  const chips = (label, words, cat) =>
+    words && words.length
+      ? `<div class="fp-ev-row"><span class="fp-ev-label" style="color:${CATEGORY_COLORS[cat]}">${label}:</span> ${words
+          .map((w) => `<span class="fp-ev-word">${w}</span>`)
+          .join(" ")}</div>`
+      : "";
+  const why = it.why;
+  const evidence =
+    chips(dict.evImperatives, why.imperatives, "directive") +
+    chips(dict.evWarn, why.warn_words, "warning") +
+    chips(dict.evVerbs, why.verbs, "verbal") +
+    chips(dict.evNouns, why.nouns, "nominal");
+
+  const order = ["nominal", "verbal", "directive", "warning"];
+  const mixHtml = it.mix
+    ? `<div class="fp-mix-bar">${order
+        .filter((k) => it.mix[k] > 0)
+        .map((k) => `<i style="width:${it.mix[k]}%; background:${CATEGORY_COLORS[k]}" title="${getCategoryLabel(k)} ${it.mix[k]}%"></i>`)
+        .join("")}</div>
+       <div class="fp-mix-legend">${order
+         .map((k) => `<span><b style="background:${CATEGORY_COLORS[k]}"></b>${getCategoryLabel(k)} ${it.mix[k]}%</span>`)
+         .join("")}</div>
+       <div class="fp-ex-note">${dict.mixNote}</div>`
+    : `<div class="fp-ex-note">${dict.mixEmpty}</div>`;
+
+  const terms = it.topTerms || [];
+  const thickHtml = terms.length
+    ? `<div>${dict.thickVal(it.densityPct || 0)}</div>
+       <div class="fp-ex-note">${dict.thickWhy} ${terms.map((t) => `<span class="fp-ev-word">${t.w}</span>`).join(" ")}</div>`
+    : `<div class="fp-ex-note">${dict.thickEmpty}</div>`;
+
+  let meaningHtml = "";
+  if (it.meaning) {
+    const sc = it.meaning.scores;
+    const keys = Object.keys(sc).filter((k) => sc[k] > 0).sort((a, b) => sc[b] - sc[a]);
+    meaningHtml = `
+      <div class="fp-ex-title">${dict.whyTitle}</div>
+      <div><span class="fp-cat-dot" style="background:${CATEGORY_COLORS[it.category]}"></span><b>${getCategoryLabel(it.category)}</b>: ${it.meaning.reason}</div>
+      <div class="fp-mix-bar">${keys.map((k) => `<i style="width:${sc[k]}%; background:${CATEGORY_COLORS[k]}" title="${getCategoryLabel(k)} ${sc[k]}%"></i>`).join("")}</div>
+      <div class="fp-mix-legend">${keys.map((k) => `<span><b style="background:${CATEGORY_COLORS[k]}"></b>${getCategoryLabel(k)} ${sc[k]}%</span>`).join("")}</div>
+      <div class="fp-ex-note">${dict.meaningTitle}: ${dict.meaningNote}</div>
+      <div class="fp-ex-title" style="margin-top:12px">${dict.grammarTitle}</div>`;
+  }
+  const grammarCat = it.grammarCategory || it.category;
+  return `
+    <div class="fp-explain">
+      ${meaningHtml || `<div class="fp-ex-title">${dict.whyTitle}</div>`}
+      <div><span class="fp-cat-dot" style="background:${CATEGORY_COLORS[grammarCat]}"></span>${getCategoryLabel(grammarCat)}: ${dict.whyRule[why.rule] || ""}</div>
+      ${evidence}
+      <div class="fp-ex-note">${dict.whyPriority}</div>
+      <div class="fp-ex-title">${dict.mixTitle}</div>
+      ${mixHtml}
+      <div class="fp-ex-title">${dict.thickTitle}</div>
+      ${thickHtml}
     </div>
   `;
 }
@@ -1944,10 +2155,19 @@ function renderSurahFingerprint(surahId) {
 
   const items = profile.verses.map((v) => ({
     title: dict.fpVerseTitle(surahName, v.v),
+    ref: `${surahId}:${v.v}`,
     lengthVal: v.chars || v.words || 1,
     lengthLabel: dict.fpVerseLen(v.chars || 0, v.words),
     category: v.category || "nominal",
-    densityVal: v.density || 0.05,
+    // A verse with no lexical words (e.g. الم) has density 0 and must draw thin;
+    // the old "|| 0.05" fallback made such verses the thickest line in the Surah.
+    densityVal: v.density ?? 0,
+    densityPct: v.density_pct,
+    mix: v.mix,
+    why: v.why,
+    meaning: v.meaning,
+    grammarCategory: v.grammar_category,
+    topTerms: v.top_terms,
     text: v.text || ""
   }));
 

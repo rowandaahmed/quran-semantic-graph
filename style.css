@@ -2261,3 +2261,18 @@ html[dir="ltr"] body {
 @media (max-width: 700px) {
   .nav-sidebar .nav-menu.upcoming-nav, .nav-sidebar .nav-section-label.upcoming-label { display: none !important; }
 }
+
+/* Verse explanation panel (fingerprint inspector) */
+.fp-explain { margin-top: 10px; padding-top: 8px; border-top: 1px dashed #e2e8f0; font-size: 0.82rem; color: #334155; line-height: 1.7; }
+.fp-ex-title { font-weight: 700; color: #102a22; margin-top: 8px; }
+.fp-ex-title:first-child { margin-top: 0; }
+.fp-ex-note { color: #64748b; font-size: 0.76rem; }
+.fp-cat-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 6px; vertical-align: middle; }
+.fp-ev-row { margin: 2px 0; }
+.fp-ev-label { font-weight: 700; }
+.fp-ev-word { display: inline-block; background: #f1f5f9; border-radius: 6px; padding: 0 6px; margin: 1px 2px; font-size: 0.9rem; }
+.fp-mix-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: #f1f5f9; margin: 4px 0; }
+.fp-mix-bar i { display: block; height: 100%; }
+.fp-mix-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.76rem; }
+.fp-mix-legend b { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-inline-end: 4px; }
+.fp-tafsir { font-size: 0.92rem; line-height: 1.9; color: #1e293b; }

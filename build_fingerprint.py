@@ -46,6 +46,37 @@ def classify_pos(tag_str):
 # distinctive of one Surah.
 FUNCTION_STEMS = {"له", "قل", "قال", "كن", "كان", "يكون", "شاء", "جعل", "اتي", "جاء", "ري", "راي"}
 
+# Words of warning and threat (normalized MASAQ stems): punishment, the Fire,
+# wrath, loss, ruin, curse, misguidance. A bare negation such as «لا» in
+# «لا ريب فيه» is no warning, so negation particles are not counted.
+WARNING_STEMS = {
+    "عذاب", "عذب", "نار", "جهنم", "ويل", "عقاب", "غضب", "مغضوب", "ضال", "ضلال",
+    "ضل", "خسر", "خاسر", "هلك", "سعير", "جحيم", "لعن", "سقر", "نذير", "انذر",
+    "نذر", "وعيد", "اليم", "نكال", "بءس", "خزي", "حسر",
+}
+
+# How much one word of each kind weighs in a verse's colour. A verb heads its
+# clause (its nouns are its subject and objects), so it weighs 2 against a
+# noun's 1; one command or one word of warning sets the tone of a whole verse
+# (اهدنا الصراط المستقيم is a prayer), so they weigh 3.
+SIGNAL_WEIGHTS = {"nominal": 1.0, "verbal": 2.0, "directive": 3.0, "warning": 3.0}
+# Tie-break order when two shares are equal.
+CATEGORY_PRIORITY = ["directive", "warning", "verbal", "nominal"]
+
+def verse_signal(occ):
+    """Which colour one word points to, or None (particles, pronouns…)."""
+    t = (occ.get("tag") or "").upper().strip()
+    if occ.get("_key") in WARNING_STEMS:
+        return "warning"
+    if t == "CV":
+        return "directive"
+    pos = classify_pos(t)
+    if pos == "verb":
+        return "verbal"
+    if pos == "noun":
+        return "nominal"
+    return None
+
 def is_content_stem(stem, tag_str=""):
     """A word counts toward distinctive words only if MASAQ tags it as a noun,
     adjective or verb; particles, pronouns, prepositions and adverbs are left out."""
@@ -65,8 +96,17 @@ def display_form(raw_stems):
     )
     return forms.most_common(1)[0][0] if forms else ""
 
+def load_verse_meaning(path="data/verse_meaning.json"):
+    """Meaning-based shares per verse from build_verse_meaning.py, if built."""
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {"meta": {}, "verses": {}}
+
 def build_all_fingerprints():
     data = load_index()
+    meaning = load_verse_meaning()
     surah_names = data["surahs"]
     verses_map = data["verses"]
 
@@ -130,29 +170,71 @@ def build_all_fingerprints():
         shift_verse = None
         prev_cat = None
 
+        max_density = 0.0
+
         for v_num, v_txt in s_verses:
             v_occs = [o for o in occs if o["v"] == v_num]
-            v_tags = {(o.get("tag") or "").upper().strip() for o in v_occs}
-            v_verbs = sum(1 for o in v_occs if classify_pos(o.get("tag")) == "verb")
 
-            if "CV" in v_tags:
-                category = "directive"   # ذهبي: فعل أمر / دعاء (مثل اهدنا)
-            elif "NEG_PART" in v_tags or any(w in v_txt for w in ["لَا ", "وَلَا ", "غَيْرِ", "الضَّالِّينَ", "عَذَاب"]):
-                category = "warning"     # أحمر ياقوتي: نفي / إنذار / عاقبة
-            elif v_verbs > 0:
-                category = "verbal"      # أزرق: فعل ماضٍ أو مضارع (مثل نعبد ونستعين)
+            # Evidence: the actual words behind each kind of signal in this verse.
+            def words_where(pred):
+                seen, out = set(), []
+                for o in v_occs:
+                    if pred(o) and o["w"] not in seen:
+                        seen.add(o["w"])
+                        out.append(o["w"])
+                return out
+
+            kinds = {id(o): verse_signal(o) for o in v_occs}
+            imperatives = words_where(lambda o: kinds[id(o)] == "directive")
+            warn_words = words_where(lambda o: kinds[id(o)] == "warning")
+            verbs = words_where(lambda o: kinds[id(o)] == "verbal")
+            nouns = words_where(lambda o: kinds[id(o)] == "nominal")
+
+            # Weighted share of the verse's words per colour. The colour is the
+            # largest share, so the colour and the percentages always agree.
+            raw = {k: 0.0 for k in SIGNAL_WEIGHTS}
+            for o in v_occs:
+                k = kinds[id(o)]
+                if k:
+                    raw[k] += SIGNAL_WEIGHTS[k]
+            total_sig = sum(raw.values())
+            if total_sig:
+                mix = {k: round(100 * c / total_sig) for k, c in raw.items()}
+                category = max(CATEGORY_PRIORITY, key=lambda k: (raw[k], -CATEGORY_PRIORITY.index(k)))
+                reason = category
             else:
-                category = "nominal"     # أخضر زمردي: جملة اسمية / ثناء وتقرير
+                mix = None
+                category = "nominal"   # no tagged words at all (e.g. الم): green by default
+                reason = "empty"
+
+            # When the verse has a meaning-based classification (verse + context +
+            # al-Tafsir al-Muyassar), its colour is the category with the largest
+            # share; the grammatical category stays as "grammar_category".
+            grammar_category = category
+            m = meaning["verses"].get(f"{s}:{v_num}")
+            if m:
+                category = max(m["scores"], key=m["scores"].get)
 
             if prev_cat and prev_cat != category and shift_verse is None:
                 shift_verse = v_num
             prev_cat = category
 
-            v_content_stems = [o["_key"] for o in v_occs if is_content_stem(o["_key"], o.get("tag"))]
+            content = [o for o in v_occs if is_content_stem(o["_key"], o.get("tag"))]
+            v_content_stems = [o["_key"] for o in content]
             density = round(
                 sum(stem_tfidf_map.get(st, 0.0) for st in v_content_stems) / max(len(v_content_stems), 1),
                 4
             )
+            max_density = max(max_density, density)
+            # The rarest (most surah-specific) words, which make the line thick.
+            ranked, seen_w = [], set()
+            for o in sorted(content, key=lambda o: stem_tfidf_map.get(o["_key"], 0.0), reverse=True):
+                if o["w"] in seen_w:
+                    continue
+                seen_w.add(o["w"])
+                ranked.append({"w": o["w"], "score": stem_tfidf_map.get(o["_key"], 0.0)})
+                if len(ranked) == 3:
+                    break
             char_count = len(strip_diacritics(v_txt))
 
             verse_nodes.append({
@@ -161,8 +243,22 @@ def build_all_fingerprints():
                 "chars": char_count,
                 "category": category,
                 "density": density,
-                "text": v_txt
+                "text": v_txt,
+                "mix": mix,
+                "grammar_category": grammar_category,
+                "meaning": m,
+                "why": {
+                    "rule": reason,
+                    "imperatives": imperatives[:4],
+                    "warn_words": warn_words[:4],
+                    "verbs": verbs[:4],
+                    "nouns": nouns[:4]
+                },
+                "top_terms": ranked
             })
+
+        for node in verse_nodes:
+            node["density_pct"] = round(100 * node["density"] / max_density) if max_density else 0
 
         vec = [
             num_verses / 286.0,
@@ -251,6 +347,7 @@ def build_all_fingerprints():
     p_value = round((higher_count + 1) / (trials + 1), 4)
 
     output = {
+        "meaning_categories": meaning["meta"].get("categories", []),
         "macro_stats": {
             "total_surahs": total_surahs,
             "mean_sequential_similarity": round(real_mean_seq_sim, 4),

@@ -526,6 +526,15 @@ def semantic_search(req: SemanticQueryRequest):
     return result_payload
 
 
+# Local development: tell the browser to re-check every file on each load, so
+# a rebuilt app.js or data file shows up without a hard refresh.
+@app.middleware("http")
+async def no_stale_cache(request, call_next):
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
 app.mount("/", StaticFiles(directory=str(BASE_DIR), html=True), name="static")
 
 if __name__ == "__main__":
