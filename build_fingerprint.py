@@ -40,15 +40,30 @@ def classify_pos(tag_str):
         return "noun"
     return "other"
 
+# Very common verbs that work almost like particles (قل، قال، كان، يكون…) and
+# would otherwise crowd every Surah's list of distinctive words.
+# "له" is MASAQ's stem for the name الله (in 85 Surahs): central, but never
+# distinctive of one Surah.
+FUNCTION_STEMS = {"له", "قل", "قال", "كن", "كان", "يكون", "شاء", "جعل", "اتي", "جاء", "ري", "راي"}
+
 def is_content_stem(stem, tag_str=""):
+    """A word counts toward distinctive words only if MASAQ tags it as a noun,
+    adjective or verb; particles, pronouns, prepositions and adverbs are left out."""
     if not stem or len(stem.strip()) < 2:
         return False
-    if stem.strip() in STOP_STEMS:
+    s = stem.strip()
+    if s in STOP_STEMS or s in FUNCTION_STEMS:
         return False
-    t = (tag_str or "").upper().strip()
-    if t in {"PREP", "PRON", "REL_PRON", "DEM_PRON", "NEG_PART", "CONJ", "PART"}:
-        return False
-    return True
+    return classify_pos(tag_str) in ("noun", "verb")
+
+def display_form(raw_stems):
+    """The readable spelling of a stem: its most common MASAQ spelling with the
+    hamza seat kept (مؤمن, not the normalized key مءمن)."""
+    forms = Counter(
+        re.sub(r"[\u064B-\u065F\u0670\u0640]", "", r or "").replace("ٱ", "ا")
+        for r in raw_stems
+    )
+    return forms.most_common(1)[0][0] if forms else ""
 
 def build_all_fingerprints():
     data = load_index()
@@ -58,10 +73,13 @@ def build_all_fingerprints():
     surah_occs = defaultdict(list)
     stem_surah_freq = defaultdict(set)
     surah_stem_counts = defaultdict(Counter)
+    stem_display = {}
 
     for stem, occs in data["stems"].items():
+        stem_display[stem] = display_form(o.get("stem") for o in occs)
         for occ in occs:
             s = occ["s"]
+            occ["_key"] = stem
             surah_occs[s].append(occ)
             if is_content_stem(stem, occ.get("tag")):
                 stem_surah_freq[stem].add(s)
@@ -96,13 +114,16 @@ def build_all_fingerprints():
         stem_tfidf_map = {}
         for stem, count in surah_stem_counts[s].items():
             tf = count / total_tokens
-            idf = math.log((total_surahs + 1) / (len(stem_surah_freq[stem]) + 1)) + 1.0
+            # Plain smoothed IDF (no "+1"): a word found in nearly every Surah,
+            # such as الله, scores close to zero instead of topping every list.
+            idf = math.log((total_surahs + 1) / (len(stem_surah_freq[stem]) + 1))
             score = round(tf * idf, 4)
             tfidf_scores.append((stem, score, count))
             stem_tfidf_map[stem] = score
         tfidf_scores.sort(key=lambda x: x[1], reverse=True)
         top_distinctive_stems = [
-            {"stem": st, "score": sc, "count": cnt} for st, sc, cnt in tfidf_scores[:8]
+            {"stem": stem_display.get(st) or st, "key": st, "score": sc, "count": cnt}
+            for st, sc, cnt in tfidf_scores[:8]
         ]
 
         verse_nodes = []
@@ -127,7 +148,7 @@ def build_all_fingerprints():
                 shift_verse = v_num
             prev_cat = category
 
-            v_content_stems = [o["stem"] for o in v_occs if is_content_stem(o.get("stem"), o.get("tag"))]
+            v_content_stems = [o["_key"] for o in v_occs if is_content_stem(o["_key"], o.get("tag"))]
             density = round(
                 sum(stem_tfidf_map.get(st, 0.0) for st in v_content_stems) / max(len(v_content_stems), 1),
                 4

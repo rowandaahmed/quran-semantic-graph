@@ -94,6 +94,7 @@ with open("raw_data/MASAQ.csv", mode="r", encoding="utf-8-sig", newline="") as f
                     surah_top_stems[sura][norm_stem] += 1
 
                 stem_index[norm_stem].append({
+                    "_id": word_id,
                     "s": sura,
                     "v": verse,
                     "w": word_text,
@@ -114,7 +115,9 @@ for norm_stem, occs in stem_index.items():
     seen = set()
     unique_occs = []
     for o in occs:
-        key = (o["s"], o["v"], o["w"], o["tag"])
+        # Key on the word's position (ID), not its text, so a word repeated in
+        # one verse (e.g. «النَّاسِ» in Al-Nas) is counted every time it occurs.
+        key = (o["s"], o["v"], o.pop("_id"), o["stem"], o["tag"])
         if key not in seen:
             seen.add(key)
             unique_occs.append(o)
