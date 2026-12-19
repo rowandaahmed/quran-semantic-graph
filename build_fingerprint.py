@@ -12,7 +12,9 @@ STOP_STEMS = {
     "او", "أو", "ثم", "بل", "حتى", "كل", "بعض", "غير", "بين", "عند", "بعد", "قبل"
 }
 
-VERB_TAGS = {"PV", "IV", "CV"}
+# MASAQ verb tags, including the passive forms (PV_PASS, IV_PASS) and frozen
+# verbs such as نعم/بئس/عسى (UNINFLECTED_VERB), which were counted as "other".
+VERB_TAGS = {"PV", "IV", "CV", "PV_PASS", "IV_PASS", "UNINFLECTED_VERB"}
 NOUN_TAGS = {"NOUN_CONCRETE", "NOUN_ABSTRACT", "NOUN_PROP", "NOUN_ACTIVE_PART", "NOUN_PASSIVE_PART", "GERUND", "ADJ"}
 
 def strip_diacritics(text):
@@ -32,7 +34,9 @@ def classify_pos(tag_str):
     t = (tag_str or "").upper().strip()
     if t in VERB_TAGS or t.startswith("VERB"):
         return "verb"
-    if t in NOUN_TAGS or t.startswith("NOUN"):
+    # MASAQ tags adjectives as ADJ_QUALIT / ADJ_COMP / ADJ_INTENS, never a bare
+    # "ADJ"; they are nouns in Arabic grammar (اسم) so count them as nouns.
+    if t in NOUN_TAGS or t.startswith(("NOUN", "ADJ")):
         return "noun"
     return "other"
 
